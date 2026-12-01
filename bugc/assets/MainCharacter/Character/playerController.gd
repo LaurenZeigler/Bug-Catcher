@@ -55,7 +55,8 @@ func _input(event : InputEvent):
 	if (stunned == false):
 			# Tool/Net Use
 		if Input.is_action_just_pressed("use_tool"):
-			use_net.emit()
+			#use_net.emit()
+			pass
 		if Input.is_action_just_pressed("grab"):
 			grab_item()
 		

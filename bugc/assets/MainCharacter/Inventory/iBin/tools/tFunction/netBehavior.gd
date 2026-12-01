@@ -7,25 +7,30 @@ extends Node3D
 
 signal catch_bug
 
+var net_equipped : bool = false
+
 func _ready() -> void:
 	pass
 
 func use_net():
-	print("net used")
-	var bodies = collider.get_overlapping_bodies()
-	print(bodies)
-	if (bodies.get(0) != null):
-		print("theres something")
-		var result = bodies.get(0).attempt_to_catch()
-		if (result == "catch"):
-			bodies.get(0).caught_by_player()
-			$"../../../../../Bug_Caught_Audio".play()
-		if (result == "fail"):
-			print("failed to catch")
-		if (result == "stun"):
-			bodies.get(0).defend_physical()
+	if net_equipped:
+		print("net used")
+		var bodies = collider.get_overlapping_bodies()
+		print(bodies)
+		if (bodies.get(0) != null):
+			print("theres something")
+			var result = bodies.get(0).attempt_to_catch()
+			if (result == "catch"):
+				bodies.get(0).caught_by_player()
+				$"../../../../../Bug_Caught_Audio".play()
+			if (result == "fail"):
+				print("failed to catch")
+			if (result == "stun"):
+				bodies.get(0).defend_physical()
+		else:
+			print("theres nothing")
 	else:
-		print("theres nothing")
+		print("no net equipped")
 	
 
 func get_net_name():
