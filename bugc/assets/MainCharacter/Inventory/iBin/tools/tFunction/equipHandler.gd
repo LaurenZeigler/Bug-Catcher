@@ -3,6 +3,7 @@ extends Node
 signal equipNetSignal()
 
 @onready var net_mesh : MeshInstance3D = $Net_Objects/Skeleton3D/net_geo
+@onready var net_behavior : Node3D = $Net_Objects/Nets
 
 @export var equippedItem : Equip_Info
 @export var equippableItems : Array[Resource]
@@ -89,9 +90,11 @@ func equip_tool(net_info : Resource):
 		net_mesh.scale = Vector3(
 			net_info.size, net_info.size, net_info.size
 			)
+		net_behavior.net_equipped  = true
 	
 
 func _empty_hand():
 	tool = Tool.Empty
 	equippedItem = null
 	net_mesh.mesh = null
+	net_behavior.net_equipped  = false
