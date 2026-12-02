@@ -1,24 +1,24 @@
 //Maya ASCII 2026 scene
 //Name: BugAnimations.ma
-//Last modified: Mon, Nov 30, 2026 10:42:30 PM
+//Last modified: Wed, Dec 02, 2026 12:24:58 AM
 //Codeset: 1252
 requires maya "2026";
 requires -nodeType "displayPoints" "Type" "2.0a";
 requires "stereoCamera" "10.0";
 requires -nodeType "gameFbxExporter" "gameFbxExporter" "1.0";
-requires -nodeType "aiOptions" -nodeType "aiAOVDriver" -nodeType "aiAOVFilter" "mtoa" "5.5.5.2";
 requires "stereoCamera" "10.0";
+requires -nodeType "aiOptions" -nodeType "aiAOVDriver" -nodeType "aiAOVFilter" "mtoa" "5.5.5.2";
 currentUnit -l meter -a degree -t film;
 fileInfo "application" "maya";
 fileInfo "product" "Maya 2026";
 fileInfo "version" "2026";
-fileInfo "cutIdentifier" "202607282326-107b4e8809";
-fileInfo "osv" "Windows 10 Pro v2009 (Build: 19045)";
-fileInfo "UUID" "9A4E07CA-425F-B1A0-A35B-648D6127ADE8";
+fileInfo "cutIdentifier" "202610212225-2f5e3ba88d";
+fileInfo "osv" "Windows 11 Pro v2009 (Build: 26200)";
+fileInfo "UUID" "FC16FEC5-45AD-3341-ACC0-A399814A3FFB";
 createNode transform -s -n "persp";
 	rename -uid "E00475F0-4494-E784-0A65-1C8C0D029113";
-	setAttr ".t" -type "double3" 4.8409227179926333 4.0329185462974708 5.2436934225092449 ;
-	setAttr ".r" -type "double3" -749.69802866706243 2560.8593427897927 2.1026573265815803e-15 ;
+	setAttr ".t" -type "double3" 3.8651517218236435 4.5943790307342578 4.9739130051531717 ;
+	setAttr ".r" -type "double3" -753.89802866960861 2556.0593427843805 -1.9671722475954387e-15 ;
 	setAttr ".rp" -type "double3" 4.7184478546569156e-18 4.4408920985006263e-18 1.7763568394002505e-17 ;
 	setAttr ".rpt" -type "double3" 2.5725557922186092e-17 -7.6616474017804988e-18 -2.4000424048426585e-17 ;
 createNode camera -s -n "perspShape" -p "persp";
@@ -29,7 +29,7 @@ createNode camera -s -n "perspShape" -p "persp";
 	setAttr ".ncp" 0.001;
 	setAttr ".fcp" 100;
 	setAttr ".fd" 0.05;
-	setAttr ".coi" 8.5937469881211683;
+	setAttr ".coi" 7.8785947134784786;
 	setAttr ".ow" 0.1;
 	setAttr ".imn" -type "string" "persp";
 	setAttr ".den" -type "string" "persp_depth";
@@ -55,7 +55,6 @@ createNode camera -s -n "topShape" -p "top";
 	setAttr ".tp" -type "double3" 1.1596656354951798 7.4505805969238281e-09 -3.545170796262922 ;
 	setAttr ".hc" -type "string" "viewSet -t %camera";
 	setAttr ".o" yes;
-	setAttr ".ai_translator" -type "string" "orthographic";
 createNode transform -s -n "front";
 	rename -uid "407BBB97-4141-CE4A-27DC-14914F3B44C8";
 	setAttr ".v" no;
@@ -76,7 +75,6 @@ createNode camera -s -n "frontShape" -p "front";
 	setAttr ".tp" -type "double3" 89.652811126521442 7.2004218127493438 -50.5535034831654 ;
 	setAttr ".hc" -type "string" "viewSet -f %camera";
 	setAttr ".o" yes;
-	setAttr ".ai_translator" -type "string" "orthographic";
 createNode transform -s -n "side";
 	rename -uid "EB2E2538-474A-9617-A500-8FAB93736202";
 	setAttr ".v" no;
@@ -97,7 +95,6 @@ createNode camera -s -n "sideShape" -p "side";
 	setAttr ".tp" -type "double3" 0.11380812096170854 -0.11485174554391107 0.80684840126946367 ;
 	setAttr ".hc" -type "string" "viewSet -s %camera";
 	setAttr ".o" yes;
-	setAttr ".ai_translator" -type "string" "orthographic";
 createNode transform -n "animations";
 	rename -uid "15497956-4224-17E1-F2AA-C4B11319F6FE";
 createNode transform -n "UNIVERSAL_SKELETON" -p "animations";
@@ -108,7 +105,6 @@ createNode joint -n "root_jnt" -p "UNIVERSAL_SKELETON";
 	setAttr ".uoc" 1;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jo" -type "double3" 0 -90 0 ;
 	setAttr ".bps" -type "matrix" 0 0 1 0 0 1 0 0 -1 0 0 0 0 0 0 1;
 createNode joint -n "body_jnt" -p "root_jnt";
@@ -118,7 +114,6 @@ createNode joint -n "body_jnt" -p "root_jnt";
 	setAttr ".oc" 1;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jot" -type "string" "xzy";
 	setAttr ".jo" -type "double3" 0 180 0 ;
 	setAttr ".bps" -type "matrix" 1.2246467991473532e-16 0 -1 0 0 1 0 0 1 0 1.2246467991473532e-16 0
@@ -131,7 +126,6 @@ createNode joint -n "head_jnt" -p "body_jnt";
 	setAttr ".oc" 2;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jot" -type "string" "none";
 	setAttr ".jo" -type "double3" 0 180 0 ;
 	setAttr ".bps" -type "matrix" -2.4492935982947064e-16 0 1 0 0 1 0 0 -1 0 -2.4492935982947064e-16 0
@@ -144,7 +138,6 @@ createNode joint -n "R_antenna_01_jnt" -p "head_jnt";
 	setAttr ".t" -type "double3" 0.091286056391543649 0.042639265705677672 0.035895219513059747 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jot" -type "string" "xzy";
 	setAttr ".jo" -type "double3" 179.99999999999997 0 -90 ;
 	setAttr ".bps" -type "matrix" 0 -1 0 0 -3.2162452993532732e-16 0 -1 0 1 0 -3.2162452993532732e-16 0
@@ -158,7 +151,6 @@ createNode joint -n "R_antenna_02_jnt" -p "R_antenna_01_jnt";
 	setAttr ".t" -type "double3" -0.35013054364530904 0 0 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jot" -type "string" "xzy";
 	setAttr ".bps" -type "matrix" 0 -1 0 0 -3.2162452993532732e-16 0 -1 0 1 0 -3.2162452993532732e-16 0
 		 -3.5895219513059646 49.293707901299115 12.672938083498067 1;
@@ -171,7 +163,6 @@ createNode joint -n "R_antenna_03_jnt" -p "R_antenna_02_jnt";
 	setAttr ".t" -type "double3" -0.33031825750254085 0 0 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jot" -type "string" "xzy";
 	setAttr ".bps" -type "matrix" 0 -1 0 0 -3.2162452993532732e-16 0 -1 0 1 0 -3.2162452993532732e-16 0
 		 -3.5895219513059646 82.325533651553201 12.672938083498067 1;
@@ -184,7 +175,6 @@ createNode joint -n "R_antenna_04_jnt" -p "R_antenna_03_jnt";
 	setAttr ".t" -type "double3" -0.31168904965188232 0 0 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jot" -type "string" "none";
 	setAttr ".bps" -type "matrix" 0 -1 0 0 -3.2162452993532732e-16 0 -1 0 1 0 -3.2162452993532732e-16 0
 		 -3.5895219513059646 113.49443861674143 12.672938083498067 1;
@@ -197,7 +187,6 @@ createNode joint -n "L_antenna_01_jnt" -p "head_jnt";
 	setAttr ".t" -type "double3" 0.091286102009642184 0.042639840984275694 -0.035895242754885613 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jot" -type "string" "xzy";
 	setAttr ".jo" -type "double3" -180 0 90 ;
 	setAttr ".bps" -type "matrix" 0 1 0 0 -1.2246467991473532e-16 0 1 0 1 0 1.2246467991473532e-16 0
@@ -211,7 +200,6 @@ createNode joint -n "L_antenna_02_jnt" -p "L_antenna_01_jnt";
 	setAttr ".t" -type "double3" 0.35012971309860369 0 4.4408920985006263e-18 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jot" -type "string" "xzy";
 	setAttr ".bps" -type "matrix" 0 1 0 0 -1.2246467991473532e-16 0 1 0 1 0 1.2246467991473532e-16 0
 		 3.5895242754885719 49.293682374488384 12.67294264530792 1;
@@ -224,7 +212,6 @@ createNode joint -n "L_antenna_03_jnt" -p "L_antenna_02_jnt";
 	setAttr ".t" -type "double3" 0.33031901603987551 0 -4.4408920985006263e-18 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jot" -type "string" "xzy";
 	setAttr ".bps" -type "matrix" 0 1 0 0 -1.2246467991473532e-16 0 1 0 1 0 1.2246467991473532e-16 0
 		 3.5895242754885714 82.325583978475933 12.67294264530792 1;
@@ -237,7 +224,6 @@ createNode joint -n "L_antenna_04_jnt" -p "L_antenna_03_jnt";
 	setAttr ".t" -type "double3" 0.31168827040307306 0 4.4408920985006263e-18 ;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jot" -type "string" "none";
 	setAttr ".bps" -type "matrix" 0 1 0 0 -1.2246467991473532e-16 0 1 0 1 0 1.2246467991473532e-16 0
 		 3.5895242754885719 113.49441101878324 12.67294264530792 1;
@@ -249,7 +235,6 @@ createNode joint -n "butt_jnt" -p "body_jnt";
 	setAttr ".oc" 2;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".pa" -type "double3" 0 0 180 ;
 	setAttr ".bps" -type "matrix" -1.2246467991473532e-16 1.2246467991473532e-16 1 0
 		 -1.4997597826618576e-32 -1 1.2246467991473532e-16 0 1 0 1.2246467991473532e-16 0
@@ -261,7 +246,6 @@ createNode joint -n "L_wing_01_jnt" -p "body_jnt";
 	setAttr ".oc" 2;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jo" -type "double3" 0 -90 0 ;
 	setAttr ".bps" -type "matrix" 1 0 1.2246467991473532e-16 0 0 1 0 0 -1.2246467991473532e-16 0 1 0
 		 7.9701787220074189 15.45070338769046 -13.668478328162422 1;
@@ -272,7 +256,6 @@ createNode joint -n "L_wing_02_jnt" -p "body_jnt";
 	setAttr ".oc" 2;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jot" -type "string" "none";
 	setAttr ".jo" -type "double3" 0 -90 0 ;
 	setAttr ".bps" -type "matrix" 1 0 1.2246467991473532e-16 0 0 1 0 0 -1.2246467991473532e-16 0 1 0
@@ -284,7 +267,6 @@ createNode joint -n "L_leg_01_01_jnt" -p "body_jnt";
 	setAttr ".oc" 2;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jo" -type "double3" 0 231.53357600476247 0 ;
 	setAttr ".bps" -type "matrix" 0.7829728233969987 0 0.6220559121346988 0 0 1 0 0 -0.6220559121346988 0 0.7829728233969987 0
 		 2.6914141916590979 0 -2.9345069859197412 1;
@@ -295,7 +277,6 @@ createNode joint -n "L_leg_01_02_jnt" -p "L_leg_01_01_jnt";
 	setAttr ".oc" 3;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".bps" -type "matrix" 0.7829728233969987 0 0.6220559121346988 0 0 1 0 0 -0.6220559121346988 0 0.7829728233969987 0
 		 8.5254974225049267 0 1.7005529512671709 1;
 createNode joint -n "L_leg_01_03_jnt" -p "L_leg_01_02_jnt";
@@ -305,7 +286,6 @@ createNode joint -n "L_leg_01_03_jnt" -p "L_leg_01_02_jnt";
 	setAttr ".oc" 4;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".bps" -type "matrix" 0.7829728233969987 0 0.6220559121346988 0 0 1 0 0 -0.6220559121346988 0 0.7829728233969987 0
 		 28.721239261580969 0 17.745657245485376 1;
 createNode joint -n "L_leg_01_04_jnt" -p "L_leg_01_03_jnt";
@@ -315,7 +295,6 @@ createNode joint -n "L_leg_01_04_jnt" -p "L_leg_01_03_jnt";
 	setAttr ".oc" 5;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jot" -type "string" "none";
 	setAttr ".bps" -type "matrix" 0.7829728233969987 0 0.6220559121346988 0 0 1 0 0 -0.6220559121346988 0 0.7829728233969987 0
 		 58.958253993115697 0 41.768347710590021 1;
@@ -326,7 +305,6 @@ createNode joint -n "L_leg_02_01_jnt" -p "body_jnt";
 	setAttr ".oc" 2;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jo" -type "double3" 0 246.11132006480508 0 ;
 	setAttr ".bps" -type "matrix" 0.91433398218646544 0 0.40496094752338851 0 0 1 0 0
 		 -0.40496094752338851 0 0.91433398218646544 0 4.2987313312915516 0 -7.9757579175844473 1;
@@ -337,7 +315,6 @@ createNode joint -n "L_leg_02_02_jnt" -p "L_leg_02_01_jnt";
 	setAttr ".oc" 3;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".bps" -type "matrix" 0.91433398218646544 0 0.40496094752338851 0 0 1 0 0
 		 -0.40496094752338851 0 0.91433398218646544 0 11.625790605766174 0 -4.7305839175370945 1;
 createNode joint -n "L_leg_02_03_jnt" -p "L_leg_02_02_jnt";
@@ -347,7 +324,6 @@ createNode joint -n "L_leg_02_03_jnt" -p "L_leg_02_02_jnt";
 	setAttr ".oc" 4;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".bps" -type "matrix" 0.91433398218646544 0 0.40496094752338851 0 0 1 0 0
 		 -0.40496094752338851 0 0.91433398218646544 0 36.989740980098368 0 6.5031770239118334 1;
 createNode joint -n "L_leg_02_04_jnt" -p "L_leg_02_03_jnt";
@@ -357,7 +333,6 @@ createNode joint -n "L_leg_02_04_jnt" -p "L_leg_02_03_jnt";
 	setAttr ".oc" 5;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jot" -type "string" "none";
 	setAttr ".bps" -type "matrix" 0.91433398218646544 0 0.40496094752338851 0 0 1 0 0
 		 -0.40496094752338851 0 0.91433398218646544 0 74.964584748139174 0 23.322336121098573 1;
@@ -368,7 +343,6 @@ createNode joint -n "L_leg_03_01_jnt" -p "body_jnt";
 	setAttr ".oc" 2;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jo" -type "double3" 0 -62.744501200369932 0 ;
 	setAttr ".bps" -type "matrix" 0.88897319424365617 0 -0.45795923390213555 0 0 1 0 0
 		 0.45795923390213555 0 0.88897319424365617 0 3.9971561722416062 0 -14.146065351287666 1;
@@ -379,7 +353,6 @@ createNode joint -n "L_leg_03_02_jnt" -p "L_leg_03_01_jnt";
 	setAttr ".oc" 3;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".bps" -type "matrix" 0.88897319424365617 0 -0.45795923390213555 0 0 1 0 0
 		 0.45795923390213555 0 0.88897319424365617 0 11.88560635379323 0 -18.209842105424954 1;
 createNode joint -n "L_leg_03_03_jnt" -p "L_leg_03_02_jnt";
@@ -389,7 +362,6 @@ createNode joint -n "L_leg_03_03_jnt" -p "L_leg_03_02_jnt";
 	setAttr ".oc" 4;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".bps" -type "matrix" 0.88897319424365617 0 -0.45795923390213555 0 0 1 0 0
 		 0.45795923390213555 0 0.88897319424365617 0 39.192913615834421 0 -32.277345596679808 1;
 createNode joint -n "L_leg_03_04_jnt" -p "L_leg_03_03_jnt";
@@ -399,7 +371,6 @@ createNode joint -n "L_leg_03_04_jnt" -p "L_leg_03_03_jnt";
 	setAttr ".oc" 5;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jot" -type "string" "none";
 	setAttr ".bps" -type "matrix" 0.88897319424365617 0 -0.45795923390213555 0 0 1 0 0
 		 0.45795923390213555 0 0.88897319424365617 0 80.077346509667677 0 -53.339177030768354 1;
@@ -410,7 +381,6 @@ createNode joint -n "L_leg_04_01_jnt" -p "body_jnt";
 	setAttr ".oc" 2;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jo" -type "double3" 0 228.00743940549114 0 ;
 	setAttr ".bps" -type "matrix" 0.66903410921893725 0 -0.74323170054944721 0 0 1 0 0
 		 0.74323170054944721 0 0.66903410921893725 0 2.1781893812896684 0 -19.328828831726263 1;
@@ -421,7 +391,6 @@ createNode joint -n "L_leg_04_02_jnt" -p "L_leg_04_01_jnt";
 	setAttr ".oc" 3;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".bps" -type "matrix" 0.66903410921893725 0 -0.74323170054944721 0 0 1 0 0
 		 0.74323170054944721 0 0.66903410921893725 0 8.5466100651908867 0 -26.403523633514407 1;
 createNode joint -n "L_leg_04_03_jnt" -p "L_leg_04_02_jnt";
@@ -431,7 +400,6 @@ createNode joint -n "L_leg_04_03_jnt" -p "L_leg_04_02_jnt";
 	setAttr ".oc" 4;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".bps" -type "matrix" 0.66903410921893725 0 -0.74323170054944721 0 0 1 0 0
 		 0.74323170054944721 0 0.66903410921893725 0 30.592058332828014 0 -50.893868414977533 1;
 createNode joint -n "L_leg_04_04_jnt" -p "L_leg_04_03_jnt";
@@ -441,7 +409,6 @@ createNode joint -n "L_leg_04_04_jnt" -p "L_leg_04_03_jnt";
 	setAttr ".oc" 5;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jot" -type "string" "none";
 	setAttr ".bps" -type "matrix" 0.66903410921893725 0 -0.74323170054944721 0 0 1 0 0
 		 0.74323170054944721 0 0.66903410921893725 0 63.598448954343667 0 -87.560752050054901 1;
@@ -452,7 +419,6 @@ createNode joint -n "R_wing_01_jnt" -p "body_jnt";
 	setAttr ".oc" 2;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jo" -type "double3" -180 -89.999999999999986 0 ;
 	setAttr ".bps" -type "matrix" 1.0000000000000002 -1.2325951644078309e-32 -9.9579925010295963e-17 0
 		 -2.198025710561635e-32 -1 -1.2246467991473535e-16 0 -3.2162452993532727e-16 1.2246467991473535e-16 -1.0000000000000002 0
@@ -464,7 +430,6 @@ createNode joint -n "R_wing_02_jnt" -p "body_jnt";
 	setAttr ".oc" 2;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jot" -type "string" "none";
 	setAttr ".jo" -type "double3" -180 -89.999999999999986 0 ;
 	setAttr ".bps" -type "matrix" 1.0000000000000002 -1.2325951644078309e-32 -9.9579925010295963e-17 0
@@ -477,7 +442,6 @@ createNode joint -n "R_leg_01_01_jnt" -p "body_jnt";
 	setAttr ".oc" 2;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jo" -type "double3" 180 -51.533576004762473 8.8318310030629359e-15 ;
 	setAttr ".bps" -type "matrix" 0.78297282339699892 0 -0.62205591213469869 0 7.6179878168644577e-17 -1 9.5886516199250053e-17 0
 		 -0.62205591213469857 -1.224646799147353e-16 -0.78297282339699892 0 -2.6914099999999999 0 -2.9345100000000004 1;
@@ -488,7 +452,6 @@ createNode joint -n "R_leg_01_02_jnt" -p "R_leg_01_01_jnt";
 	setAttr ".oc" 3;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".bps" -type "matrix" 0.78297282339699892 0 -0.62205591213469869 0 7.6179878168644577e-17 -1 9.5886516199250053e-17 0
 		 -0.62205591213469857 -1.224646799147353e-16 -0.78297282339699892 0 -8.525500000000001 7.144694547933463e-16 1.7005499999999998 1;
 createNode joint -n "R_leg_01_03_jnt" -p "R_leg_01_02_jnt";
@@ -498,7 +461,6 @@ createNode joint -n "R_leg_01_03_jnt" -p "R_leg_01_02_jnt";
 	setAttr ".oc" 4;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".bps" -type "matrix" 0.78297282339699892 0 -0.62205591213469869 0 7.6179878168644577e-17 -1 9.5886516199250053e-17 0
 		 -0.62205591213469857 -1.224646799147353e-16 -0.78297282339699892 0 -28.72120000000001 3.1877369608112675e-15 17.745700000000003 1;
 createNode joint -n "R_leg_01_04_jnt" -p "R_leg_01_03_jnt";
@@ -508,7 +470,6 @@ createNode joint -n "R_leg_01_04_jnt" -p "R_leg_01_03_jnt";
 	setAttr ".oc" 5;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jot" -type "string" "none";
 	setAttr ".bps" -type "matrix" 0.78297282339699892 0 -0.62205591213469869 0 7.6179878168644577e-17 -1 9.5886516199250053e-17 0
 		 -0.62205591213469857 -1.224646799147353e-16 -0.78297282339699892 0 -58.958300000000008 6.8906985637360926e-15 41.768300000000011 1;
@@ -519,7 +480,6 @@ createNode joint -n "R_leg_02_01_jnt" -p "body_jnt";
 	setAttr ".oc" 2;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jo" -type "double3" 180 -66.111320064805071 1.5842554187039633e-14 ;
 	setAttr ".bps" -type "matrix" 0.91433398218646544 0 -0.40496094752338807 0 4.9593412816419663e-17 -1 1.1197361846363081e-16 0
 		 -0.40496094752338829 -1.2246467991473535e-16 -0.91433398218646544 0 -4.2987299999999991 0 -7.9757600000000011 1;
@@ -530,7 +490,6 @@ createNode joint -n "R_leg_02_02_jnt" -p "R_leg_02_01_jnt";
 	setAttr ".oc" 3;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".bps" -type "matrix" 0.91433398218646544 0 -0.40496094752338807 0 4.9593412816419663e-17 -1 1.1197361846363081e-16 0
 		 -0.40496094752338829 -1.2246467991473535e-16 -0.91433398218646544 0 -11.625800000000002 8.9730742218386148e-16 -4.7305800000000024 1;
 createNode joint -n "R_leg_02_03_jnt" -p "R_leg_02_02_jnt";
@@ -540,7 +499,6 @@ createNode joint -n "R_leg_02_03_jnt" -p "R_leg_02_02_jnt";
 	setAttr ".oc" 4;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".bps" -type "matrix" 0.91433398218646544 0 -0.40496094752338807 0 4.9593412816419663e-17 -1 1.1197361846363081e-16 0
 		 -0.40496094752338829 -1.2246467991473535e-16 -0.91433398218646544 0 -36.989699999999999 4.0034917098908268e-15 6.5031799999999889 1;
 createNode joint -n "R_leg_02_04_jnt" -p "R_leg_02_03_jnt";
@@ -550,7 +508,6 @@ createNode joint -n "R_leg_02_04_jnt" -p "R_leg_02_03_jnt";
 	setAttr ".oc" 5;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jot" -type "string" "none";
 	setAttr ".bps" -type "matrix" 0.91433398218646544 0 -0.40496094752338807 0 4.9593412816419663e-17 -1 1.1197361846363081e-16 0
 		 -0.40496094752338829 -1.2246467991473535e-16 -0.91433398218646544 0 -74.964600000000004 8.6540685165966767e-15 23.322299999999977 1;
@@ -561,7 +518,6 @@ createNode joint -n "R_leg_03_01_jnt" -p "body_jnt";
 	setAttr ".oc" 2;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jo" -type "double3" 1.5321689746809056e-14 -62.74450120036996 180 ;
 	setAttr ".bps" -type "matrix" 0.88897319424365617 5.6083830993822417e-17 0.45795923390213555 0
 		 -1.4997597826618576e-32 -1 1.2246467991473532e-16 0 0.45795923390213544 -1.0886781768582921e-16 -0.88897319424365617 0
@@ -573,7 +529,6 @@ createNode joint -n "R_leg_03_02_jnt" -p "R_leg_03_01_jnt";
 	setAttr ".oc" 3;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".bps" -type "matrix" 0.88897319424365617 5.6083830993822417e-17 0.45795923390213555 0
 		 -1.4997597826618576e-32 -1 1.2246467991473532e-16 0 0.45795923390213544 -1.0886781768582921e-16 -0.88897319424365617 0
 		 -11.885599999999997 4.6839555985708452e-16 -18.209800000000005 1;
@@ -584,7 +539,6 @@ createNode joint -n "R_leg_03_03_jnt" -p "R_leg_03_02_jnt";
 	setAttr ".oc" 4;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".bps" -type "matrix" 0.88897319424365617 5.6083830993822417e-17 0.45795923390213555 0
 		 -1.4997597826618576e-32 -1 1.2246467991473532e-16 0 0.45795923390213544 -1.0886781768582921e-16 -0.88897319424365617 0
 		 -39.192899999999995 2.0898034289921978e-15 -32.277299999999997 1;
@@ -595,7 +549,6 @@ createNode joint -n "R_leg_03_04_jnt" -p "R_leg_03_03_jnt";
 	setAttr ".oc" 5;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jot" -type "string" "none";
 	setAttr ".bps" -type "matrix" 0.88897319424365617 5.6083830993822417e-17 0.45795923390213555 0
 		 -1.4997597826618576e-32 -1 1.2246467991473532e-16 0 0.45795923390213544 -1.0886781768582921e-16 -0.88897319424365617 0
@@ -607,7 +560,6 @@ createNode joint -n "R_leg_04_01_jnt" -p "body_jnt";
 	setAttr ".oc" 2;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jo" -type "double3" -1.0487819980847496e-14 48.007439405491105 180 ;
 	setAttr ".bps" -type "matrix" 0.66903410921893691 9.1019632310272471e-17 0.74323170054944743 0
 		 -1.8203926462054499e-16 -1 2.8633077598980968e-16 0 0.74323170054944754 -3.2686240786700783e-16 -0.66903410921893691 0
@@ -619,7 +571,6 @@ createNode joint -n "R_leg_04_02_jnt" -p "R_leg_04_01_jnt";
 	setAttr ".oc" 3;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".bps" -type "matrix" 0.66903410921893691 9.1019632310272471e-17 0.74323170054944743 0
 		 -1.8203926462054499e-16 -1 2.8633077598980968e-16 0 0.74323170054944754 -3.2686240786700783e-16 -0.66903410921893691 0
 		 -8.5466099999999994 -8.6495330437736503e-17 -26.403557710055576 1;
@@ -630,7 +581,6 @@ createNode joint -n "R_leg_04_03_jnt" -p "R_leg_04_02_jnt";
 	setAttr ".oc" 4;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".bps" -type "matrix" 0.66903410921893691 9.1019632310272471e-17 0.74323170054944743 0
 		 -1.8203926462054499e-16 -1 2.8633077598980968e-16 0 0.74323170054944754 -3.2686240786700783e-16 -0.66903410921893691 0
 		 -30.592100000000002 -3.8588326944789526e-16 -50.89385771005557 1;
@@ -641,7 +591,6 @@ createNode joint -n "R_leg_04_04_jnt" -p "R_leg_04_03_jnt";
 	setAttr ".oc" 5;
 	setAttr ".mnrl" -type "double3" -360 -360 -360 ;
 	setAttr ".mxrl" -type "double3" 360 360 360 ;
-	setAttr ".dla" yes;
 	setAttr ".jot" -type "string" "none";
 	setAttr ".bps" -type "matrix" 0.66903410921893691 9.1019632310272471e-17 0.74323170054944743 0
 		 -1.8203926462054499e-16 -1 2.8633077598980968e-16 0 0.74323170054944754 -3.2686240786700783e-16 -0.66903410921893691 0
@@ -663,7 +612,7 @@ createNode mesh -n "geoShape" -p "geo";
 	setAttr -s 2 ".iog[0].og";
 	setAttr ".vir" yes;
 	setAttr ".vif" yes;
-	setAttr ".pv" -type "double2" 0.50014001131057739 0.37516048550605774 ;
+	setAttr ".pv" -type "double2" 0.5 0.375 ;
 	setAttr ".uvst[0].uvsn" -type "string" "map1";
 	setAttr ".cuvs" -type "string" "map1";
 	setAttr ".dcc" -type "string" "Ambient+Diffuse";
@@ -2941,15 +2890,15 @@ createNode mesh -n "pPlaneShape1" -p "pPlane1";
 	setAttr ".covm[0]"  0 1 1;
 	setAttr ".cdvm[0]"  0 1 1;
 createNode lightLinker -s -n "lightLinker1";
-	rename -uid "1EBE80F5-4A04-FE71-D173-CC861FAE9737";
+	rename -uid "9DE05645-438B-704A-0FA1-348F39ECA3EB";
 	setAttr -s 328 ".lnk";
 	setAttr -s 328 ".slnk";
 createNode shapeEditorManager -n "shapeEditorManager";
-	rename -uid "2BD8F303-47F6-4474-6D6C-EF81AA39FBC4";
+	rename -uid "996F1EDB-479A-9CAE-EA37-4F999FA6E5A1";
 createNode poseInterpolatorManager -n "poseInterpolatorManager";
-	rename -uid "146696BF-4E02-6FAC-17EE-DD84CEE76E44";
+	rename -uid "FACA561C-4A59-34C6-406D-369414E11179";
 createNode displayLayerManager -n "layerManager";
-	rename -uid "01A35B15-40DE-C931-967C-0F9FE1C29211";
+	rename -uid "4A5C4D78-4B5A-9576-0C76-3999329AD317";
 	setAttr ".cdl" 9;
 	setAttr -s 9 ".dli[1:8]"  9 1 2 3 4 6 7 8;
 	setAttr -s 3 ".dli";
@@ -2957,7 +2906,7 @@ createNode displayLayer -n "defaultLayer";
 	rename -uid "02772323-4A37-FF26-8AFC-FB878A08FA2F";
 	setAttr ".ufem" -type "stringArray" 0  ;
 createNode renderLayerManager -n "renderLayerManager";
-	rename -uid "C3CA2BEA-4592-FB78-7C56-34A7D1084459";
+	rename -uid "25E3A86D-4243-DF54-08C7-FD9B4EB2DC00";
 createNode renderLayer -n "defaultRenderLayer";
 	rename -uid "20D79030-48BC-E4E2-0A78-E4A382A5A886";
 	setAttr ".g" yes;
@@ -2982,19 +2931,19 @@ createNode script -n "uiConfigurationScriptNode";
 	rename -uid "6DF0C3C1-462F-C7E2-0729-4FBEB38E0580";
 	setAttr ".b" -type "string" (
 		"// Maya Mel UI Configuration File.\n//\n//  This script is machine generated.  Edit at your own risk.\n//\n//\n\nglobal string $gMainPane;\nif (`paneLayout -exists $gMainPane`) {\n\n\tglobal int $gUseScenePanelConfig;\n\tint    $useSceneConfig = $gUseScenePanelConfig;\n\tint    $nodeEditorPanelVisible = stringArrayContains(\"nodeEditorPanel1\", `getPanel -vis`);\n\tint    $nodeEditorWorkspaceControlOpen = (`workspaceControl -exists nodeEditorPanel1Window` && `workspaceControl -q -visible nodeEditorPanel1Window`);\n\tint    $menusOkayInPanels = `optionVar -q allowMenusInPanels`;\n\tint    $nVisPanes = `paneLayout -q -nvp $gMainPane`;\n\tint    $nPanes = 0;\n\tstring $editorName;\n\tstring $panelName;\n\tstring $itemFilterName;\n\tstring $panelConfig;\n\n\t//\n\t//  get current state of the UI\n\t//\n\tsceneUIReplacement -update $gMainPane;\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Top View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Top View\")) -mbv $menusOkayInPanels  $panelName;\n"
-		+ "\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|front\" \n            -useInteractiveMode 0\n            -displayLights \"all\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 1\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n"
+		+ "\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|front\" \n            -useInteractiveMode 0\n            -displayLights \"all\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 1\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 16384\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n"
 		+ "            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n"
-		+ "            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1\n            -height 1\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            $editorName;\n"
+		+ "            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 915\n            -height 376\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            $editorName;\n"
 		+ "\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Side View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Side View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|side\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 1\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n"
-		+ "            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n"
+		+ "            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 16384\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n"
 		+ "            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 0\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n"
-		+ "            -shadows 0\n            -captureSequenceNumber -1\n            -width 1\n            -height 1\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Front View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Front View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|front\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n"
-		+ "            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 1\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n"
+		+ "            -shadows 0\n            -captureSequenceNumber -1\n            -width 914\n            -height 375\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Front View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Front View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n            -camera \"|front\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n"
+		+ "            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 1\n            -activeComponentsXray 0\n            -displayTextures 0\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 16384\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n"
 		+ "            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n"
-		+ "            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1\n            -height 1\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Persp View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Persp View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        modelEditor -e \n"
-		+ "            -camera \"|persp\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 1\n            -activeComponentsXray 0\n            -displayTextures 1\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 32768\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n"
-		+ "            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 1\n"
-		+ "            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 2511\n            -height 985\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n"
+		+ "            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 915\n            -height 375\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"modelPanel\" (localizedPanelLabel(\"Persp View\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tmodelPanel -edit -l (localizedPanelLabel(\"Persp View\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n"
+		+ "        modelEditor -e \n            -camera \"|persp\" \n            -useInteractiveMode 0\n            -displayLights \"default\" \n            -displayAppearance \"smoothShaded\" \n            -activeOnly 0\n            -ignorePanZoom 0\n            -wireframeOnShaded 0\n            -headsUpDisplay 1\n            -holdOuts 1\n            -selectionHiliteDisplay 1\n            -useDefaultMaterial 0\n            -bufferMode \"double\" \n            -twoSidedLighting 0\n            -backfaceCulling 0\n            -xray 0\n            -jointXray 1\n            -activeComponentsXray 0\n            -displayTextures 1\n            -smoothWireframe 0\n            -lineWidth 1\n            -textureAnisotropic 0\n            -textureHilight 1\n            -textureSampling 2\n            -textureDisplay \"modulate\" \n            -textureMaxSize 16384\n            -fogging 0\n            -fogSource \"fragment\" \n            -fogMode \"linear\" \n            -fogStart 0\n            -fogEnd 100\n            -fogDensity 0.1\n            -fogColor 0.5 0.5 0.5 1 \n            -depthOfFieldPreview 1\n"
+		+ "            -maxConstantTransparency 1\n            -rendererName \"vp2Renderer\" \n            -objectFilterShowInHUD 1\n            -isFiltered 0\n            -colorResolution 256 256 \n            -bumpResolution 512 512 \n            -textureCompression 0\n            -transparencyAlgorithm \"frontAndBackCull\" \n            -transpInShadows 0\n            -cullingOverride \"none\" \n            -lowQualityLighting 0\n            -maximumNumHardwareLights 1\n            -occlusionCulling 0\n            -shadingModel 0\n            -useBaseRenderer 0\n            -useReducedRenderer 0\n            -smallObjectCulling 0\n            -smallObjectThreshold -1 \n            -interactiveDisableShadows 0\n            -interactiveBackFaceCull 0\n            -sortTransparent 1\n            -controllers 1\n            -nurbsCurves 1\n            -nurbsSurfaces 1\n            -polymeshes 1\n            -subdivSurfaces 1\n            -planes 1\n            -lights 1\n            -cameras 1\n            -controlVertices 1\n            -hulls 1\n            -grid 0\n"
+		+ "            -imagePlane 1\n            -joints 1\n            -ikHandles 1\n            -deformers 1\n            -dynamics 1\n            -particleInstancers 1\n            -fluids 1\n            -hairSystems 1\n            -follicles 1\n            -nCloths 1\n            -nParticles 1\n            -nRigids 1\n            -dynamicConstraints 1\n            -locators 1\n            -manipulators 1\n            -pluginShapes 1\n            -dimensions 1\n            -handles 1\n            -pivots 1\n            -textures 1\n            -strokes 1\n            -motionTrails 1\n            -clipGhosts 1\n            -bluePencil 1\n            -greasePencils 0\n            -excludeObjectPreset \"All\" \n            -shadows 0\n            -captureSequenceNumber -1\n            -width 1794\n            -height 817\n            -sceneRenderFilter 0\n            $editorName;\n        modelEditor -e -viewSelected 0 $editorName;\n        modelEditor -e \n            -pluginObjects \"gpuCacheDisplayFilter\" 1 \n            $editorName;\n\t\tif (!$useSceneConfig) {\n"
 		+ "\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"outlinerPanel\" (localizedPanelLabel(\"ToggledOutliner\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\toutlinerPanel -edit -l (localizedPanelLabel(\"ToggledOutliner\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        outlinerEditor -e \n            -docTag \"isolOutln_fromSeln\" \n            -showShapes 0\n            -showAssignedMaterials 0\n            -showTimeEditor 1\n            -showReferenceNodes 1\n            -showReferenceMembers 1\n            -showAttributes 0\n            -showConnected 0\n            -showAnimCurvesOnly 0\n            -showMuteInfo 0\n            -organizeByLayer 1\n            -organizeByClip 1\n            -showAnimLayerWeight 1\n            -autoExpandLayers 1\n            -autoExpand 0\n            -showDagOnly 1\n            -showAssets 1\n            -showContainedOnly 1\n            -showPublishedAsConnected 0\n            -showParentContainers 0\n            -showContainerContents 1\n"
 		+ "            -ignoreDagHierarchy 0\n            -expandConnections 0\n            -showUpstreamCurves 1\n            -showUnitlessCurves 1\n            -showCompounds 1\n            -showLeafs 1\n            -showNumericAttrsOnly 0\n            -highlightActive 1\n            -autoSelectNewObjects 0\n            -doNotSelectNewObjects 0\n            -dropIsParent 1\n            -transmitFilters 0\n            -setFilter \"defaultSetFilter\" \n            -showSetMembers 1\n            -allowMultiSelection 1\n            -alwaysToggleSelect 0\n            -directSelect 0\n            -isSet 0\n            -isSetMember 0\n            -showUfeItems 1\n            -displayMode \"DAG\" \n            -expandObjects 0\n            -setsIgnoreFilters 1\n            -containersIgnoreFilters 0\n            -editAttrName 0\n            -showAttrValues 0\n            -highlightSecondary 0\n            -showUVAttrsOnly 0\n            -showTextureNodesOnly 0\n            -attrAlphaOrder \"default\" \n            -animLayerFilterOptions \"allAffecting\" \n            -sortOrder \"none\" \n"
 		+ "            -longNames 0\n            -niceNames 1\n            -selectCommand \"print(\\\"\\\")\" \n            -showNamespace 1\n            -showPinIcons 0\n            -mapMotionTrails 0\n            -ignoreHiddenAttribute 0\n            -ignoreOutlinerColor 0\n            -renderFilterVisible 0\n            -renderFilterIndex 0\n            -selectionOrder \"chronological\" \n            -expandAttribute 0\n            $editorName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextPanel \"outlinerPanel\" (localizedPanelLabel(\"Outliner\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\toutlinerPanel -edit -l (localizedPanelLabel(\"Outliner\")) -mbv $menusOkayInPanels  $panelName;\n\t\t$editorName = $panelName;\n        outlinerEditor -e \n            -showShapes 0\n            -showAssignedMaterials 0\n            -showTimeEditor 1\n            -showReferenceNodes 0\n            -showReferenceMembers 0\n            -showAttributes 0\n            -showConnected 0\n"
@@ -3018,17 +2967,17 @@ createNode script -n "uiConfigurationScriptNode";
 		+ "\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Reference Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"dynPaintScriptedPanelType\" (localizedPanelLabel(\"Paint Effects\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Paint Effects\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"scriptEditorPanel\" (localizedPanelLabel(\"Script Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Script Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"profilerPanel\" (localizedPanelLabel(\"Profiler Tool\")) `;\n"
 		+ "\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Profiler Tool\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"motionMakerEditorPanel\" (localizedPanelLabel(\"MotionMaker Editor\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"MotionMaker Editor\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"contentBrowserPanel\" (localizedPanelLabel(\"Content Browser\")) `;\n\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Content Browser\")) -mbv $menusOkayInPanels  $panelName;\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\t$panelName = `sceneUIReplacement -getNextScriptedPanel \"Stereo\" (localizedPanelLabel(\"Stereo\")) `;\n"
 		+ "\tif (\"\" != $panelName) {\n\t\t$label = `panel -q -label $panelName`;\n\t\tscriptedPanel -edit -l (localizedPanelLabel(\"Stereo\")) -mbv $menusOkayInPanels  $panelName;\n{ string $editorName = ($panelName+\"Editor\");\n            stereoCameraView -e \n                -camera \"|persp\" \n                -useInteractiveMode 0\n                -displayLights \"default\" \n                -displayAppearance \"wireframe\" \n                -activeOnly 0\n                -ignorePanZoom 0\n                -wireframeOnShaded 0\n                -headsUpDisplay 1\n                -holdOuts 1\n                -selectionHiliteDisplay 1\n                -useDefaultMaterial 0\n                -bufferMode \"double\" \n                -twoSidedLighting 1\n                -backfaceCulling 0\n                -xray 0\n                -jointXray 0\n                -activeComponentsXray 0\n                -displayTextures 0\n                -smoothWireframe 0\n                -lineWidth 1\n                -textureAnisotropic 0\n                -textureHilight 1\n                -textureSampling 2\n"
-		+ "                -textureDisplay \"modulate\" \n                -textureMaxSize 32768\n                -fogging 0\n                -fogSource \"fragment\" \n                -fogMode \"linear\" \n                -fogStart 0\n                -fogEnd 100\n                -fogDensity 0.1\n                -fogColor 0.5 0.5 0.5 1 \n                -depthOfFieldPreview 1\n                -maxConstantTransparency 1\n                -objectFilterShowInHUD 1\n                -isFiltered 0\n                -colorResolution 4 4 \n                -bumpResolution 4 4 \n                -textureCompression 0\n                -transparencyAlgorithm \"frontAndBackCull\" \n                -transpInShadows 0\n                -cullingOverride \"none\" \n                -lowQualityLighting 0\n                -maximumNumHardwareLights 0\n                -occlusionCulling 0\n                -shadingModel 0\n                -useBaseRenderer 0\n                -useReducedRenderer 0\n                -smallObjectCulling 0\n                -smallObjectThreshold -1 \n                -interactiveDisableShadows 0\n"
+		+ "                -textureDisplay \"modulate\" \n                -textureMaxSize 16384\n                -fogging 0\n                -fogSource \"fragment\" \n                -fogMode \"linear\" \n                -fogStart 0\n                -fogEnd 100\n                -fogDensity 0.1\n                -fogColor 0.5 0.5 0.5 1 \n                -depthOfFieldPreview 1\n                -maxConstantTransparency 1\n                -objectFilterShowInHUD 1\n                -isFiltered 0\n                -colorResolution 4 4 \n                -bumpResolution 4 4 \n                -textureCompression 0\n                -transparencyAlgorithm \"frontAndBackCull\" \n                -transpInShadows 0\n                -cullingOverride \"none\" \n                -lowQualityLighting 0\n                -maximumNumHardwareLights 0\n                -occlusionCulling 0\n                -shadingModel 0\n                -useBaseRenderer 0\n                -useReducedRenderer 0\n                -smallObjectCulling 0\n                -smallObjectThreshold -1 \n                -interactiveDisableShadows 0\n"
 		+ "                -interactiveBackFaceCull 0\n                -sortTransparent 1\n                -controllers 1\n                -nurbsCurves 1\n                -nurbsSurfaces 1\n                -polymeshes 1\n                -subdivSurfaces 1\n                -planes 1\n                -lights 1\n                -cameras 1\n                -controlVertices 1\n                -hulls 1\n                -grid 1\n                -imagePlane 1\n                -joints 1\n                -ikHandles 1\n                -deformers 1\n                -dynamics 1\n                -particleInstancers 1\n                -fluids 1\n                -hairSystems 1\n                -follicles 1\n                -nCloths 1\n                -nParticles 1\n                -nRigids 1\n                -dynamicConstraints 1\n                -locators 1\n                -manipulators 1\n                -pluginShapes 1\n                -dimensions 1\n                -handles 1\n                -pivots 1\n                -textures 1\n                -strokes 1\n                -motionTrails 1\n"
 		+ "                -clipGhosts 1\n                -bluePencil 1\n                -greasePencils 0\n                -excludeObjectPreset \"All\" \n                -shadows 0\n                -captureSequenceNumber -1\n                -width 0\n                -height 0\n                -sceneRenderFilter 0\n                -displayMode \"centerEye\" \n                -viewColor 0 0 0 1 \n                -useCustomBackground 1\n                $editorName;\n            stereoCameraView -e -viewSelected 0 $editorName;\n            stereoCameraView -e \n                -pluginObjects \"gpuCacheDisplayFilter\" 1 \n                $editorName; };\n\t\tif (!$useSceneConfig) {\n\t\t\tpanel -e -l $label $panelName;\n\t\t}\n\t}\n\n\n\tif ($useSceneConfig) {\n        string $configName = `getPanel -cwl (localizedPanelLabel(\"Current Layout\"))`;\n        if (\"\" != $configName) {\n\t\t\tpanelConfiguration -edit -label (localizedPanelLabel(\"Current Layout\")) \n\t\t\t\t-userCreated false\n\t\t\t\t-defaultImage \"vacantCell.xP:/\"\n\t\t\t\t-image \"\"\n\t\t\t\t-sc false\n\t\t\t\t-configString \"global string $gMainPane; paneLayout -e -cn \\\"single\\\" -ps 1 100 100 $gMainPane;\"\n"
 		+ "\t\t\t\t-removeAllPanels\n\t\t\t\t-ap true\n\t\t\t\t\t(localizedPanelLabel(\"Persp View\")) \n\t\t\t\t\t\"modelPanel\"\n"
-		+ "\t\t\t\t\t\"$panelName = `modelPanel -unParent -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels `;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 1\\n    -activeComponentsXray 0\\n    -displayTextures 1\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 2511\\n    -height 985\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    $editorName\"\n"
-		+ "\t\t\t\t\t\"modelPanel -edit -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels  $panelName;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 1\\n    -activeComponentsXray 0\\n    -displayTextures 1\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 32768\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 1\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 2511\\n    -height 985\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    $editorName\"\n"
+		+ "\t\t\t\t\t\"$panelName = `modelPanel -unParent -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels `;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 1\\n    -activeComponentsXray 0\\n    -displayTextures 1\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 16384\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 0\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1794\\n    -height 817\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    $editorName\"\n"
+		+ "\t\t\t\t\t\"modelPanel -edit -l (localizedPanelLabel(\\\"Persp View\\\")) -mbv $menusOkayInPanels  $panelName;\\n$editorName = $panelName;\\nmodelEditor -e \\n    -cam `findStartUpCamera persp` \\n    -useInteractiveMode 0\\n    -displayLights \\\"default\\\" \\n    -displayAppearance \\\"smoothShaded\\\" \\n    -activeOnly 0\\n    -ignorePanZoom 0\\n    -wireframeOnShaded 0\\n    -headsUpDisplay 1\\n    -holdOuts 1\\n    -selectionHiliteDisplay 1\\n    -useDefaultMaterial 0\\n    -bufferMode \\\"double\\\" \\n    -twoSidedLighting 0\\n    -backfaceCulling 0\\n    -xray 0\\n    -jointXray 1\\n    -activeComponentsXray 0\\n    -displayTextures 1\\n    -smoothWireframe 0\\n    -lineWidth 1\\n    -textureAnisotropic 0\\n    -textureHilight 1\\n    -textureSampling 2\\n    -textureDisplay \\\"modulate\\\" \\n    -textureMaxSize 16384\\n    -fogging 0\\n    -fogSource \\\"fragment\\\" \\n    -fogMode \\\"linear\\\" \\n    -fogStart 0\\n    -fogEnd 100\\n    -fogDensity 0.1\\n    -fogColor 0.5 0.5 0.5 1 \\n    -depthOfFieldPreview 1\\n    -maxConstantTransparency 1\\n    -rendererName \\\"vp2Renderer\\\" \\n    -objectFilterShowInHUD 1\\n    -isFiltered 0\\n    -colorResolution 256 256 \\n    -bumpResolution 512 512 \\n    -textureCompression 0\\n    -transparencyAlgorithm \\\"frontAndBackCull\\\" \\n    -transpInShadows 0\\n    -cullingOverride \\\"none\\\" \\n    -lowQualityLighting 0\\n    -maximumNumHardwareLights 1\\n    -occlusionCulling 0\\n    -shadingModel 0\\n    -useBaseRenderer 0\\n    -useReducedRenderer 0\\n    -smallObjectCulling 0\\n    -smallObjectThreshold -1 \\n    -interactiveDisableShadows 0\\n    -interactiveBackFaceCull 0\\n    -sortTransparent 1\\n    -controllers 1\\n    -nurbsCurves 1\\n    -nurbsSurfaces 1\\n    -polymeshes 1\\n    -subdivSurfaces 1\\n    -planes 1\\n    -lights 1\\n    -cameras 1\\n    -controlVertices 1\\n    -hulls 1\\n    -grid 0\\n    -imagePlane 1\\n    -joints 1\\n    -ikHandles 1\\n    -deformers 1\\n    -dynamics 1\\n    -particleInstancers 1\\n    -fluids 1\\n    -hairSystems 1\\n    -follicles 1\\n    -nCloths 1\\n    -nParticles 1\\n    -nRigids 1\\n    -dynamicConstraints 1\\n    -locators 1\\n    -manipulators 1\\n    -pluginShapes 1\\n    -dimensions 1\\n    -handles 1\\n    -pivots 1\\n    -textures 1\\n    -strokes 1\\n    -motionTrails 1\\n    -clipGhosts 1\\n    -bluePencil 1\\n    -greasePencils 0\\n    -excludeObjectPreset \\\"All\\\" \\n    -shadows 0\\n    -captureSequenceNumber -1\\n    -width 1794\\n    -height 817\\n    -sceneRenderFilter 0\\n    $editorName;\\nmodelEditor -e -viewSelected 0 $editorName;\\nmodelEditor -e \\n    -pluginObjects \\\"gpuCacheDisplayFilter\\\" 1 \\n    $editorName\"\n"
 		+ "\t\t\t\t$configName;\n\n            setNamedPanelLayout (localizedPanelLabel(\"Current Layout\"));\n        }\n\n        panelHistory -e -clear mainPanelHistory;\n        sceneUIReplacement -clear;\n\t}\n\n\ngrid -spacing 5 -size 12 -divisions 5 -displayAxes yes -displayGridLines yes -displayDivisionLines yes -displayPerspectiveLabels no -displayOrthographicLabels no -displayAxesBold yes -perspectiveLabelPosition axis -orthographicLabelPosition edge;\nviewManip -drawCompass 0 -compassAngle 0 -frontParameters \"\" -homeParameters \"\" -selectionLockParameters \"\";\n}\n");
 	setAttr ".st" 3;
 createNode script -n "sceneConfigurationScriptNode";
 	rename -uid "AE806706-4A44-7AE0-1B04-7C838E0F8E40";
-	setAttr ".b" -type "string" "playbackOptions -min 20 -max 44 -ast -306 -aet 924 ";
+	setAttr ".b" -type "string" "playbackOptions -min 293 -max 311 -ast -306 -aet 924 ";
 	setAttr ".st" 6;
 createNode shadingEngine -n "lambert2SG";
 	rename -uid "409DFD66-4191-CC00-14FB-4EAC99A0BE8B";
@@ -6972,46 +6921,46 @@ createNode animCurveTL -n "R_leg_04_04_jnt_translateX";
 	rename -uid "481EE454-4FC1-D351-598E-08AA0CD660B3";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -0.4933434295998953 4 -0.4933434295998953
-		 20 -0.4933434295998953 186 -0.4933434295998953;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 -0.4933434295998953 4 -0.4933434295998953
+		 20 -0.4933434295998953 47 -0.4933434295998953 186 -0.4933434295998953;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "root_jnt_translateX";
 	rename -uid "FC533DC0-4D63-8B56-DA26-90A2BE212544";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "body_jnt_translateX";
 	rename -uid "48397A52-49B9-E440-B9A4-2EB90890DBB2";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -0.068015189909509555 4 -0.068015189909509555
-		 20 -0.13104661254587338 186 -0.068015189909509555;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.068015189909509555 4 -0.068015189909509555
+		 186 -0.068015189909509555;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "head_jnt_translateX";
 	rename -uid "34CA080F-4460-8EC9-424B-26AB1003632D";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -0.10345851435294659 4 -0.10345851435294659
-		 20 -0.10345851435294659 186 -0.10345851435294659;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.10345851435294659 4 -0.10345851435294659
+		 186 -0.10345851435294659;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "butt_jnt_translateX";
 	rename -uid "6D414149-4FC4-26F9-48AB-71AFFCFA8080";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0.19138657869564771 4 0.19138657869564771
-		 20 0.19138657869564771 186 0.19138657869564771;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0.19138657869564771 4 0.19138657869564771
+		 186 0.19138657869564771;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_wing_01_jnt_translateX";
 	rename -uid "7FC1404E-4AF5-4C53-561F-90AD5CDD474F";
 	setAttr ".tan" 5;
@@ -7043,146 +6992,146 @@ createNode animCurveTL -n "L_leg_01_01_jnt_translateX";
 	rename -uid "D3FD78FD-4F48-067D-EBB9-189FADA549B3";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 -0.038670120050312139 4 -0.038670120050312139
-		 20 -0.038670120050312139 44 -0.038670120050312139 186 -0.038670120050312139;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.038670120050312139 4 -0.038670120050312139
+		 186 -0.038670120050312139;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_01_02_jnt_translateX";
 	rename -uid "BF6F99A8-4FB2-E35B-C4AD-13892CBEB464";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0.074511950562142479 4 0.074511950562142479
-		 20 0.074511950562142479 186 0.074511950562142479;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0.074511950562142479 4 0.074511950562142479
+		 186 0.074511950562142479;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_01_03_jnt_translateX";
 	rename -uid "194C2A77-45DF-ABA2-C5E6-22BE07642773";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0.25793668995374547 4 0.25793668995374547
-		 20 0.25793668995374547 186 0.25793668995374547;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0.25793668995374547 4 0.25793668995374547
+		 186 0.25793668995374547;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_01_04_jnt_translateX";
 	rename -uid "01404B48-45C3-7898-DFA2-3AABA705D8C8";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0.38618217424646595 4 0.38618217424646595
-		 20 0.38618217424646595 186 0.38618217424646595;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 0.38618217424646595 4 0.38618217424646595
+		 20 0.38618217424646595 47 0.38618217424646595 186 0.38618217424646595;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "L_leg_02_01_jnt_translateX";
 	rename -uid "47293658-4EAF-58B5-55A6-4E8FDE143B36";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 0.011742389266334925 4 0.011742389266334925
-		 20 0.011742389266334925 44 0.011742389266334925 186 0.011742389266334925;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0.011742389266334925 4 0.011742389266334925
+		 186 0.011742389266334925;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_02_02_jnt_translateX";
 	rename -uid "0D47E218-47A1-C644-4C76-C49DF0FE604E";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0.080135480220840924 4 0.080135480220840924
-		 20 0.080135480220840924 186 0.080135480220840924;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0.080135480220840924 4 0.080135480220840924
+		 186 0.080135480220840924;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_02_03_jnt_translateX";
 	rename -uid "3492AEFC-43AC-203A-EAF7-AD86861C48D1";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0.27740356224843427 4 0.27740356224843427
-		 20 0.27740356224843427 186 0.27740356224843427;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0.27740356224843427 4 0.27740356224843427
+		 186 0.27740356224843427;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_02_04_jnt_translateX";
 	rename -uid "0E0D7CFE-4B6A-A314-7AC0-58BA3CB2EB03";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0.41532792729884987 4 0.41532792729884987
-		 20 0.41532792729884987 186 0.41532792729884987;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 0.41532792729884987 4 0.41532792729884987
+		 20 0.41532792729884987 47 0.41532792729884987 186 0.41532792729884987;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "L_leg_03_01_jnt_translateX";
 	rename -uid "B5F0F9EE-4D8A-201C-4991-E1A75DE5BC5B";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 0.073445463603367109 4 0.073445463603367109
-		 20 0.073445463603367109 44 0.073445463603367109 186 0.073445463603367109;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0.073445463603367109 4 0.073445463603367109
+		 186 0.073445463603367109;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_03_02_jnt_translateX";
 	rename -uid "8DF36260-4169-433B-13D1-23A6EA886AE5";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0.088736648445999156 4 0.088736648445999156
-		 20 0.088736648445999156 186 0.088736648445999156;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0.088736648445999156 4 0.088736648445999156
+		 186 0.088736648445999156;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_03_03_jnt_translateX";
 	rename -uid "66E3B3C3-4BAA-536E-97A7-58BD42CBA947";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0.30717807284700432 4 0.30717807284700432
-		 20 0.30717807284700432 186 0.30717807284700432;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0.30717807284700432 4 0.30717807284700432
+		 186 0.30717807284700432;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_03_04_jnt_translateX";
 	rename -uid "C1214935-4BBA-E3C8-BF40-50AF3CDF0B53";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0.45990625092602455 4 0.45990625092602455
-		 20 0.45990625092602455 186 0.45990625092602455;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 0.45990625092602455 4 0.45990625092602455
+		 20 0.45990625092602455 47 0.45990625092602455 186 0.45990625092602455;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "L_leg_04_01_jnt_translateX";
 	rename -uid "62CC994A-4192-91EF-8A79-EBA3385A9C17";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 0.12527309840775305 4 0.12527309840775305
-		 20 0.12527309840775305 44 0.12527309840775305 186 0.12527309840775305;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0.12527309840775305 4 0.12527309840775305
+		 186 0.12527309840775305;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_04_02_jnt_translateX";
 	rename -uid "CC71B2E9-49C4-F499-6078-FDB66CAD25E2";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0.095188281077866435 4 0.095188281077866435
-		 20 0.095188281077866435 186 0.095188281077866435;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0.095188281077866435 4 0.095188281077866435
+		 186 0.095188281077866435;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_04_03_jnt_translateX";
 	rename -uid "D0C72C2B-41A2-CBE0-9D9B-799AE6587C94";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0.32951157443039886 4 0.32951157443039886
-		 20 0.32951157443039886 186 0.32951157443039886;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0.32951157443039886 4 0.32951157443039886
+		 186 0.32951157443039886;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_04_04_jnt_translateX";
 	rename -uid "03314605-40EC-338D-9543-0C872694DC66";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0.49334391425945257 4 0.49334391425945257
-		 20 0.49334391425945257 186 0.49334391425945257;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 0.49334391425945257 4 0.49334391425945257
+		 20 0.49334391425945257 47 0.49334391425945257 186 0.49334391425945257;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "R_wing_01_jnt_translateX";
 	rename -uid "C8376A7E-4BAE-2F91-2E39-88A278F2F30A";
 	setAttr ".tan" 5;
@@ -7214,180 +7163,181 @@ createNode animCurveTL -n "R_leg_01_01_jnt_translateX";
 	rename -uid "EB187B72-40E7-24E7-9A0F-0F8277BF60F6";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 -0.038670089909509556 4 -0.038670089909509556
-		 20 -0.038670089909509556 44 -0.038670089909509556 186 -0.038670089909509556;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.038670089909509556 4 -0.038670089909509556
+		 186 -0.038670089909509556;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_01_02_jnt_translateX";
 	rename -uid "3AF33D59-445B-841D-B5DA-5C905E0E5B85";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -0.07451200395351254 4 -0.07451200395351254
-		 20 -0.07451200395351254 186 -0.07451200395351254;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.07451200395351254 4 -0.07451200395351254
+		 186 -0.07451200395351254;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_01_03_jnt_translateX";
 	rename -uid "7A713EFB-4E6B-8796-0D12-57AD2FF6437E";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -0.2579366466806684 4 -0.2579366466806684
-		 20 -0.2579366466806684 186 -0.2579366466806684;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.2579366466806684 4 -0.2579366466806684
+		 186 -0.2579366466806684;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_01_04_jnt_translateX";
 	rename -uid "BDC359F1-4810-61B6-B52D-F8887D07403A";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -0.38618227913184411 4 -0.38618227913184411
-		 20 -0.38618227913184411 186 -0.38618227913184411;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 -0.38618227913184411 4 -0.38618227913184411
+		 20 -0.38618227913184411 47 -0.38618227913184411 186 -0.38618227913184411;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "R_leg_02_01_jnt_translateX";
 	rename -uid "FC62109C-4692-C25A-A9AD-9AA59CA305CD";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 0.011742410090490445 4 0.011742410090490445
-		 20 0.011742410090490445 44 0.011742410090490445 186 0.011742410090490445;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0.011742410090490445 4 0.011742410090490445
+		 186 0.011742410090490445;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_02_02_jnt_translateX";
 	rename -uid "216DF5B1-4290-727D-E2C2-16A47DB64753";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -0.080135602585429344 4 -0.080135602585429344
-		 20 -0.080135602585429344 186 -0.080135602585429344;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.080135602585429344 4 -0.080135602585429344
+		 186 -0.080135602585429344;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_02_03_jnt_translateX";
 	rename -uid "E7770668-4B98-026F-4BCA-2D9C69DFBC33";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -0.27740309784629619 4 -0.27740309784629619
-		 20 -0.27740309784629619 186 -0.27740309784629619;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.27740309784629619 4 -0.27740309784629619
+		 186 -0.27740309784629619;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_02_04_jnt_translateX";
 	rename -uid "29DD7B6D-4711-5DF9-6D7E-2FB5C33B666B";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -0.41532828311842374 4 -0.41532828311842374
-		 20 -0.41532828311842374 186 -0.41532828311842374;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 -0.41532828311842374 4 -0.41532828311842374
+		 20 -0.41532828311842374 47 -0.41532828311842374 186 -0.41532828311842374;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "R_leg_03_01_jnt_translateX";
 	rename -uid "9D1F247F-4C85-D95E-ADA5-98A2FCCB0B5F";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 0.073445810090490463 4 0.073445810090490463
-		 20 0.073445810090490463 44 0.073445810090490463 186 0.073445810090490463;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0.073445810090490463 4 0.073445810090490463
+		 186 0.073445810090490463;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_03_02_jnt_translateX";
 	rename -uid "08A416B5-402F-0A64-A1AD-06BD2C2C0BAE";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -0.088736206432075332 4 -0.088736206432075332
-		 20 -0.088736206432075332 186 -0.088736206432075332;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.088736206432075332 4 -0.088736206432075332
+		 186 -0.088736206432075332;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_03_03_jnt_translateX";
 	rename -uid "63228A5F-4A0B-CF53-A965-5DBB09B49DFF";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -0.30717799230088078 4 -0.30717799230088078
-		 20 -0.30717799230088078 186 -0.30717799230088078;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.30717799230088078 4 -0.30717799230088078
+		 186 -0.30717799230088078;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_03_04_jnt_translateX";
 	rename -uid "6D1E7A9C-4613-132C-708F-7C8F6D10D449";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -0.45990627251258703 4 -0.45990627251258703
-		 20 -0.45990627251258703 186 -0.45990627251258703;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 -0.45990627251258703 4 -0.45990627251258703
+		 20 -0.45990627251258703 47 -0.45990627251258703 186 -0.45990627251258703;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "R_leg_04_01_jnt_translateX";
 	rename -uid "D41B5E74-4DD8-C2D7-D015-79B663974789";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 0.12527338719104616 4 0.12527338719104616
-		 20 0.12527338719104616 44 0.12527338719104616 186 0.12527338719104616;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0.12527338719104616 4 0.12527338719104616
+		 186 0.12527338719104616;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_04_02_jnt_translateX";
 	rename -uid "F54F45B7-438B-ADBB-FDA9-1192B3466C4E";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -0.095188315137092416 4 -0.095188315137092416
-		 20 -0.095188315137092416 186 -0.095188315137092416;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.095188315137092416 4 -0.095188315137092416
+		 186 -0.095188315137092416;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_04_03_jnt_translateX";
 	rename -uid "4E334DB3-40E5-26D7-F03B-33B5D77C0347";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -0.32951152080411122 4 -0.32951152080411122
-		 20 -0.32951152080411122 186 -0.32951152080411122;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.32951152080411122 4 -0.32951152080411122
+		 186 -0.32951152080411122;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_04_04_jnt_translateY";
 	rename -uid "0B6F3B12-42D9-B556-7ADE-53BE01A97375";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -4.0421059646697291e-17 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 -4.0421059646697291e-17 4 0 20 0 47 0
+		 186 0;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "root_jnt_translateY";
 	rename -uid "A926BA81-4334-946D-2B0F-A1816F95F31E";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0.031426665998628873 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "body_jnt_translateY";
 	rename -uid "34FEB570-47CD-8D6B-94D5-C2BDFEF2657F";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
 	setAttr -s 4 ".ktv[0:3]"  0 0.040080918346891162 4 0.040080918346891162
-		 20 0.30297650047449265 186 0.040080918346891162;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
+		 20 0.18847330980163662 186 0.040080918346891162;
+	setAttr -s 4 ".kit[0:3]"  3 1 18 1;
 	setAttr -s 4 ".kix[1:3]"  1 1 1;
 	setAttr -s 4 ".kiy[1:3]"  0 0 0;
 createNode animCurveTL -n "head_jnt_translateY";
 	rename -uid "10868DD8-4A72-6BF5-8BE2-039A6E8401FE";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0.060086351315113272 4 0.060086351315113272
-		 20 0.060086351315113272 186 0.060086351315113272;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0.060086351315113272 4 0.060086351315113272
+		 186 0.060086351315113272;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "butt_jnt_translateY";
 	rename -uid "AB41BA02-426F-72A8-8D6F-0DB6C1C59203";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0.057603654988362604 4 0.057603654988362604
-		 20 0.057603654988362604 186 0.057603654988362604;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0.057603654988362604 4 0.057603654988362604
+		 186 0.057603654988362604;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_wing_01_jnt_translateY";
 	rename -uid "2766F771-45A4-E48B-69DA-6CA11CBAFD51";
 	setAttr ".tan" 5;
@@ -7419,134 +7369,134 @@ createNode animCurveTL -n "L_leg_01_01_jnt_translateY";
 	rename -uid "E2ECDD37-4643-A86D-40F0-E3A339257E0E";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 -0.040080918346891162 4 -0.040080918346891162
-		 20 -0.040080918346891162 44 -0.040080918346891162 186 -0.040080918346891162;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.040080918346891162 4 -0.040080918346891162
+		 186 -0.040080918346891162;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_01_02_jnt_translateY";
 	rename -uid "8FAE3325-4429-A90D-B846-15B9070A6D6B";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_01_03_jnt_translateY";
 	rename -uid "AEA6E7FF-455A-4F0A-CC48-A096E0FEF41A";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_01_04_jnt_translateY";
 	rename -uid "3F495CB0-469F-EC7D-CE3D-D191C3CB1665";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 0 4 0 20 0 47 0 186 0;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "L_leg_02_01_jnt_translateY";
 	rename -uid "09F19B36-4D17-29DD-B5FC-6AAA8EB21905";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 -0.040080918346891162 4 -0.040080918346891162
-		 20 -0.040080918346891162 44 -0.040080918346891162 186 -0.040080918346891162;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.040080918346891162 4 -0.040080918346891162
+		 186 -0.040080918346891162;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_02_02_jnt_translateY";
 	rename -uid "7AD3ED0A-4E16-406C-1E48-BBB2634AE9AB";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_02_03_jnt_translateY";
 	rename -uid "761EFAC4-4039-1D6C-BFF8-F88A98580DAC";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_02_04_jnt_translateY";
 	rename -uid "F175490A-4D7E-B148-73F0-CBB5735BF883";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 0 4 0 20 0 47 0 186 0;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "L_leg_03_01_jnt_translateY";
 	rename -uid "8CBE0D21-4164-EFE7-8FAA-ACB3E9E1DC17";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 -0.040080918346891162 4 -0.040080918346891162
-		 20 -0.040080918346891162 44 -0.040080918346891162 186 -0.040080918346891162;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.040080918346891162 4 -0.040080918346891162
+		 186 -0.040080918346891162;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_03_02_jnt_translateY";
 	rename -uid "597B542F-45B0-A998-8E79-98853C63936A";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_03_03_jnt_translateY";
 	rename -uid "502EFC6C-4823-2BCB-1B04-DC847A92B5D5";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_03_04_jnt_translateY";
 	rename -uid "015172E0-454E-8E13-A15C-748708E7A061";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 0 4 0 20 0 47 0 186 0;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "L_leg_04_01_jnt_translateY";
 	rename -uid "0CE0D7C7-4C45-1A18-B722-EA9C2EE6103C";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 -0.040080918346891162 4 -0.040080918346891162
-		 20 -0.040080918346891162 44 -0.040080918346891162 186 -0.040080918346891162;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.040080918346891162 4 -0.040080918346891162
+		 186 -0.040080918346891162;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_04_02_jnt_translateY";
 	rename -uid "6462DE67-4FA4-20E6-A79C-749610C5A2E1";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_04_03_jnt_translateY";
 	rename -uid "C1D7A64F-4ABB-9C42-D23C-4E9298B21C05";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_04_04_jnt_translateY";
 	rename -uid "F4D62EE5-4355-5B42-BDAD-669F7E1F3297";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 0 4 0 20 0 47 0 186 0;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "R_wing_01_jnt_translateY";
 	rename -uid "960A9BA1-4138-10FD-90F1-D68AF33A033C";
 	setAttr ".tan" 5;
@@ -7578,167 +7528,170 @@ createNode animCurveTL -n "R_leg_01_01_jnt_translateY";
 	rename -uid "6E9AA6B1-4D70-EF8A-EC89-C0B3FAE53FE7";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 -0.040080918346891162 4 -0.040080918346891162
-		 20 -0.040080918346891162 44 -0.040080918346891162 186 -0.040080918346891162;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.040080918346891162 4 -0.040080918346891162
+		 186 -0.040080918346891162;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_01_02_jnt_translateY";
 	rename -uid "B82F1C19-463A-4A0B-2BF0-B7912C723B37";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -7.144699644437581e-18 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -7.144699644437581e-18 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_01_03_jnt_translateY";
 	rename -uid "5ADB29DC-470F-36D3-3FE6-9FAEE3369F7B";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -2.4732599361540206e-17 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -2.4732599361540206e-17 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_01_04_jnt_translateY";
 	rename -uid "C38E9687-4FA0-1F75-AF35-F1B9D8BA4947";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -3.7029767730498426e-17 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 -3.7029767730498426e-17 4 0 20 0 47 0
+		 186 0;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "R_leg_02_01_jnt_translateY";
 	rename -uid "E1495AA1-402C-120D-8FBA-F0B5C05AAC05";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 -0.040080918346891162 4 -0.040080918346891162
-		 20 -0.040080918346891162 44 -0.040080918346891162 186 -0.040080918346891162;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.040080918346891162 4 -0.040080918346891162
+		 186 -0.040080918346891162;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_02_02_jnt_translateY";
 	rename -uid "3448769C-4544-9348-759F-D494E7E0FF79";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -8.9730728226286019e-18 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -8.9730728226286019e-18 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_02_03_jnt_translateY";
 	rename -uid "15B863E5-47A8-427B-055E-E7BA47A69CEA";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -3.1061818948893551e-17 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -3.1061818948893551e-17 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_02_04_jnt_translateY";
 	rename -uid "8AD7E8AB-491F-C698-4B90-849981EB11DA";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -4.6505839732940835e-17 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 -4.6505839732940835e-17 4 0 20 0 47 0
+		 186 0;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "R_leg_03_01_jnt_translateY";
 	rename -uid "A6BA932F-48C7-B85F-A3B7-F08FB9D8B7C1";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 -0.040080918346891162 4 -0.040080918346891162
-		 20 -0.040080918346891162 44 -0.040080918346891162 186 -0.040080918346891162;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.040080918346891162 4 -0.040080918346891162
+		 186 -0.040080918346891162;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_03_02_jnt_translateY";
 	rename -uid "2135F519-481F-E4C0-18C0-F59158B50D81";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -9.6605527962659452e-18 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -9.6605527962659452e-18 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_03_03_jnt_translateY";
 	rename -uid "382DEE85-456B-7991-1FAB-8D8049E76A11";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -3.3441797538356516e-17 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -3.3441797538356516e-17 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_03_04_jnt_translateY";
 	rename -uid "05C207BA-4834-0908-FDE9-349C176F085E";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -5.0068949595060032e-17 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 -5.0068949595060032e-17 4 0 20 0 47 0
+		 186 0;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "R_leg_04_01_jnt_translateY";
 	rename -uid "30CB0F1D-445F-2264-E5F4-24B52EBA6D26";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 -0.040080918346891162 4 -0.040080918346891162
-		 20 -0.040080918346891162 44 -0.040080918346891162 186 -0.040080918346891162;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.040080918346891162 4 -0.040080918346891162
+		 186 -0.040080918346891162;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_04_02_jnt_translateY";
 	rename -uid "5433F696-419F-0522-5D67-98B8EADFF8D9";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -7.7990651686259939e-18 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -7.7990651686259939e-18 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_04_03_jnt_translateY";
 	rename -uid "3170191B-40B6-9A4E-B6B4-F59B8C2CABBD";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -2.6997938764134982e-17 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -2.6997938764134982e-17 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_04_04_jnt_translateZ";
 	rename -uid "F5957486-4401-9B57-FDF9-54819855FBBF";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 7.830147461262982e-07 4 7.830147461262982e-07
-		 20 7.830147461262982e-07 186 7.830147461262982e-07;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 7.830147461262982e-07 4 7.830147461262982e-07
+		 20 7.830147461262982e-07 47 7.830147461262982e-07 186 7.830147461262982e-07;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "root_jnt_translateZ";
 	rename -uid "0BB66F8E-4D4C-7C6A-365F-2FBB6107CCE5";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "body_jnt_translateZ";
 	rename -uid "45F474E8-4991-1739-3F70-20BC2AC5F4B2";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -9.8844446681720556e-17 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -9.8844446681720556e-17 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "head_jnt_translateZ";
 	rename -uid "FC939D8E-4F7A-2E7C-424B-FBAF3DA20D02";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 3.7747435139729918e-17 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 3.7747435139729918e-17 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "butt_jnt_translateZ";
 	rename -uid "326A2200-418C-188D-4137-82BACE23C911";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 4.4484334994199154e-17 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 4.4484334994199154e-17 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_wing_01_jnt_translateZ";
 	rename -uid "74FEFA3C-49D6-BAF0-9D6B-52958E34D3AA";
 	setAttr ".tan" 5;
@@ -7770,134 +7723,136 @@ createNode animCurveTL -n "L_leg_01_01_jnt_translateZ";
 	rename -uid "11A3DF15-402A-2805-E8AC-89ADA3231902";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 0.026914141916590886 4 0.026914141916590886
-		 20 0.026914141916590886 44 0.026914141916590886 186 0.026914141916590886;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0.026914141916590886 4 0.026914141916590886
+		 186 0.026914141916590886;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_01_02_jnt_translateZ";
 	rename -uid "635C28DA-4EAC-C3B5-2749-A4963857FD1C";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 2.3865405075430921e-18 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 2.3865405075430921e-18 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_01_03_jnt_translateZ";
 	rename -uid "4BEC08DB-41C7-DC4F-76DA-1C8D9DD5C96A";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -9.9153459339682734e-17 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -9.9153459339682734e-17 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_01_04_jnt_translateZ";
 	rename -uid "9832F28C-4464-D3B7-8EBC-83A013547174";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -1.8437770628380044e-16 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 -1.8437770628380044e-16 4 0 20 0 47 0
+		 186 0;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "L_leg_02_01_jnt_translateZ";
 	rename -uid "8172CC73-4F28-DCBC-88D0-C3982F9F7BD3";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 0.042987313312915422 4 0.042987313312915422
-		 20 0.042987313312915422 44 0.042987313312915422 186 0.042987313312915422;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0.042987313312915422 4 0.042987313312915422
+		 186 0.042987313312915422;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_02_02_jnt_translateZ";
 	rename -uid "AC450564-4729-BAAC-7F37-1F95B899026C";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 3.3742760395187522e-17 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 3.3742760395187522e-17 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_02_03_jnt_translateZ";
 	rename -uid "AEAFCAAB-41A4-86CF-07BA-EDADC52880A1";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 5.3290705182007512e-17 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 5.3290705182007512e-17 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_02_04_jnt_translateZ";
 	rename -uid "A6799575-4489-F21A-532B-B39F63A83D5F";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 1.5987211554602254e-16 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 1.5987211554602254e-16 4 0 20 0 47 0 186 0;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "L_leg_03_01_jnt_translateZ";
 	rename -uid "6BDB74D4-4D89-AF14-52D0-85AC3EF11494";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 0.039971561722415956 4 0.039971561722415956
-		 20 0.039971561722415956 44 0.039971561722415956 186 0.039971561722415956;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0.039971561722415956 4 0.039971561722415956
+		 186 0.039971561722415956;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_03_02_jnt_translateZ";
 	rename -uid "2B8B2143-4CD7-5DB7-4961-508F820CADFA";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 2.5384092485209951e-17 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 2.5384092485209951e-17 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_03_03_jnt_translateZ";
 	rename -uid "B818CA3F-4B54-B1ED-846D-F7A2961816DC";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -5.3290705182007506e-17 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -5.3290705182007506e-17 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_03_04_jnt_translateZ";
 	rename -uid "9E75F505-4BBC-89BA-8B47-3EB79F1B42A6";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 3.5527136788005004e-17 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 3.5527136788005004e-17 4 0 20 0 47 0 186 0;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "L_leg_04_01_jnt_translateZ";
 	rename -uid "3EC6F312-48B4-90C1-6941-C5B3B4FE6EBA";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 0.021781893812896573 4 0.021781893812896573
-		 20 0.021781893812896573 44 0.021781893812896573 186 0.021781893812896573;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0.021781893812896573 4 0.021781893812896573
+		 186 0.021781893812896573;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_04_02_jnt_translateZ";
 	rename -uid "3D101093-4AAC-CECE-EC28-749510564A96";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -1.4426528957452715e-17 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -1.4426528957452715e-17 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_04_03_jnt_translateZ";
 	rename -uid "EF13CCC5-44FB-D1E6-BAA7-CFA25CFE8EA3";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -2.1210682383472353e-16 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -2.1210682383472353e-16 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "L_leg_04_04_jnt_translateZ";
 	rename -uid "8A82D732-4D61-0346-861C-EDA61B4B5212";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -1.6282096309055682e-17 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 -1.6282096309055682e-17 4 0 20 0 47 0
+		 186 0;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "R_wing_01_jnt_translateZ";
 	rename -uid "477D8BC7-4F41-5CA7-AFDE-31A1C14605AA";
 	setAttr ".tan" 5;
@@ -7929,177 +7884,184 @@ createNode animCurveTL -n "R_leg_01_01_jnt_translateZ";
 	rename -uid "C6D86BD4-4F35-E8DC-7C9A-12AC64E47A5D";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 -0.026914100000000094 4 -0.026914100000000094
-		 20 -0.026914100000000094 44 -0.026914100000000094 186 -0.026914100000000094;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.026914100000000094 4 -0.026914100000000094
+		 186 -0.026914100000000094;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_01_02_jnt_translateZ";
 	rename -uid "A3E39B6E-4C62-4C47-081B-5DBD1311B890";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 4.1616114301312738e-08 4 4.1616114301312738e-08
-		 20 4.1616114301312738e-08 186 4.1616114301312738e-08;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 4.1616114301312738e-08 4 4.1616114301312738e-08
+		 186 4.1616114301312738e-08;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_01_03_jnt_translateZ";
 	rename -uid "AEEB1B02-48F5-13EF-8F51-ECBE5D9BC7F6";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -6.1812629618351874e-07 4 -6.1812629618351874e-07
-		 20 -6.1812629618351874e-07 186 -6.1812629618351874e-07;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -6.1812629618351874e-07 4 -6.1812629618351874e-07
+		 186 -6.1812629618351874e-07;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_01_04_jnt_translateZ";
 	rename -uid "4C657EC1-4A7D-53AB-ABCA-3787B62C29ED";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 1.2387347133913097e-06 4 1.2387347133913097e-06
-		 20 1.2387347133913097e-06 186 1.2387347133913097e-06;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 1.2387347133913097e-06 4 1.2387347133913097e-06
+		 20 1.2387347133913097e-06 47 1.2387347133913097e-06 186 1.2387347133913097e-06;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "R_leg_02_01_jnt_translateZ";
 	rename -uid "1A0841F9-45ED-7FDD-E609-E4B08C01D152";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 -0.042987300000000089 4 -0.042987300000000089
-		 20 -0.042987300000000089 44 -0.042987300000000089 186 -0.042987300000000089;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.042987300000000089 4 -0.042987300000000089
+		 186 -0.042987300000000089;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_02_02_jnt_translateZ";
 	rename -uid "6A992211-4276-76B3-7197-7995F285BF26";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -1.1425416808208411e-08 4 -1.1425416808208411e-08
-		 20 -1.1425416808208411e-08 186 -1.1425416808208411e-08;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -1.1425416808208411e-08 4 -1.1425416808208411e-08
+		 186 -1.1425416808208411e-08;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_02_03_jnt_translateZ";
 	rename -uid "64B847D9-4FDD-07D3-BC30-27B36BC97A50";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -1.9538838559540751e-07 4 -1.9538838559540751e-07
-		 20 -1.9538838559540751e-07 186 -1.9538838559540751e-07;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -1.9538838559540751e-07 4 -1.9538838559540751e-07
+		 186 -1.9538838559540751e-07;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_02_04_jnt_translateZ";
 	rename -uid "5A72FBA0-4C24-E1E3-3C9A-75A6EAF04A5D";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 5.8519633899578599e-07 4 5.8519633899578599e-07
-		 20 5.8519633899578599e-07 186 5.8519633899578599e-07;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 5.8519633899578599e-07 4 5.8519633899578599e-07
+		 20 5.8519633899578599e-07 47 5.8519633899578599e-07 186 5.8519633899578599e-07;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "R_leg_03_01_jnt_translateZ";
 	rename -uid "29097FEE-4FC6-12EB-FB4B-6EB981FBCD0A";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 -0.039971600000000114 4 -0.039971600000000114
-		 20 -0.039971600000000114 44 -0.039971600000000114 186 -0.039971600000000114;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.039971600000000114 4 -0.039971600000000114
+		 186 -0.039971600000000114;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_03_02_jnt_translateZ";
 	rename -uid "521EF957-4D42-1410-0FBE-64A9932B93A7";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -6.3569635013749346e-07 4 -6.3569635013749346e-07
-		 20 -6.3569635013749346e-07 186 -6.3569635013749346e-07;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -6.3569635013749346e-07 4 -6.3569635013749346e-07
+		 186 -6.3569635013749346e-07;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_03_03_jnt_translateZ";
 	rename -uid "035FADEC-48A9-5A50-68F2-7EAC2C30F230";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 2.2208684491431541e-09 4 2.2208684491431541e-09
-		 20 2.2208684491431541e-09 186 2.2208684491431541e-09;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 2.2208684491431541e-09 4 2.2208684491431541e-09
+		 186 2.2208684491431541e-09;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_03_04_jnt_translateZ";
 	rename -uid "6C1ECE47-465A-2969-C20A-F4874F8C2012";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 7.6017292011343334e-07 4 7.6017292011343334e-07
-		 20 7.6017292011343334e-07 186 7.6017292011343334e-07;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 7.6017292011343334e-07 4 7.6017292011343334e-07
+		 20 7.6017292011343334e-07 47 7.6017292011343334e-07 186 7.6017292011343334e-07;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTL -n "R_leg_04_01_jnt_translateZ";
 	rename -uid "3770DD94-48EB-FC67-44B8-7B92B2E8A42E";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 5 ".ktv[0:4]"  0 -0.021781900000000104 4 -0.021781900000000104
-		 20 -0.021781900000000104 44 -0.021781900000000104 186 -0.021781900000000104;
-	setAttr -s 5 ".kit[0:4]"  3 1 3 1 1;
-	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
-	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -0.021781900000000104 4 -0.021781900000000104
+		 186 -0.021781900000000104;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_04_02_jnt_translateZ";
 	rename -uid "2B3794C8-4D76-A4D4-11BE-79AA3944A197";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 3.9860781022582615e-08 4 3.9860781022582615e-08
-		 20 3.9860781022582615e-08 186 3.9860781022582615e-08;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 3.9860781022582615e-08 4 3.9860781022582615e-08
+		 186 3.9860781022582615e-08;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTL -n "R_leg_04_03_jnt_translateZ";
 	rename -uid "18631C63-45AA-9632-F7F3-258915F05D40";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 -6.0977141309592757e-07 4 -6.0977141309592757e-07
-		 20 -6.0977141309592757e-07 186 -6.0977141309592757e-07;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 -6.0977141309592757e-07 4 -6.0977141309592757e-07
+		 186 -6.0977141309592757e-07;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTA -n "R_leg_04_04_jnt_rotateX";
 	rename -uid "1E0EB3A6-46F0-61D1-5B91-EB9744F42EAE";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 0 23 18.049753064191744 26 20.399645579580255
+		 29 20.429584958215035 32 13.718049866969885 35 -1.2178078927398841 38 -2.0783194860947143
+		 41 -2.3308427836969523 44 -2.6338817904350225 47 0 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 1 0.36881758073865306 0.95016256084294182 
+		0.99999126255234538 0.72968024253309327 0.43237582975186289 0.99285919993216154 0.99937898382069368 
+		0.99910603788752284 1 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0 0.92950179781326259 0.31175488444029659 
+		0.0041802893400467323 -0.68378852261269052 -0.90169348552952755 -0.11929211671383917 
+		-0.035237007499465449 -0.042274401908198145 0 0;
 createNode animCurveTA -n "root_jnt_rotateX";
 	rename -uid "A3DE2AE9-4BB0-C407-6F7C-08AF294417B9";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTA -n "body_jnt_rotateX";
 	rename -uid "99889298-4A0B-7CEB-117C-42B58CA26202";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTA -n "head_jnt_rotateX";
 	rename -uid "126CEC17-4131-B15B-8356-1E8E3E8F1C15";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTA -n "butt_jnt_rotateX";
 	rename -uid "36413C8D-40B4-4ED9-661F-3F9D5F79DD55";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTA -n "L_wing_01_jnt_rotateX";
 	rename -uid "AFA2088A-4F01-AB5F-0007-5BBB45C48362";
 	setAttr ".tan" 5;
@@ -8154,141 +8116,240 @@ createNode animCurveTA -n "L_leg_01_01_jnt_rotateX";
 	rename -uid "E06035B1-4649-7C88-6414-AFA5CF99FAFD";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 11 ".ktv[0:10]"  0 0 4 0 20 0 23 -0.19865391917444875 26 -1.3881661597962838
-		 29 -3.5976126257658185 33 -17.025653687472364 36 -11.984179781862537 40 -11.58115163673469
-		 44 0 186 0;
-	setAttr -s 11 ".kit[0:10]"  3 1 3 3 3 3 3 3 
-		3 1 1;
-	setAttr -s 11 ".kix[1:10]"  1 1 1 1 1 1 1 1 1 1;
-	setAttr -s 11 ".kiy[1:10]"  0 0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 2.0554434915238597 23 2.3542366425776264
+		 26 2.3626524143470009 29 2.3654358469799805 32 2.2876942615064508 35 2.2205344241498004
+		 38 2.6609852636636675 41 2.6028958731693019 44 2.6302126054055055 47 2.0554434915238597
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.99855530419481575 0.99913088044367393 
+		0.99999930961370398 0.99999992447928487 0.99994109215654103 0.99995603618776741 0.99811431203698142 
+		0.99996710901150532 0.99999272626513791 0.99855530419481575 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.053733643691815589 0.041683135005045301 
+		0.001175062600528081 0.00038864048227316313 -0.010854133626597396 -0.009376870034741417 
+		0.061382571687272881 -0.0081105422243016381 0.0038141076042501956 0.053733643691815589 
+		0;
 createNode animCurveTA -n "L_leg_01_02_jnt_rotateX";
 	rename -uid "6FBC740D-412E-1AC3-F8D0-3AB5964E4828";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -0.34955464361566801 23 0.068315442160541265
+		 26 -0.13882675915655854 29 -0.10397697076296643 32 0.042809199350510606 35 0.13521561085016207
+		 38 -0.43985783638908488 41 -0.99658248911380354 44 -1.9757874835977542 47 -0.35057890867102703
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.99995812930860262 0.9983022248221205 
+		0.99958200650502249 0.99998816148327085 0.99979003921013276 0.99991677482731078 0.9967918291537422 
+		0.9969923805416423 0.99078246561760441 0.99995788358561288 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.0091509359980323241 0.058246612907570258 
+		-0.028910418042520872 0.0048658908031202607 0.020490912527300523 0.012901295243081484 
+		-0.080037799397140161 -0.077499633172736865 -0.13546256244697547 -0.0091777478164265965 
+		0;
 createNode animCurveTA -n "L_leg_01_03_jnt_rotateX";
 	rename -uid "4A8EDBD2-4AC0-44D5-AB37-63AEA3EA845B";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -1.3693732644272059 23 2.2723841257884208
+		 26 4.5904617292629943 29 9.4256660616629269 32 13.538595092642117 35 15.689129501024111
+		 38 11.399259747832879 41 8.0394758430682334 44 5.0251437442724232 47 -1.3612594157212803
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.99935800363859129 0.89138128399442729 
+		0.95140681663772542 0.82880182708994155 0.86717851835325366 0.95775475377252317 0.8578791784937182 
+		0.9053321356196754 0.92169221920223543 0.99936558183176294 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.035827092590517036 0.45325424051457719 
+		0.30793679425373904 0.5595422516775429 0.49799740692764255 0.2875862159877165 -0.51385145237407182 
+		-0.42470427854486892 -0.38792196774874521 -0.035615078970318681 0;
 createNode animCurveTA -n "L_leg_01_04_jnt_rotateX";
 	rename -uid "7D28E02D-4C9E-BF51-4C0A-A88046244A1B";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 9.1149077454883063 23 4.3502801812361902
+		 26 4.5111147923546309 29 4.3964092832199428 32 4.162144075183221 35 3.9701727810568812
+		 38 3.9239481417400421 41 4.0027128611958709 44 4.4800065695902767 47 9.1149077454883063
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.97268938661173387 0.83258755944792584 
+		0.99974794256336985 0.99987176997506966 0.99946547013137643 0.99964095956967736 0.99997917244894996 
+		0.99993953155765691 0.9977867398819058 0.97268938661173387 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.2321106571721534 -0.55389345171481008 
+		0.022451087731085187 -0.01601385671601931 -0.032692109370099087 -0.026794625405380242 
+		-0.0064540427882999515 0.010996964501784764 0.066495275891134006 0.2321106571721534 
+		0;
 createNode animCurveTA -n "L_leg_02_01_jnt_rotateX";
 	rename -uid "F9AF330B-44A5-2C0B-1E3F-0EA0C556F280";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 11 ".ktv[0:10]"  0 0 4 0 20 -5.1748059793077887 23 -5.1770638871454704
-		 26 -5.568679817524699 29 -5.7891464530262997 33 -5.8908860019219631 36 -2.077845406026436
-		 40 -1.3446905511787255 44 -5.1748059793077887 186 0;
-	setAttr -s 11 ".kit[0:10]"  3 1 3 3 3 3 3 3 
-		3 1 1;
-	setAttr -s 11 ".kix[1:10]"  1 1 1 1 1 1 1 1 1 1;
-	setAttr -s 11 ".kiy[1:10]"  0 0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 1.1942594762725949 23 1.6072271591036174
+		 26 1.6164650012630555 29 1.6227794297715947 32 1.4493062743368688 35 1.4591921716448206
+		 38 1.9103649899517994 41 1.5998634931589695 44 1.3319652937080426 47 1.1942594762725949
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.9995115879311246 0.99834172889223682 
+		0.9999991681495678 0.99999961133757032 0.99970679037103238 0.99999904734361522 0.99802166284909455 
+		0.99906152995234143 0.9993011421431045 0.9995115879311246 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.03125036946024435 0.057565548311984467 
+		0.0012898450187348858 0.00088166020017811197 -0.024214319855177149 0.001380330345320667 
+		0.06287098284525211 -0.043313501004730234 -0.037379503895677485 0.03125036946024435 
+		0;
 createNode animCurveTA -n "L_leg_02_02_jnt_rotateX";
 	rename -uid "20800289-4FEC-27E6-7F37-94A909EF43FB";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 1.1549835105923023 23 0.77505152446023073
+		 26 0.51502020376597624 29 0.11827896537812503 32 -0.070569643604343493 35 -0.20511155061234893
+		 38 0.078525164076800866 41 0.50044703459728412 44 0.87268144464839548 47 1.1549835105923023
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.99954316313389235 0.99859589047991959 
+		0.99934154374695205 0.9984691900452648 0.99965253913409446 0.99982359741543947 0.99921671626350572 
+		0.99826922684077479 0.99865209595444837 0.99954316313389235 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.030223584041159282 -0.052974026811413936 
+		-0.036283314918275467 -0.055310727082119412 -0.026359078184900051 -0.018782280246266728 
+		0.039572135898596039 0.058809444332705282 0.0519036727581699 0.030223584041159282 
+		0;
 createNode animCurveTA -n "L_leg_02_03_jnt_rotateX";
 	rename -uid "C9BA7370-436A-25B4-2802-1FBA3D037BEE";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -3.2859214398171206 23 4.6185832023384323
+		 26 12.907539284446486 29 7.847836936214458 32 4.9106514670688215 35 -2.8540413004055982
+		 38 -5.6257558571706303 41 -3.2256713367094436 44 1.8560053532103298 47 -3.2859214398171206
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.99632024162413335 0.67144298608638353 
+		0.65379389421903222 0.81674255519414563 0.92521667982303335 0.67800218416108604 0.93259710979745547 
+		0.94817527498889809 0.8155616081456829 0.99632024162413335 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.085708670098353437 0.74105621678480005 
+		0.75667267948691863 -0.57700225175898412 -0.37943918534758969 -0.7350598875416865 
+		-0.36091914717486601 0.31774777402796633 0.57867025439262687 -0.085708670098353437 
+		0;
 createNode animCurveTA -n "L_leg_02_04_jnt_rotateX";
 	rename -uid "92C75992-4D9B-E166-B0A0-4FB2228102B6";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 0 4 0 20 0 47 0 186 0;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTA -n "L_leg_03_01_jnt_rotateX";
 	rename -uid "50550CC5-429A-B24D-96BF-0AA65A06341A";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 10 ".ktv[0:9]"  0 0 4 0 20 0 26 -1.17787999267267 29 -1.2247256417016379
-		 33 -1.2463570812527449 36 2.3438552680004929 40 2.7169257689348587 44 0 186 0;
-	setAttr -s 10 ".kit[0:9]"  3 1 3 3 3 3 3 3 
-		1 1;
-	setAttr -s 10 ".kix[1:9]"  1 1 1 1 1 1 1 1 1;
-	setAttr -s 10 ".kiy[1:9]"  0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 3.5374700529118703 23 4.7353629176965111
+		 26 4.6631629330472961 29 4.7003439154695776 32 5.1391151348440571 35 5.2463232628162846
+		 38 4.7497025137708784 41 3.8665807243637196 44 3.8107630551617055 47 3.5374700529118703
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.99573901410035726 0.98629927933590833 
+		0.99994919039443586 0.99998652472438565 0.99812862615369069 0.99988798216857344 0.99760452447635328 
+		0.99248329284591974 0.99996963115152238 0.99573901410035726 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.092216136323576933 0.16496584974311426 
+		-0.010080507403514899 0.0051913745430140733 0.061149371644734454 0.014967401740401365 
+		-0.069175232159417357 -0.12238020028468879 -0.0077933801837437641 0.092216136323576933 
+		0;
 createNode animCurveTA -n "L_leg_03_02_jnt_rotateX";
 	rename -uid "B4BB8F8F-4ABE-9AB8-9FF3-36B661F1F427";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 11 ".ktv[0:10]"  0 0 4 0 23 -0.10596960770780742 26 -0.10601148827254879
+		 29 -0.10636675156261842 32 -0.10688250216817358 35 -0.10688250216817299 38 -0.10619243287349349
+		 41 -0.10602172407471755 44 -0.10596665380041452 186 0;
+	setAttr -s 11 ".kit[0:10]"  3 1 2 2 2 2 2 2 
+		2 2 1;
+	setAttr -s 11 ".kix[1:10]"  1 0.99999727101658409 0.99999999998290257 
+		0.99999999876971613 0.99999999740710943 1 0.99999999535816064 0.99999999971593589 
+		0.99999999997043765 1;
+	setAttr -s 11 ".kiy[1:10]"  0 -0.0023362275969379177 -5.8476299785541347e-06 
+		-4.9604112924434094e-05 -7.2012369302016066e-05 0 9.6351849625328221e-05 2.383544479934632e-05 
+		7.6892608522875822e-06 0;
 createNode animCurveTA -n "L_leg_03_03_jnt_rotateX";
 	rename -uid "EDB1BD2A-4A22-8F5A-3CE3-61909A4059FE";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 11 ".ktv[0:10]"  0 0 4 0 23 0.35395586462569556 26 6.2343738071644781
+		 29 6.697898368630498 32 3.6893089795041569 35 0.25534715906745686 38 2.843506135771833
+		 41 2.8746753301604224 44 2.8862859134873915 186 0;
+	setAttr -s 11 ".kit[0:10]"  3 1 2 2 2 2 2 2 
+		2 2 1;
+	setAttr -s 11 ".kix[1:10]"  1 0.999969554829373 0.77286548360786012 
+		0.99791220199010822 0.92195632210431766 0.90170887830393698 0.94047454193692637 0.99999053000609961 
+		0.99999868594986008 1;
+	setAttr -s 11 ".kiy[1:10]"  0 0.0078031669433379974 0.634569889175013 
+		0.064585115307271748 -0.38729386792444764 -0.43234372759166523 0.33986414339928345 
+		0.0043519993244028575 0.0016211411267986172 0;
 createNode animCurveTA -n "L_leg_03_04_jnt_rotateX";
 	rename -uid "D43EF5CA-4749-38C3-3712-4CA92DF890F4";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 4.1984014953457134 23 13.95212713976643
+		 26 5.0980841982492846 29 6.0950476819253305 32 9.3152979227084654 35 -5.4676753131627844
+		 38 -1.5171572134263276 41 4.906997235567462 44 4.050465398017197 47 4.1984014953457134
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.9940136547252485 0.59186011972523511 
+		0.62890185186413894 0.99044992022095535 0.912047146685105 0.43600092485733916 0.87562499536405503 
+		0.74441052424546417 0.99292440002133686 0.9940136547252485 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.10925591160094941 0.80604069294225489 
+		-0.77748470127833169 0.13787296883110681 0.41008535967961435 -0.89994621701718647 
+		0.48299158118304597 0.66772222622329502 -0.11874820353280402 0.10925591160094941 
+		0;
 createNode animCurveTA -n "L_leg_04_01_jnt_rotateX";
 	rename -uid "DB66E60D-4439-9ECA-1BAA-F780F027CD40";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 10 ".ktv[0:9]"  0 0 4 0 20 -89.999999999999829 26 -136.05432017500081
-		 29 -140.48219150618812 33 -141.98248954473587 36 -144.98858293786969 40 -129.25039400592735
-		 44 -89.999999999999829 186 -90;
-	setAttr -s 10 ".kit[0:9]"  3 1 3 3 3 3 3 3 
-		1 1;
-	setAttr -s 10 ".kix[1:9]"  1 1 1 1 1 1 1 1 1;
-	setAttr -s 10 ".kiy[1:9]"  0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -16.76151997900649 23 -23.445808969807558
+		 26 -29.850468966856361 29 -38.450651827832125 32 -49.665912469047427 35 -71.78129933831606
+		 38 -46.990563583948372 41 -27.912211233109485 44 -17.493451068836066 47 -16.76151997900649
+		 186 -90;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.91571440130844328 0.73106639953553354 
+		0.74541820024110439 0.63992879422441107 0.53821139873530377 0.30809264452051016 0.27754696133034945 
+		0.35144996847819315 0.56647913137478045 0.91571440130844328 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.40182973413663553 -0.68230632377998057 
+		-0.66659710976669606 -0.7684342120978811 -0.84280987789144235 -0.95135635930620577 
+		0.96071207146381254 0.93620666503538474 0.82407608490774331 -0.40182973413663553 
+		0;
 createNode animCurveTA -n "L_leg_04_02_jnt_rotateX";
 	rename -uid "47379E56-4364-7796-7805-83A442698A67";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTA -n "L_leg_04_03_jnt_rotateX";
 	rename -uid "EBB93FF4-4056-C4AB-23DC-B9AB57DAE39B";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTA -n "L_leg_04_04_jnt_rotateX";
 	rename -uid "90AE2EC2-4CA2-1CB9-847F-A2BC4621C87D";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 0 23 18.049753064191744 26 20.399645579580255
+		 29 20.429584958215035 32 13.718049866969885 35 -1.2178078927398841 38 -2.0783194860947143
+		 41 -2.3308427836969523 44 -2.6338817904350225 47 0 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 1 0.36881758073865306 0.95016256084294182 
+		0.99999126255234538 0.72968024253309327 0.43237582975186289 0.99285919993216154 0.99937898382069368 
+		0.99910603788752284 1 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0 0.92950179781326259 0.31175488444029659 
+		0.0041802893400467323 -0.68378852261269052 -0.90169348552952755 -0.11929211671383917 
+		-0.035237007499465449 -0.042274401908198145 0 0;
 createNode animCurveTA -n "R_wing_01_jnt_rotateX";
 	rename -uid "702D3D1A-4CC7-F213-A49B-4C989F7E5D3B";
 	setAttr ".tan" 5;
@@ -8343,173 +8404,273 @@ createNode animCurveTA -n "R_leg_01_01_jnt_rotateX";
 	rename -uid "BF6DAECD-4121-98B2-CEEC-C89D9881C483";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 11 ".ktv[0:10]"  0 0 4 0 20 0 23 -0.19865391917444875 26 -1.3881661597962838
-		 29 -3.5976126257658185 33 -17.025653687472364 36 -11.984179781862537 40 -11.58115163673469
-		 44 0 186 0;
-	setAttr -s 11 ".kit[0:10]"  3 1 3 3 3 3 3 3 
-		3 1 1;
-	setAttr -s 11 ".kix[1:10]"  1 1 1 1 1 1 1 1 1 1;
-	setAttr -s 11 ".kiy[1:10]"  0 0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 2.0554434915238597 23 2.3542366425776264
+		 26 2.3626524143470009 29 2.3654358469799805 32 2.2876942615064508 35 2.2205344241498004
+		 38 2.6609852636636675 41 2.6028958731693019 44 2.6302126054055055 47 2.0554434915238597
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.99855530419481575 0.99913088044367393 
+		0.99999930961370398 0.99999992447928487 0.99994109215654103 0.99995603618776741 0.99811431203698142 
+		0.99996710901150532 0.99999272626513791 0.99855530419481575 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.053733643691815589 0.041683135005045301 
+		0.001175062600528081 0.00038864048227316313 -0.010854133626597396 -0.009376870034741417 
+		0.061382571687272881 -0.0081105422243016381 0.0038141076042501956 0.053733643691815589 
+		0;
 createNode animCurveTA -n "R_leg_01_02_jnt_rotateX";
 	rename -uid "641B484B-46FB-132E-0C5B-B0A84CCF769C";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -0.34955464361566801 23 0.068315442160541265
+		 26 -0.13882675915655854 29 -0.10397697076296643 32 0.042809199350510606 35 0.13521561085016207
+		 38 -0.43985783638908488 41 -0.99658248911380354 44 -1.9757874835977542 47 -0.35057890867102703
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.99995812930860262 0.9983022248221205 
+		0.99958200650502249 0.99998816148327085 0.99979003921013276 0.99991677482731078 0.9967918291537422 
+		0.9969923805416423 0.99078246561760441 0.99995788358561288 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.0091509359980323241 0.058246612907570258 
+		-0.028910418042520872 0.0048658908031202607 0.020490912527300523 0.012901295243081484 
+		-0.080037799397140161 -0.077499633172736865 -0.13546256244697547 -0.0091777478164265965 
+		0;
 createNode animCurveTA -n "R_leg_01_03_jnt_rotateX";
 	rename -uid "157FDA89-47CA-1901-0D92-90972A4E79D1";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -1.3693732644272059 23 2.2723841257884208
+		 26 4.5904617292629943 29 9.4256660616629269 32 13.538595092642117 35 15.689129501024111
+		 38 11.399259747832879 41 8.0394758430682334 44 5.0251437442724232 47 -1.3612594157212803
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.99935800363859129 0.89138128399442729 
+		0.95140681663772542 0.82880182708994155 0.86717851835325366 0.95775475377252317 0.8578791784937182 
+		0.9053321356196754 0.92169221920223543 0.99936558183176294 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.035827092590517036 0.45325424051457719 
+		0.30793679425373904 0.5595422516775429 0.49799740692764255 0.2875862159877165 -0.51385145237407182 
+		-0.42470427854486892 -0.38792196774874521 -0.035615078970318681 0;
 createNode animCurveTA -n "R_leg_01_04_jnt_rotateX";
 	rename -uid "459B0646-4033-A562-0A13-A0BBA2D08AAB";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 9.1149077454883063 23 4.3502801812361902
+		 26 4.5111147923546309 29 4.3964092832199428 32 4.162144075183221 35 3.9701727810568812
+		 38 3.9239481417400421 41 4.0027128611958709 44 4.4800065695902767 47 9.1149077454883063
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.97268938661173387 0.83258755944792584 
+		0.99974794256336985 0.99987176997506966 0.99946547013137643 0.99964095956967736 0.99997917244894996 
+		0.99993953155765691 0.9977867398819058 0.97268938661173387 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.2321106571721534 -0.55389345171481008 
+		0.022451087731085187 -0.01601385671601931 -0.032692109370099087 -0.026794625405380242 
+		-0.0064540427882999515 0.010996964501784764 0.066495275891134006 0.2321106571721534 
+		0;
 createNode animCurveTA -n "R_leg_02_01_jnt_rotateX";
 	rename -uid "EDCD7994-4FE3-B480-DC8F-9D8240AAFD7B";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 11 ".ktv[0:10]"  0 0 4 0 20 -5.1748059793077887 23 -5.1770638871454704
-		 26 -5.568679817524699 29 -5.7891464530262997 33 -5.8908860019219631 36 -2.077845406026436
-		 40 -1.3446905511787255 44 -5.1748059793077887 186 0;
-	setAttr -s 11 ".kit[0:10]"  3 1 3 3 3 3 3 3 
-		3 1 1;
-	setAttr -s 11 ".kix[1:10]"  1 1 1 1 1 1 1 1 1 1;
-	setAttr -s 11 ".kiy[1:10]"  0 0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 1.1942594762725949 23 1.6072271591036174
+		 26 1.6164650012630555 29 1.6227794297715947 32 1.4493062743368688 35 1.4591921716448206
+		 38 1.9103649899517994 41 1.5998634931589695 44 1.3319652937080426 47 1.1942594762725949
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.9995115879311246 0.99834172889223682 
+		0.9999991681495678 0.99999961133757032 0.99970679037103238 0.99999904734361522 0.99802166284909455 
+		0.99906152995234143 0.9993011421431045 0.9995115879311246 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.03125036946024435 0.057565548311984467 
+		0.0012898450187348858 0.00088166020017811197 -0.024214319855177149 0.001380330345320667 
+		0.06287098284525211 -0.043313501004730234 -0.037379503895677485 0.03125036946024435 
+		0;
 createNode animCurveTA -n "R_leg_02_02_jnt_rotateX";
 	rename -uid "7BAD0404-42FC-8E19-8489-A19F96D2282F";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 1.1549835105923023 23 0.77505152446023073
+		 26 0.51502020376597624 29 0.11827896537812503 32 -0.070569643604343493 35 -0.20511155061234893
+		 38 0.078525164076800866 41 0.50044703459728412 44 0.87268144464839548 47 1.1549835105923023
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.99954316313389235 0.99859589047991959 
+		0.99934154374695205 0.9984691900452648 0.99965253913409446 0.99982359741543947 0.99921671626350572 
+		0.99826922684077479 0.99865209595444837 0.99954316313389235 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.030223584041159282 -0.052974026811413936 
+		-0.036283314918275467 -0.055310727082119412 -0.026359078184900051 -0.018782280246266728 
+		0.039572135898596039 0.058809444332705282 0.0519036727581699 0.030223584041159282 
+		0;
 createNode animCurveTA -n "R_leg_02_03_jnt_rotateX";
 	rename -uid "8BA7A080-4C4E-E043-7948-A680388612BB";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -3.2859214398171206 23 4.6185832023384323
+		 26 12.907539284446486 29 7.847836936214458 32 4.9106514670688215 35 -2.8540413004055982
+		 38 -5.6257558571706303 41 -3.2256713367094436 44 1.8560053532103298 47 -3.2859214398171206
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.99632024162413335 0.67144298608638353 
+		0.65379389421903222 0.81674255519414563 0.92521667982303335 0.67800218416108604 0.93259710979745547 
+		0.94817527498889809 0.8155616081456829 0.99632024162413335 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.085708670098353437 0.74105621678480005 
+		0.75667267948691863 -0.57700225175898412 -0.37943918534758969 -0.7350598875416865 
+		-0.36091914717486601 0.31774777402796633 0.57867025439262687 -0.085708670098353437 
+		0;
 createNode animCurveTA -n "R_leg_02_04_jnt_rotateX";
 	rename -uid "BF1F4CBB-451B-2CAB-AAF9-B4B3D52CEA14";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 5 ".ktv[0:4]"  0 0 4 0 20 0 47 0 186 0;
+	setAttr -s 5 ".kit[0:4]"  3 1 2 1 1;
+	setAttr -s 5 ".kix[1:4]"  1 1 1 1;
+	setAttr -s 5 ".kiy[1:4]"  0 0 0 0;
 createNode animCurveTA -n "R_leg_03_01_jnt_rotateX";
 	rename -uid "4BE0AE51-4673-1BCC-7938-428DF827BF74";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 10 ".ktv[0:9]"  0 0 4 0 20 0 26 -1.17787999267267 29 -1.2247256417016379
-		 33 -1.2463570812527449 36 2.3438552680004929 40 2.7169257689348587 44 0 186 0;
-	setAttr -s 10 ".kit[0:9]"  3 1 3 3 3 3 3 3 
-		1 1;
-	setAttr -s 10 ".kix[1:9]"  1 1 1 1 1 1 1 1 1;
-	setAttr -s 10 ".kiy[1:9]"  0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 3.5374700529118703 23 4.7353629176965111
+		 26 4.6631629330472961 29 4.7003439154695776 32 5.1391151348440571 35 5.2463232628162846
+		 38 4.7497025137708784 41 3.8665807243637196 44 3.8107630551617055 47 3.5374700529118703
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.99573901410035726 0.98629927933590833 
+		0.99994919039443586 0.99998652472438565 0.99812862615369069 0.99988798216857344 0.99760452447635328 
+		0.99248329284591974 0.99996963115152238 0.99573901410035726 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.092216136323576933 0.16496584974311426 
+		-0.010080507403514899 0.0051913745430140733 0.061149371644734454 0.014967401740401365 
+		-0.069175232159417357 -0.12238020028468879 -0.0077933801837437641 0.092216136323576933 
+		0;
 createNode animCurveTA -n "R_leg_03_02_jnt_rotateX";
 	rename -uid "A1BF616B-47A5-3E60-4937-459041CF2289";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 11 ".ktv[0:10]"  0 0 4 0 23 -0.10596960770780742 26 -0.10601148827254879
+		 29 -0.10636675156261842 32 -0.10688250216817358 35 -0.10688250216817299 38 -0.10619243287349349
+		 41 -0.10602172407471755 44 -0.10596665380041452 186 0;
+	setAttr -s 11 ".kit[0:10]"  3 1 2 2 2 2 2 2 
+		2 2 1;
+	setAttr -s 11 ".kix[1:10]"  1 0.99999727101658409 0.99999999998290257 
+		0.99999999876971613 0.99999999740710943 1 0.99999999535816064 0.99999999971593589 
+		0.99999999997043765 1;
+	setAttr -s 11 ".kiy[1:10]"  0 -0.0023362275969379177 -5.8476299785541347e-06 
+		-4.9604112924434094e-05 -7.2012369302016066e-05 0 9.6351849625328221e-05 2.383544479934632e-05 
+		7.6892608522875822e-06 0;
 createNode animCurveTA -n "R_leg_03_03_jnt_rotateX";
 	rename -uid "CFC107B4-470D-EBDF-D718-FB816383D255";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 11 ".ktv[0:10]"  0 0 4 0 23 0.35395586462569556 26 6.2343738071644781
+		 29 6.697898368630498 32 3.6893089795041569 35 0.25534715906745686 38 2.843506135771833
+		 41 2.8746753301604224 44 2.8862859134873915 186 0;
+	setAttr -s 11 ".kit[0:10]"  3 1 2 2 2 2 2 2 
+		2 2 1;
+	setAttr -s 11 ".kix[1:10]"  1 0.999969554829373 0.77286548360786012 
+		0.99791220199010822 0.92195632210431766 0.90170887830393698 0.94047454193692637 0.99999053000609961 
+		0.99999868594986008 1;
+	setAttr -s 11 ".kiy[1:10]"  0 0.0078031669433379974 0.634569889175013 
+		0.064585115307271748 -0.38729386792444764 -0.43234372759166523 0.33986414339928345 
+		0.0043519993244028575 0.0016211411267986172 0;
 createNode animCurveTA -n "R_leg_03_04_jnt_rotateX";
 	rename -uid "3929EDC6-4348-98D7-A081-9BAAB6F1A5C6";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 4.1984014953457134 23 13.95212713976643
+		 26 5.0980841982492846 29 6.0950476819253305 32 9.3152979227084654 35 -5.4676753131627844
+		 38 -1.5171572134263276 41 4.906997235567462 44 4.050465398017197 47 4.1984014953457134
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.9940136547252485 0.59186011972523511 
+		0.62890185186413894 0.99044992022095535 0.912047146685105 0.43600092485733916 0.87562499536405503 
+		0.74441052424546417 0.99292440002133686 0.9940136547252485 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.10925591160094941 0.80604069294225489 
+		-0.77748470127833169 0.13787296883110681 0.41008535967961435 -0.89994621701718647 
+		0.48299158118304597 0.66772222622329502 -0.11874820353280402 0.10925591160094941 
+		0;
 createNode animCurveTA -n "R_leg_04_01_jnt_rotateX";
 	rename -uid "FA547C9E-439A-8545-AB38-088BD5A8021F";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 9 ".ktv[0:8]"  0 360 4 360 20 449.99999999999972 26 403.94567982499859
-		 29 399.517808493811 33 398.01751045526288 40 410.74960599406955 44 449.99999999999972
-		 186 449.99999999999972;
-	setAttr -s 9 ".kit[0:8]"  3 1 3 3 3 3 3 1 
-		3;
-	setAttr -s 9 ".kix[1:8]"  1 1 1 1 1 1 1 1;
-	setAttr -s 9 ".kiy[1:8]"  0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -16.761519979006081 23 -23.445808969807132
+		 26 -29.850468966855896 29 -38.450651827830448 32 -49.665912469044677 35 -71.781299338314668
+		 38 -46.990563583944031 41 -27.912211233103573 44 -17.493451068829557 47 -16.761519979006081
+		 186 90;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 3;
+	setAttr -s 13 ".kix[1:12]"  1 0.91571440130844695 0.73106639953553432 
+		0.74541820024110639 0.63992879422446414 0.53821139873534063 0.3080926445204929 0.27754696133031886 
+		0.3514499684781679 0.56647913137475847 0.91571440130844695 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.40182973413662726 -0.6823063237799798 
+		-0.66659710976669384 -0.76843421209783691 -0.84280987789141881 -0.95135635930621143 
+		0.96071207146382132 0.93620666503539429 0.82407608490775863 -0.40182973413662726 
+		0;
 createNode animCurveTA -n "R_leg_04_02_jnt_rotateX";
 	rename -uid "0CEDFA85-433A-DE79-F632-A5867AE61286";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTA -n "R_leg_04_03_jnt_rotateX";
 	rename -uid "936D46C7-4ED8-E65A-6AD5-F5A4398B00CF";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTA -n "R_leg_04_04_jnt_rotateY";
 	rename -uid "1E1C6503-45DD-A0AF-77B9-1A87B4431F83";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -12.98412922706574 23 -25.082644508408102
+		 26 -5.8415434744993417 29 2.5971046229866728 32 10.753912232846218 35 14.183912495559083
+		 38 13.375258790975222 41 12.990269015976478 44 30.416893745989363 47 -12.98412922706574
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.94679475684537684 0.50940657701117209 
+		0.34884036900898291 0.64707763912171101 0.65979583936402064 0.90190327328076048 0.99368604499513091 
+		0.99855833898319568 0.38012814891776686 0.94679475684537684 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.3218379847222882 -0.86052596666094905 
+		0.93718215782721592 0.762424113567162 0.75144490839843159 0.43193805764883697 -0.11219645262634036 
+		-0.053677217207313568 0.92493383028211917 -0.3218379847222882 0;
 createNode animCurveTA -n "root_jnt_rotateY";
 	rename -uid "2DE5FDD2-47D0-B2B8-8C6D-98B85214E7EF";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTA -n "body_jnt_rotateY";
 	rename -uid "6A20C231-4CBC-7404-F112-53B04AD103BF";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTA -n "head_jnt_rotateY";
 	rename -uid "215B2C1D-4EAC-AD9B-7CE5-989F61049762";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTA -n "butt_jnt_rotateY";
 	rename -uid "967F148D-4AC9-D22C-7B17-AD87CD3E2DA0";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTA -n "L_wing_01_jnt_rotateY";
 	rename -uid "34BEDBF7-42CF-2AF5-0968-A7AC1F7A54BC";
 	setAttr ".tan" 5;
@@ -8564,141 +8725,261 @@ createNode animCurveTA -n "L_leg_01_01_jnt_rotateY";
 	rename -uid "EEB2585F-4C0F-2817-80E6-B4BBC0D5F6FF";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 10 ".ktv[0:9]"  0 0 4 0 20 0 26 27.279451335299026 29 33.899984026081519
-		 33 39.679827280266352 36 22.663297885037775 40 13.085874974870638 44 0 186 0;
-	setAttr -s 10 ".kit[0:9]"  3 1 3 3 3 3 3 3 
-		1 1;
-	setAttr -s 10 ".kix[1:9]"  1 1 1 1 1 1 1 1 1;
-	setAttr -s 10 ".kiy[1:9]"  0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -15.608428363700924 23 -13.041071916594875
+		 26 -10.654240795841019 29 -6.2090579293378871 32 -3.9972703301400871 35 1.0726711447642545
+		 38 -3.5008390586186509 41 -8.8964884085210922 44 -13.14179759492904 47 -15.608428363700924
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 18 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 1 0.94134537912069416 0.94870288866061003 
+		0.84964969889215514 0.9554746162195823 0.81619228209518779 0.84281340114462711 0.79870432663837598 
+		0.86022950574832979 1 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0 0.33744462835866373 0.3161689881171369 
+		0.52734750323905966 0.29507330912849783 0.57778037232866386 -0.53820588147197523 
+		-0.60172368958612421 -0.50990704784302054 0 0;
 createNode animCurveTA -n "L_leg_01_02_jnt_rotateY";
 	rename -uid "17872DF9-4AA9-8A53-4102-2380D7A78C2B";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -3.4645509638221155 23 -2.9730759441650241
+		 26 -1.9262094772163751 29 0.72601162674281461 32 1.8236790642325325 35 4.3989778138752893
+		 38 6.994539427242076 41 5.7791142971613221 44 -0.75369518636278088 47 -5.5831145945261706
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.99591180525499667 0.99765373500839338 
+		0.98948533909920844 0.93776416669987972 0.98845812483841855 0.94101344203771953 0.94016354336015484 
+		0.98590380147615575 0.73881326390509028 0.98948598129897958 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.090330925788090446 0.068461850864567186 
+		0.14463320402910412 0.34727275685501169 0.15149434128348546 0.33836917989722909 0.34072351215681945 
+		-0.16731316216862513 -0.67391020253288025 -0.1446288104521205 0;
 createNode animCurveTA -n "L_leg_01_03_jnt_rotateY";
 	rename -uid "68175B75-4B13-BBDA-7304-09BB1F8F5734";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -10.712145118236107 23 -14.127526323318421
+		 26 -17.38817818129532 29 -19.002575535278773 32 -14.820965371952772 35 -19.415050223877689
+		 38 -0.94661786996131481 41 7.5677448771502007 44 2.9427464531620928 47 -8.7245515449384108
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.9628531129853628 0.90261977778499203 
+		0.91011691078047141 0.97552352506188433 0.86357978265978974 0.84171480753629013 0.36156048576891281 
+		0.64371404133563348 0.84006301051984655 0.97489305620947764 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.27002570769168649 -0.43043877236068251 
+		-0.41435155208037 -0.21989509328503704 0.50421221621582135 -0.53992238587980967 0.93234865534871014 
+		0.76526611906404574 -0.54248883707992757 -0.22267359285407928 0;
 createNode animCurveTA -n "L_leg_01_04_jnt_rotateY";
 	rename -uid "137C4689-4A2F-D1F2-F0EC-388319406294";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -10.074181472771285 23 -25.592479609102231
+		 26 -29.564922356314217 29 -26.817953496938166 32 -19.510635073956642 35 -8.8561127457260422
+		 38 1.4052487272731098 41 11.461512295271035 44 28.857304568038575 47 -10.074181472771285
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.96693551991876303 0.41904279016281099 
+		0.87449041684058004 0.93367873579988103 0.69996848374633114 0.55787553274968404 0.5723365500817601 
+		0.58010740574393294 0.38070431592451226 0.96693551991876303 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.25502098015542035 -0.90796648617257136 
+		-0.48504279280697338 0.35811173998507234 0.71417373359838876 0.82992462908342235 
+		0.820018825052516 0.81453999152960199 0.92469682806660969 -0.25502098015542035 0;
 createNode animCurveTA -n "L_leg_02_01_jnt_rotateY";
 	rename -uid "C6DD4DA8-40CE-CA8E-3F30-898F6C3FE0A5";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 11 ".ktv[0:10]"  0 0 4 0 20 0.15309294622183114 23 -0.00034560019763003359
-		 26 24.084559345246209 29 28.563412190093636 33 30.325382279908144 36 25.872811870622431
-		 40 12.959854674957683 44 0.15309294622183114 186 0;
-	setAttr -s 11 ".kit[0:10]"  3 1 3 3 3 3 3 3 
-		3 1 1;
-	setAttr -s 11 ".kix[1:10]"  1 1 1 1 1 1 1 1 1 1;
-	setAttr -s 11 ".kiy[1:10]"  0 0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -11.231895758923667 23 -6.3188037447633141
+		 26 -0.48064256613508344 29 6.558300265910499 32 17.707549792341858 35 20.214854363084946
+		 38 14.161895278062406 41 0.036311833032798106 44 -7.9125024304241034 47 -11.231895758923667
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 18 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 1 0.82462008028023637 0.77510353935106657 
+		0.71320603490491374 0.54046909678119981 0.94383311496119282 0.76376326744802492 0.45221650226786114 
+		0.66937976855706338 1 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0 0.56568694805397113 0.63183423718998466 
+		0.70095445770407294 0.84136386624605763 0.33042253419319306 -0.64549645335750416 
+		-0.89190819879437233 -0.74292040317014607 0 0;
 createNode animCurveTA -n "L_leg_02_02_jnt_rotateY";
 	rename -uid "723A2157-4F71-4CBA-EB76-64AA22CE1FEE";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -8.2040110154900105 23 -6.2546610258186872
+		 26 -8.0649795051604887 29 -9.8948028465771252 32 -11.316527163208498 35 -11.160543073671583
+		 38 -6.0999815160571522 41 -4.1347826847284308 44 -2.9430664833780158 47 -8.2040110154900105
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.97770319296916397 0.96489759473315562 
+		0.96950774446004917 0.96887766370036355 0.9808606925211486 0.99976291130437145 0.81669637940949902 
+		0.96435476825880428 0.9864373504543279 0.97770319296916397 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.20999158663599274 0.26262641085422239 
+		-0.24506067296077513 -0.24754004278606156 -0.19471081599883588 0.021774323874864922 
+		0.57706760770243859 0.26461269987759062 0.16413821501602038 -0.20999158663599274 
+		0;
 createNode animCurveTA -n "L_leg_02_03_jnt_rotateY";
 	rename -uid "2DBAB0D8-4999-E245-1595-91AA3002C28A";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -11.187932339447341 23 -17.9784033574871
+		 26 -21.602547781342995 29 -15.148111171702004 32 -10.355130861099514 35 2.0145933529001341
+		 38 4.2464987447751934 41 14.50636375417684 44 11.523627221763125 47 -11.187932339447341
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.95968138629802169 0.72567720021391313 
+		0.89226612158109253 0.74284727673516748 0.83106719411617536 0.50106525507293531 0.95471539441433995 
+		0.57239267975471642 0.92314182951689217 0.95968138629802169 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.28109008661478507 -0.68803531965277498 
+		-0.45150987616954164 0.66946092002979929 0.55617202272666277 0.86540950431497699 
+		0.29752061385435302 0.81997964618837615 -0.38445957212196619 -0.28109008661478507 
+		0;
 createNode animCurveTA -n "L_leg_02_04_jnt_rotateY";
 	rename -uid "8D01667D-4CD0-D92D-F595-F8AF092E0C9D";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -12.984129227065749 23 -25.656940468632563
+		 26 -29.641276923502506 29 -26.885992571043023 32 -19.558316600339779 35 -8.8770776152712081
+		 38 1.4085493751721263 41 11.488793854184673 44 28.931475448645372 47 -12.984129227065749
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.94679475684537684 0.49200931130275977 
+		0.87387415514070865 0.93331593143336911 0.6989746071747085 0.55691329551297697 0.57142755548649182 
+		0.57919065904753386 0.37982872569219273 0.94679475684537684 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.32183798472228847 -0.87058993653233996 
+		-0.4861521993955315 0.35905622419429334 0.71514648745901144 0.83057063593704994 0.82065251405861916 
+		0.81519211261645763 0.9250568302212816 -0.32183798472228847 0;
 createNode animCurveTA -n "L_leg_03_01_jnt_rotateY";
 	rename -uid "680B9712-4F22-7B40-DF7F-52B7917421D7";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 10 ".ktv[0:9]"  0 0 4 0 20 0 26 24.140145294056143 29 28.640069661940608
-		 33 30.410818430574029 36 25.448700170783781 40 12.360292760753888 44 0 186 0;
-	setAttr -s 10 ".kit[0:9]"  3 1 3 3 3 3 3 3 
-		1 1;
-	setAttr -s 10 ".kix[1:9]"  1 1 1 1 1 1 1 1 1;
-	setAttr -s 10 ".kiy[1:9]"  0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -33.142855651462888 23 -28.415410923673832
+		 26 -22.619886598147509 29 -15.621544130341228 32 -4.519197725437202 35 -1.9908013554306894
+		 38 -8.1755745398886628 41 -22.210163724417086 44 -30.10236409265401 47 -33.142855651462888
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 18 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 1 0.8345803196535172 0.77736497246294722 
+		0.71523002533599844 0.5420824201635821 0.94296382714415394 0.75685262887336013 0.45454425294524292 
+		0.67201724998733692 1 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0 0.55088627687303415 0.62904983871524944 
+		0.69888912629820399 0.84032532375836055 0.33289520978477616 -0.65358557065428236 
+		-0.89072415601826516 -0.7405354925453993 0 0;
 createNode animCurveTA -n "L_leg_03_02_jnt_rotateY";
 	rename -uid "EEF2FC1B-4490-81D0-0AC4-64B8F2BE7D71";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -2.9748127294909779 23 -0.66954245669261703
+		 26 1.7441694703854074 29 4.9976577521665666 32 7.523512982973636 35 7.5235129829745153
+		 38 3.772159540413448 41 1.9172412058940851 44 -0.51504820333916013 47 -2.9748127294909779
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.9969810468246123 0.95190427782247544 
+		0.94763065043076034 0.91046001715087022 0.94306881707580936 1 0.88583946251141621 
+		0.96805890694665919 0.9468847525110371 0.9969810468246123 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.077645297813198691 0.3063955708936919 
+		0.31936836155789439 0.413597095214216 0.33259766424199882 0 -0.46399186055089942 
+		-0.25072286030842844 -0.32157311060179189 -0.077645297813198691 0;
 createNode animCurveTA -n "L_leg_03_03_jnt_rotateY";
 	rename -uid "38E11DBD-4DF1-0107-8DAA-D388D38466B3";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -8.4550112988028516 23 -20.482511465777552
+		 26 -19.260897587704022 29 -15.390963559545183 32 -13.404024760609435 35 6.3313606603718346
+		 38 3.4522000625758591 41 9.1153824935183838 44 0.92923205289454791 47 -8.4550112988028516
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.97636671784937812 0.51162870594556153 
+		0.98576294379456753 0.87977856847476121 0.9636045301315751 0.34113168263761745 0.92783328870339299 
+		0.78440347006533617 0.65845726373822278 0.97636671784937812 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.21612041152106087 -0.85920664991169038 
+		0.16814106768266979 0.47538370865281038 0.26733183407500555 0.94001551854255472 -0.37299515864665894 
+		0.62025091386426767 -0.75261811819167135 -0.21612041152106087 0;
 createNode animCurveTA -n "L_leg_03_04_jnt_rotateY";
 	rename -uid "B969A4A5-406C-ACDC-CB4D-A0A2BA89FF41";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -12.950462718133418 23 -25.279431951493553
+		 26 -5.7541977127454231 29 -3.0145400447416137 32 6.2258209600483756 35 10.101883253502843
+		 38 9.1796001772574094 41 19.224690596196563 44 14.599349734177537 47 -12.950462718133418
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.9470488114487855 0.50230419627546563 
+		0.34436992813063677 0.93399716493475327 0.61260868006453695 0.87946364397031374 0.99181021712472039 
+		0.58053527504113489 0.84004470568735834 0.9470488114487855 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.32108962725918566 -0.86469098203003047 
+		0.9388340389010722 0.35728041633126684 0.79038636445069432 0.47596606909994887 -0.1277203711512577 
+		0.81423509776532843 -0.54251718170638574 -0.32108962725918566 0;
 createNode animCurveTA -n "L_leg_04_01_jnt_rotateY";
 	rename -uid "CD62ACFC-40FE-0E5B-7C1A-5BBCC99FDDAE";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 11 ".ktv[0:10]"  0 89.999999999999986 4 89.999999999999986
-		 20 72.248992536742179 23 70.548293250714693 26 57.577549689889366 29 54.215382474952726
-		 33 52.834262191135522 36 60.520622890004965 40 71.855822197407903 44 72.248992536742179
-		 186 20.955188952195446;
-	setAttr -s 11 ".kit[0:10]"  3 1 3 3 3 3 3 3 
-		3 1 1;
-	setAttr -s 11 ".kix[1:10]"  1 1 1 1 1 1 1 1 1 1;
-	setAttr -s 11 ".kiy[1:10]"  0 0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 89.999999999999986 4 89.999999999999986
+		 20 70.645506468307261 23 73.323330740048689 26 76.988758585190467 29 79.508221462900053
+		 32 81.262328862796622 35 82.585670983624198 38 83.037413428860162 41 78.483448386091524
+		 44 74.003627809467488 47 70.645506468307261 186 20.955188952195446;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.89202398357571921 0.93666907881616401 
+		0.89018954722215138 0.94333261196055873 0.97129245583036006 0.98335442490727021 0.99801667906899383 
+		0.84385642569124897 0.84780736787081334 0.89202398357571921 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.45198806701693445 0.35021570037575256 
+		0.45559035329605185 0.33184873543780447 0.2378885563599645 0.18169775732047896 0.062950046069060336 
+		-0.53656903826030589 -0.53030431544912349 -0.45198806701693445 0;
 createNode animCurveTA -n "L_leg_04_02_jnt_rotateY";
 	rename -uid "A7DCEF20-4C0A-8DEF-D469-55930EC2DD93";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 10.216102070255141 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -3.4716987940259032 23 -2.3285371036240021
+		 26 -0.93085912220392586 29 1.1408767905166224 32 3.2599276777005555 35 4.7678669756295937
+		 38 3.2094582630476802 41 2.0224995930193197 44 1.0952519903784228 47 -3.4716987940259032
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.9958950227080402 0.98749979970388768 
+		0.981484926040185 0.9606167886665038 0.95890799593675502 0.97854549826078741 0.97713504813892582 
+		0.98654325141770782 0.99172290542162789 0.9958950227080402 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.090515765175752549 0.15762025753303938 
+		0.19153939531044969 0.27787656492056595 0.28371721013811685 0.20603084194738253 -0.21261960798228141 
+		-0.16350049872149433 -0.12839656873174107 -0.090515765175752549 0;
 createNode animCurveTA -n "L_leg_04_03_jnt_rotateY";
 	rename -uid "8B8C9B9F-4BAD-5166-E442-8F856691A395";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -12.221095003837982 23 -20.33697796745523
+		 26 -25.180053744126297 29 -27.182803404954715 32 -19.576896957137624 35 -1.1832938167091425
+		 38 4.1430551093821206 41 9.9800619765724008 44 -2.1808386039419894 47 -12.221095003837982
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.95243865552793316 0.66166834647294193 
+		0.82837937518039462 0.96305483233364375 0.68554092256444132 0.36283808686546526 0.80242051103039214 
+		0.77516472103570466 0.5074675859445118 0.95243865552793316 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.30473038485871895 -0.74979663861327284 
+		-0.56016748457558574 -0.26930538412519245 0.72803409500482519 0.93185220004022584 
+		0.59675901625172334 0.6317591750514101 -0.86167084737482535 -0.30473038485871895 
+		0;
 createNode animCurveTA -n "L_leg_04_04_jnt_rotateY";
 	rename -uid "C99ADCEB-43E8-00B3-6FB8-32BBDD113EC7";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -12.98412922706574 23 -25.082644508408102
+		 26 -5.8415434744993417 29 2.5971046229866728 32 10.753912232846218 35 14.183912495559083
+		 38 13.375258790975222 41 12.990269015976478 44 30.416893745989363 47 -12.98412922706574
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.94679475684537684 0.50940657701117209 
+		0.34884036900898291 0.64707763912171101 0.65979583936402064 0.90190327328076048 0.99368604499513091 
+		0.99855833898319568 0.38012814891776686 0.94679475684537684 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.3218379847222882 -0.86052596666094905 
+		0.93718215782721592 0.762424113567162 0.75144490839843159 0.43193805764883697 -0.11219645262634036 
+		-0.053677217207313568 0.92493383028211917 -0.3218379847222882 0;
 createNode animCurveTA -n "R_wing_01_jnt_rotateY";
 	rename -uid "6205AACA-42B3-53F6-7957-4E866987285D";
 	setAttr ".tan" 5;
@@ -8753,173 +9034,294 @@ createNode animCurveTA -n "R_leg_01_01_jnt_rotateY";
 	rename -uid "5D543E20-4DFA-97F9-E9D6-F8A67409BD18";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 10 ".ktv[0:9]"  0 0 4 0 20 0 26 27.279451335299026 29 33.899984026081519
-		 33 39.679827280266352 36 22.663297885037775 40 13.085874974870638 44 0 186 0;
-	setAttr -s 10 ".kit[0:9]"  3 1 3 3 3 3 3 3 
-		1 1;
-	setAttr -s 10 ".kix[1:9]"  1 1 1 1 1 1 1 1 1;
-	setAttr -s 10 ".kiy[1:9]"  0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -15.608428363700924 23 -13.041071916594875
+		 26 -10.654240795841019 29 -6.2090579293378871 32 -3.9972703301400871 35 1.0726711447642545
+		 38 -3.5008390586186509 41 -8.8964884085210922 44 -13.14179759492904 47 -15.608428363700924
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 18 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 1 0.94134537912069416 0.94870288866061003 
+		0.84964969889215514 0.9554746162195823 0.81619228209518779 0.84281340114462711 0.79870432663837598 
+		0.86022950574832979 1 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0 0.33744462835866373 0.3161689881171369 
+		0.52734750323905966 0.29507330912849783 0.57778037232866386 -0.53820588147197523 
+		-0.60172368958612421 -0.50990704784302054 0 0;
 createNode animCurveTA -n "R_leg_01_02_jnt_rotateY";
 	rename -uid "06656FE5-4166-1F27-93E2-82AF29CCAA38";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -3.4645509638221155 23 -2.9730759441650241
+		 26 -1.9262094772163751 29 0.72601162674281461 32 1.8236790642325325 35 4.3989778138752893
+		 38 6.994539427242076 41 5.7791142971613221 44 -0.75369518636278088 47 -5.5831145945261706
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.99591180525499667 0.99765373500839338 
+		0.98948533909920844 0.93776416669987972 0.98845812483841855 0.94101344203771953 0.94016354336015484 
+		0.98590380147615575 0.73881326390509028 0.98948598129897958 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.090330925788090446 0.068461850864567186 
+		0.14463320402910412 0.34727275685501169 0.15149434128348546 0.33836917989722909 0.34072351215681945 
+		-0.16731316216862513 -0.67391020253288025 -0.1446288104521205 0;
 createNode animCurveTA -n "R_leg_01_03_jnt_rotateY";
 	rename -uid "FE32CC34-4322-CBB6-E451-EA80F4EF9550";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -10.712145118236107 23 -14.127526323318421
+		 26 -17.38817818129532 29 -19.002575535278773 32 -14.820965371952772 35 -19.415050223877689
+		 38 -0.94661786996131481 41 7.5677448771502007 44 2.9427464531620928 47 -8.7245515449384108
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.9628531129853628 0.90261977778499203 
+		0.91011691078047141 0.97552352506188433 0.86357978265978974 0.84171480753629013 0.36156048576891281 
+		0.64371404133563348 0.84006301051984655 0.97489305620947764 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.27002570769168649 -0.43043877236068251 
+		-0.41435155208037 -0.21989509328503704 0.50421221621582135 -0.53992238587980967 0.93234865534871014 
+		0.76526611906404574 -0.54248883707992757 -0.22267359285407928 0;
 createNode animCurveTA -n "R_leg_01_04_jnt_rotateY";
 	rename -uid "6D0A1C14-4B40-4E97-0671-B6A8D0BF8D7E";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -10.074181472771285 23 -25.592479609102231
+		 26 -29.564922356314217 29 -26.817953496938166 32 -19.510635073956642 35 -8.8561127457260422
+		 38 1.4052487272731098 41 11.461512295271035 44 28.857304568038575 47 -10.074181472771285
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.96693551991876303 0.41904279016281099 
+		0.87449041684058004 0.93367873579988103 0.69996848374633114 0.55787553274968404 0.5723365500817601 
+		0.58010740574393294 0.38070431592451226 0.96693551991876303 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.25502098015542035 -0.90796648617257136 
+		-0.48504279280697338 0.35811173998507234 0.71417373359838876 0.82992462908342235 
+		0.820018825052516 0.81453999152960199 0.92469682806660969 -0.25502098015542035 0;
 createNode animCurveTA -n "R_leg_02_01_jnt_rotateY";
 	rename -uid "73097CC7-4573-F438-E0E7-C8B87073632F";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 11 ".ktv[0:10]"  0 0 4 0 20 0.15309294622183114 23 -0.00034560019763003359
-		 26 24.084559345246209 29 28.563412190093636 33 30.325382279908144 36 25.872811870622431
-		 40 12.959854674957683 44 0.15309294622183114 186 0;
-	setAttr -s 11 ".kit[0:10]"  3 1 3 3 3 3 3 3 
-		3 1 1;
-	setAttr -s 11 ".kix[1:10]"  1 1 1 1 1 1 1 1 1 1;
-	setAttr -s 11 ".kiy[1:10]"  0 0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -11.231895758923667 23 -6.3188037447633141
+		 26 -0.48064256613508344 29 6.558300265910499 32 17.707549792341858 35 20.214854363084946
+		 38 14.161895278062406 41 0.036311833032798106 44 -7.9125024304241034 47 -11.231895758923667
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 18 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 1 0.82462008028023637 0.77510353935106657 
+		0.71320603490491374 0.54046909678119981 0.94383311496119282 0.76376326744802492 0.45221650226786114 
+		0.66937976855706338 1 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0 0.56568694805397113 0.63183423718998466 
+		0.70095445770407294 0.84136386624605763 0.33042253419319306 -0.64549645335750416 
+		-0.89190819879437233 -0.74292040317014607 0 0;
 createNode animCurveTA -n "R_leg_02_02_jnt_rotateY";
 	rename -uid "65DF1EDF-4170-7BF8-2537-148042F1935B";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -8.2040110154900105 23 -6.2546610258186872
+		 26 -8.0649795051604887 29 -9.8948028465771252 32 -11.316527163208498 35 -11.160543073671583
+		 38 -6.0999815160571522 41 -4.1347826847284308 44 -2.9430664833780158 47 -8.2040110154900105
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.97770319296916397 0.96489759473315562 
+		0.96950774446004917 0.96887766370036355 0.9808606925211486 0.99976291130437145 0.81669637940949902 
+		0.96435476825880428 0.9864373504543279 0.97770319296916397 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.20999158663599274 0.26262641085422239 
+		-0.24506067296077513 -0.24754004278606156 -0.19471081599883588 0.021774323874864922 
+		0.57706760770243859 0.26461269987759062 0.16413821501602038 -0.20999158663599274 
+		0;
 createNode animCurveTA -n "R_leg_02_03_jnt_rotateY";
 	rename -uid "DB18BB15-4501-01FC-C936-B8AAE21FCACA";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -11.187932339447341 23 -17.9784033574871
+		 26 -21.602547781342995 29 -15.148111171702004 32 -10.355130861099514 35 2.0145933529001341
+		 38 4.2464987447751934 41 14.50636375417684 44 11.523627221763125 47 -11.187932339447341
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.95968138629802169 0.72567720021391313 
+		0.89226612158109253 0.74284727673516748 0.83106719411617536 0.50106525507293531 0.95471539441433995 
+		0.57239267975471642 0.92314182951689217 0.95968138629802169 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.28109008661478507 -0.68803531965277498 
+		-0.45150987616954164 0.66946092002979929 0.55617202272666277 0.86540950431497699 
+		0.29752061385435302 0.81997964618837615 -0.38445957212196619 -0.28109008661478507 
+		0;
 createNode animCurveTA -n "R_leg_02_04_jnt_rotateY";
 	rename -uid "8856FBC5-4B85-AB08-8DA2-B2A582325F7A";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -12.984129227065749 23 -25.656940468632563
+		 26 -29.641276923502506 29 -26.885992571043023 32 -19.558316600339779 35 -8.8770776152712081
+		 38 1.4085493751721263 41 11.488793854184673 44 28.931475448645372 47 -12.984129227065749
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.94679475684537684 0.49200931130275977 
+		0.87387415514070865 0.93331593143336911 0.6989746071747085 0.55691329551297697 0.57142755548649182 
+		0.57919065904753386 0.37982872569219273 0.94679475684537684 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.32183798472228847 -0.87058993653233996 
+		-0.4861521993955315 0.35905622419429334 0.71514648745901144 0.83057063593704994 0.82065251405861916 
+		0.81519211261645763 0.9250568302212816 -0.32183798472228847 0;
 createNode animCurveTA -n "R_leg_03_01_jnt_rotateY";
 	rename -uid "0DC09638-48E5-3C80-590F-0A81CAC61747";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 10 ".ktv[0:9]"  0 0 4 0 20 0 26 24.140145294056143 29 28.640069661940608
-		 33 30.410818430574029 36 25.448700170783781 40 12.360292760753888 44 0 186 0;
-	setAttr -s 10 ".kit[0:9]"  3 1 3 3 3 3 3 3 
-		1 1;
-	setAttr -s 10 ".kix[1:9]"  1 1 1 1 1 1 1 1 1;
-	setAttr -s 10 ".kiy[1:9]"  0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -33.142855651462888 23 -28.415410923673832
+		 26 -22.619886598147509 29 -15.621544130341228 32 -4.519197725437202 35 -1.9908013554306894
+		 38 -8.1755745398886628 41 -22.210163724417086 44 -30.10236409265401 47 -33.142855651462888
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 18 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 1 0.8345803196535172 0.77736497246294722 
+		0.71523002533599844 0.5420824201635821 0.94296382714415394 0.75685262887336013 0.45454425294524292 
+		0.67201724998733692 1 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0 0.55088627687303415 0.62904983871524944 
+		0.69888912629820399 0.84032532375836055 0.33289520978477616 -0.65358557065428236 
+		-0.89072415601826516 -0.7405354925453993 0 0;
 createNode animCurveTA -n "R_leg_03_02_jnt_rotateY";
 	rename -uid "BA9A5F52-4815-4EE3-F32A-59A9D154A7A8";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -2.9748127294909779 23 -0.66954245669261703
+		 26 1.7441694703854074 29 4.9976577521665666 32 7.523512982973636 35 7.5235129829745153
+		 38 3.772159540413448 41 1.9172412058940851 44 -0.51504820333916013 47 -2.9748127294909779
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.9969810468246123 0.95190427782247544 
+		0.94763065043076034 0.91046001715087022 0.94306881707580936 1 0.88583946251141621 
+		0.96805890694665919 0.9468847525110371 0.9969810468246123 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.077645297813198691 0.3063955708936919 
+		0.31936836155789439 0.413597095214216 0.33259766424199882 0 -0.46399186055089942 
+		-0.25072286030842844 -0.32157311060179189 -0.077645297813198691 0;
 createNode animCurveTA -n "R_leg_03_03_jnt_rotateY";
 	rename -uid "096731BC-445C-9642-2137-478518CC9270";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -8.4550112988028516 23 -20.482511465777552
+		 26 -19.260897587704022 29 -15.390963559545183 32 -13.404024760609435 35 6.3313606603718346
+		 38 3.4522000625758591 41 9.1153824935183838 44 0.92923205289454791 47 -8.4550112988028516
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.97636671784937812 0.51162870594556153 
+		0.98576294379456753 0.87977856847476121 0.9636045301315751 0.34113168263761745 0.92783328870339299 
+		0.78440347006533617 0.65845726373822278 0.97636671784937812 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.21612041152106087 -0.85920664991169038 
+		0.16814106768266979 0.47538370865281038 0.26733183407500555 0.94001551854255472 -0.37299515864665894 
+		0.62025091386426767 -0.75261811819167135 -0.21612041152106087 0;
 createNode animCurveTA -n "R_leg_03_04_jnt_rotateY";
 	rename -uid "04854719-4145-4731-5847-78BCC2693281";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -12.950462718133418 23 -25.279431951493553
+		 26 -5.7541977127454231 29 -3.0145400447416137 32 6.2258209600483756 35 10.101883253502843
+		 38 9.1796001772574094 41 19.224690596196563 44 14.599349734177537 47 -12.950462718133418
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.9470488114487855 0.50230419627546563 
+		0.34436992813063677 0.93399716493475327 0.61260868006453695 0.87946364397031374 0.99181021712472039 
+		0.58053527504113489 0.84004470568735834 0.9470488114487855 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.32108962725918566 -0.86469098203003047 
+		0.9388340389010722 0.35728041633126684 0.79038636445069432 0.47596606909994887 -0.1277203711512577 
+		0.81423509776532843 -0.54251718170638574 -0.32108962725918566 0;
 createNode animCurveTA -n "R_leg_04_01_jnt_rotateY";
 	rename -uid "53505731-435E-98FE-47AB-11B04144B1EE";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 11 ".ktv[0:10]"  0 -89.999999999999986 4 -89.999999999999986
-		 20 -72.248992536742193 23 -70.548293250714707 26 -57.577549689889416 29 -54.215382474952875
-		 33 -52.834262191135657 36 -60.520622890005157 40 -71.855822197408386 44 -72.248992536742193
-		 186 -20.955188952195375;
-	setAttr -s 11 ".kit[0:10]"  3 1 3 3 3 3 3 3 
-		3 1 1;
-	setAttr -s 11 ".kix[1:10]"  1 1 1 1 1 1 1 1 1 1;
-	setAttr -s 11 ".kiy[1:10]"  0 0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 -89.999999999999986 4 -89.999999999999986
+		 20 -109.35449353169194 23 -106.67666925995051 26 -103.01124141480875 29 -100.4917785370985
+		 32 -98.737671137201744 35 -97.414329016374609 38 -96.962586571139042 41 -101.51655161390764
+		 44 -105.99637219053123 47 -109.35449353169194 186 -20.955188952195375;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.89202398357572654 0.93666907881616335 
+		0.8901895472221526 0.94333261196053153 0.97129245583035406 0.98335442490728076 0.9980166790689976 
+		0.84385642569125163 0.84780736787083633 0.89202398357572654 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.45198806701692029 0.350215700375754 
+		0.4555903532960493 0.33184873543788201 0.2378885563599889 0.18169775732042154 0.06295004606900384 
+		-0.53656903826030156 -0.53030431544908663 -0.45198806701692029 0;
 createNode animCurveTA -n "R_leg_04_02_jnt_rotateY";
 	rename -uid "A4C177AA-4283-699F-14E0-D9942D9BEF38";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 10.216102070255141 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -3.4716987940259032 23 -2.3285371036240021
+		 26 -0.93085912220392586 29 1.1408767905166224 32 3.2599276777005555 35 4.7678669756295937
+		 38 3.2094582630476802 41 2.0224995930193197 44 1.0952519903784228 47 -3.4716987940259032
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.9958950227080402 0.98749979970388768 
+		0.981484926040185 0.9606167886665038 0.95890799593675502 0.97854549826078741 0.97713504813892582 
+		0.98654325141770782 0.99172290542162789 0.9958950227080402 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.090515765175752549 0.15762025753303938 
+		0.19153939531044969 0.27787656492056595 0.28371721013811685 0.20603084194738253 -0.21261960798228141 
+		-0.16350049872149433 -0.12839656873174107 -0.090515765175752549 0;
 createNode animCurveTA -n "R_leg_04_03_jnt_rotateY";
 	rename -uid "B8D71904-4EDD-1318-E511-C9A98F26D72C";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -12.221095003837982 23 -20.33697796745523
+		 26 -25.180053744126297 29 -27.182803404954715 32 -19.576896957137624 35 -1.1832938167091425
+		 38 4.1430551093821206 41 9.9800619765724008 44 -2.1808386039419894 47 -12.221095003837982
+		 186 0;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.95243865552793316 0.66166834647294193 
+		0.82837937518039462 0.96305483233364375 0.68554092256444132 0.36283808686546526 0.80242051103039214 
+		0.77516472103570466 0.5074675859445118 0.95243865552793316 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.30473038485871895 -0.74979663861327284 
+		-0.56016748457558574 -0.26930538412519245 0.72803409500482519 0.93185220004022584 
+		0.59675901625172334 0.6317591750514101 -0.86167084737482535 -0.30473038485871895 
+		0;
 createNode animCurveTA -n "R_leg_04_04_jnt_rotateZ";
 	rename -uid "A308E630-4BD1-E86F-9E69-35806D31EAAA";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 44.67123893043167 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 36.307970638500777 23 25.908611864744255
+		 26 25.570427516639437 29 26.974237139198433 32 25.245800799087089 35 27.044946765379077
+		 38 6.0696646239863821 41 -3.3086057560991295 44 -1.2078989650961862 47 36.307970638500777
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.7248038021508193 0.56719619022467493 
+		0.99888702294769161 0.98132664970453065 0.97209197911724732 0.96986616507603451 0.3231309626825129 
+		0.60693416628160846 0.95957399195236037 0.7248038021508193 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.68895533119913943 -0.82358271096145186 
+		-0.047166888668830481 0.19234865889753749 -0.23460005144055918 0.24363830125968775 
+		-0.94635425764132974 -0.79475211091260956 0.28145648681210311 0.68895533119913943 
+		0;
 createNode animCurveTA -n "root_jnt_rotateZ";
 	rename -uid "A76B72D3-48BF-9AE1-0945-0CBEFC204DEA";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 -1.838090682680861 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTA -n "body_jnt_rotateZ";
 	rename -uid "86E426F5-4503-CEC9-26BA-37826E2742FA";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTA -n "head_jnt_rotateZ";
 	rename -uid "57D5FABE-42E3-C4DA-D689-4C9269A1ED71";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 0 186 0;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 0 4 0 186 0;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTA -n "butt_jnt_rotateZ";
 	rename -uid "3A889C41-4170-1677-AE4F-61A0C40DA1CA";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 180 4 180 20 180 186 180;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 3 ".ktv[0:2]"  0 180 4 180 186 180;
+	setAttr -s 3 ".kit[0:2]"  3 1 1;
+	setAttr -s 3 ".kix[1:2]"  1 1;
+	setAttr -s 3 ".kiy[1:2]"  0 0;
 createNode animCurveTA -n "L_wing_01_jnt_rotateZ";
 	rename -uid "1613A55D-4DC7-6E25-D094-C8A2856BABCB";
 	setAttr ".tan" 5;
@@ -8974,142 +9376,264 @@ createNode animCurveTA -n "L_leg_01_01_jnt_rotateZ";
 	rename -uid "88C11A3E-4585-A15C-22B5-1995D940122B";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 11 ".ktv[0:10]"  0 0 4 0 20 -17.75100746325781 23 -18.75270280390977
-		 26 -21.362775888111642 29 -25.333008989097856 33 -27.900637667023737 36 -13.951606950887619
-		 40 -14.477946545944839 44 -17.75100746325781 186 -69.044811047804814;
-	setAttr -s 11 ".kit[0:10]"  3 1 3 3 3 3 3 3 
-		3 1 1;
-	setAttr -s 11 ".kix[1:10]"  1 1 1 1 1 1 1 1 1 1;
-	setAttr -s 11 ".kiy[1:10]"  0 0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -7.5977372259803326 23 -8.9216066767819449
+		 26 -8.9609816931039887 29 -9.2150977765290261 32 -9.8175804256154571 35 -9.854955390097377
+		 38 -8.0953817821008087 41 -6.8421052266467139 44 -6.1924730710044633 47 -7.5977372259803326
+		 186 -69.044811047804814;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.98078604455703888 0.9833414860035482 
+		0.99998488749831982 0.99937113243055076 0.99648037614385421 0.99998638375301507 0.97112094631880685 
+		0.98503206967439816 0.99591144434435974 0.98078604455703888 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.19508648031618706 -0.18176776915705856 
+		-0.0054977063374173551 -0.035458985666238958 -0.08382636792920653 -0.0052184584474169122 
+		0.23858773568828953 0.17237117425187937 0.090334904792837692 -0.19508648031618706 
+		0;
 createNode animCurveTA -n "L_leg_01_02_jnt_rotateZ";
 	rename -uid "A3AE51B7-4F44-4970-8977-649FC1D7DF0E";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 18.086869053833571 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 9.1086975440066666 23 15.91121776294028
+		 26 19.91077418388122 29 26.373582735493756 32 34.126671045001096 35 39.008080563996046
+		 38 33.950767218072379 41 29.026115620757871 44 20.31269670125846 47 9.1216814554399175
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.97272508048560991 0.7250678581555543 
+		0.87308476624401743 0.74241553832343543 0.67854992927507163 0.82632149675765043 0.81687094532923188 
+		0.82399919209761163 0.63497874104301077 0.97265043065184575 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.23196102645544517 0.68867742889520989 
+		0.48756844745392358 0.6699396752364527 0.73455428218804586 0.56319870738150346 -0.57682047352441213 
+		-0.56659097365073097 -0.77252961006257415 0.23227384646743837 0;
 createNode animCurveTA -n "L_leg_01_03_jnt_rotateZ";
 	rename -uid "6BB51612-4480-45B6-63E0-C1834D398707";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 -39.409862471224059 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -13.242327665958761 23 -30.861388588483898
+		 26 -37.872808681937912 29 -50.727954231826061 32 -62.511896069955128 35 -71.685261860570947
+		 38 -55.867247669011469 41 -43.122447122174648 44 -30.457023057925653 47 -13.290386824391691
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.94483132671471692 0.37656789312238198 
+		0.71457748562802204 0.48669281952145205 0.51937210119010002 0.61539218346010915 0.41246444949946365 
+		0.48989861506868787 0.49222676530846721 0.94446296547960917 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.32755726836464477 -0.92638902296463455 
+		-0.69955630011710568 -0.87357317920495903 -0.85454819671296522 -0.7882210733900733 
+		0.91097369769884373 0.87177941416036075 0.87046700771135677 -0.3286178735818589 0;
 createNode animCurveTA -n "L_leg_01_04_jnt_rotateZ";
 	rename -uid "9FF19EF3-4F4D-06F2-496A-FF9CE94B8B79";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 44.67123893043167 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 11.141907792614797 23 27.824971278924444
+		 26 20.940347269316611 29 31.967187545461972 32 33.885115762104704 35 35.730190798600795
+		 38 21.695707375275809 41 2.548119069431106 44 0.9710360753511118 47 11.141907792614797
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.95999282671757669 0.39448172145580518 
+		0.72092800618899877 0.54469566425513971 0.9659634632535119 0.96838113878479137 0.45454697058301136 
+		0.35033537809588694 0.97660298495083298 0.95999282671757669 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.28002459293925719 0.91890378791104388 
+		-0.69300996377566959 0.83863378976860459 0.2586785411650549 0.24947538965972346 -0.89072276917894433 
+		-0.93662432322378419 -0.21505024944213202 0.28002459293925719 0;
 createNode animCurveTA -n "L_leg_02_01_jnt_rotateZ";
 	rename -uid "723E0D98-4881-C434-EC52-C28BE3CB01A0";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 11 ".ktv[0:10]"  0 0 4 0 20 -16.061056411272755 23 -17.754821886865869
-		 26 -19.821958210995888 29 -20.318742320160535 33 -20.525682613534283 36 -13.017221636454705
-		 40 -9.9760109037624627 44 -16.061056411272755 186 -69.044811047804814;
-	setAttr -s 11 ".kit[0:10]"  3 1 3 3 3 3 3 3 
-		3 1 1;
-	setAttr -s 11 ".kix[1:10]"  1 1 1 1 1 1 1 1 1 1;
-	setAttr -s 11 ".kiy[1:10]"  0 0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -6.1089455556012524 23 -8.2021530965998988
+		 26 -8.2944767387648213 29 -8.2009004529220295 32 -8.8457070471757842 35 -8.7515442919194957
+		 38 -7.0914523417733584 41 -6.084980100460772 44 -6.4627553941422979 47 -6.1089455556012524
+		 186 -69.044811047804814;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.98745113266316964 0.95984498705997956 
+		0.99991692383318653 0.99991465448171057 0.99597159433671723 0.99991358149886966 0.97417231359164214 
+		0.99026954253205113 0.99861175306859218 0.98745113266316964 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.15792485745513096 -0.28053092666554241 
+		-0.012889741346417533 0.013064599217792383 -0.089669299508680925 0.013146464699811618 
+		0.2258058976898242 0.1391626139929909 -0.052674155268720838 -0.15792485745513096 
+		0;
 createNode animCurveTA -n "L_leg_02_02_jnt_rotateZ";
 	rename -uid "A8180AC4-4CAD-36F4-69CA-69AE00EF50AF";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 31.620926663124866 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 10.301038125492878 23 32.148444118331362
+		 26 41.980454850275741 29 48.443860306670963 32 54.895514457127057 35 59.489092483247575
+		 38 49.797754315618164 41 35.339972264592994 44 22.550174777210124 47 10.301038125492878
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.96550665840827332 0.31150701736479719 
+		0.58878553474658657 0.74238476352138205 0.74299081004357181 0.84174187729193395 0.59432716749591985 
+		0.44389247623216477 0.48858705379352957 0.96550665840827332 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.26037836424958533 0.9502438519309071 
+		0.80828930097656015 0.66997377776395217 0.6693016182490501 0.53988018301568608 -0.80422336323702814 
+		-0.89608005755316156 -0.87251515222680165 0.26037836424958533 0;
 createNode animCurveTA -n "L_leg_02_03_jnt_rotateZ";
 	rename -uid "28C7AD04-4EBE-A423-9785-0E8A51E68242";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 -64.202497855065431 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -15.90667426234522 23 -58.269198250881644
+		 26 -75.069678302683641 29 -84.415554301096165 32 -92.339209501209396 35 -101.83270678115852
+		 38 -79.71258825713808 41 -47.97781748656805 44 -35.673755297896719 47 -15.90667426234522
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.92315258458554972 0.16669832358272163 
+		0.39214997031483495 0.60826040859637875 0.67055034417594539 0.60224985925002528 0.30803299504815895 
+		0.22014553369385401 0.50306387428759936 0.92315258458554972 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.38443374666256802 -0.98600794566509975 
+		-0.91990129947841359 -0.79373753554570314 -0.74186402792258443 -0.79830765186945618 
+		0.95137567446391069 0.97546703890733699 0.8642492339520762 -0.38443374666256802 0;
 createNode animCurveTA -n "L_leg_02_04_jnt_rotateZ";
 	rename -uid "CCCA7C4F-4062-7593-F65B-E896BC615D8F";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 44.67123893043167 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 27.120563346368161 23 28.803376464018442
+		 26 35.82220875864116 29 43.925628653504994 32 33.290795254480486 35 34.950113263501748
+		 38 20.987147600383121 41 1.8478769047795367 44 -0.39791156209211787 47 27.120563346368161
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.81537733123704748 0.97348854473577695 
+		0.7142078887131188 0.66223988483508756 0.55858630528742292 0.974195466009942 0.45639117988159289 
+		0.35046893098585269 0.9541885202135324 0.81537733123704748 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.57892988150962654 0.22873577172847093 
+		0.69993363378248186 0.74929188900828891 -0.82944640546894055 0.22570599018562162 
+		-0.88977923718543106 -0.93657435818712953 -0.29920606259350641 0.57892988150962654 
+		0;
 createNode animCurveTA -n "L_leg_03_01_jnt_rotateZ";
 	rename -uid "F5BF58E6-47B6-3D8C-EA19-C99C028454CF";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 11 ".ktv[0:10]"  0 0 4 0 20 -17.75100746325781 23 -19.4517067492853
-		 26 -22.329803128288354 29 -22.435116007259122 33 -22.479004839124762 36 -15.403993014026602
-		 40 -13.387812207594251 44 -17.75100746325781 186 -69.044811047804814;
-	setAttr -s 11 ".kit[0:10]"  3 1 3 3 3 3 3 3 
-		3 1 1;
-	setAttr -s 11 ".kix[1:10]"  1 1 1 1 1 1 1 1 1 1;
-	setAttr -s 11 ".kiy[1:10]"  0 0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -6.4510856787404736 23 -8.5013836307889967
+		 26 -8.0308804618338545 29 -7.4948068522100479 32 -7.4888706431656145 35 -7.7595888556522299
+		 38 -5.716348201509633 41 -6.037302319690375 44 -6.9222019522086393 47 -6.4510856787404736
+		 186 -69.044811047804814;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.98603626889356688 0.96138127275422713 
+		0.99784906715672506 0.99721045494517624 0.9999996565030681 0.99928636757032807 0.96163159452563329 
+		0.99899737833061675 0.99245334017030695 0.98603626889356688 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.16653070715772983 -0.2752199999953896 
+		0.065553330765519821 0.074641198731225739 0.00082885085858851388 -0.037772418351213984 
+		0.27434408397136628 -0.044768717745259555 -0.12262286729970459 -0.16653070715772983 
+		0;
 createNode animCurveTA -n "L_leg_03_02_jnt_rotateZ";
 	rename -uid "C3A074B2-42EA-2261-5E47-01805657E5EB";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 31.620926663124866 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 32.879934943565793 23 43.170714126273296
+		 26 37.610124567894324 29 33.885992663883776 32 29.761698622283568 35 25.320775296993691
+		 38 34.315844286197347 41 35.602656276485511 44 34.500562034674658 47 32.879934943565793
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.75788736975064752 0.57123483402257436 
+		0.78987749769838889 0.88722155563434602 0.86658404258179778 0.84987609675187026 0.62288592247970398 
+		0.98423941475267596 0.98836646373412429 0.75788736975064752 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.65238541888399482 0.82078667411161232 
+		-0.61326465626981286 -0.46134359345044695 -0.49903115848871493 -0.52698256154241552 
+		0.782312678905697 0.17684109942914872 -0.15209120081616084 0.65238541888399482 0;
 createNode animCurveTA -n "L_leg_03_03_jnt_rotateZ";
 	rename -uid "989719AB-4011-1671-8699-01A08E97EEAC";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 -57.685540575866177 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -57.831550359080182 23 -75.074670167247234
+		 26 -69.141340241098689 29 -63.550717525572985 32 -53.595054273023372 35 -47.048194408224518
+		 38 -51.111847602474938 41 -47.671981971818425 44 -54.043065073310487 47 -57.831550359080182
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.55112723918464335 0.38358101178329757 
+		0.77006782270519147 0.78827357797489306 0.58397683226916952 0.73809189533396258 0.8697510769901009 
+		0.90141899360108324 0.74715619402696776 0.55112723918464335 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.83442121631027155 -0.92350723191499784 
+		0.63796202742333019 0.61532492738931033 0.81177032427458584 0.67470019567384065 -0.49349069299689885 
+		0.43294780052012061 -0.66464849486562172 -0.83442121631027155 0;
 createNode animCurveTA -n "L_leg_03_04_jnt_rotateZ";
 	rename -uid "1FE18A01-4220-0F89-780D-A3876CEBE297";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 44.67123893043167 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 24.497486517664647 23 25.692044774299017
+		 26 28.10868082211471 29 32.01837349629519 32 27.311456191712644 35 26.44925282229994
+		 38 0.98061482587090532 41 2.7168473301012268 44 23.098485704123448 47 24.497486517664647
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.84175786305742895 0.98637390153219262 
+		0.94751350774003196 0.87773260358319494 0.83567986643308212 0.99283139602922088 0.27070767735448265 
+		0.97185020631163055 0.33152127475962684 0.84175786305742895 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.53985525836189718 0.16451907602512322 
+		0.31971573725761498 0.47915078692105456 -0.54921686139300774 -0.11952329922934844 
+		-0.96266159860116018 0.23559961055154829 0.94344774332325998 0.53985525836189718 
+		0;
 createNode animCurveTA -n "L_leg_04_01_jnt_rotateZ";
 	rename -uid "B702606C-411F-292D-E233-8BB65169AF57";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 10 ".ktv[0:9]"  0 0 4 0 20 -89.999999999999872 26 -139.70983845995826
-		 29 -145.05382566663221 33 -146.91940858983372 36 -150.83077418527674 40 -133.423561615436
-		 44 -89.999999999999872 186 -90;
-	setAttr -s 10 ".kit[0:9]"  3 1 3 3 3 3 3 3 
-		1 1;
-	setAttr -s 10 ".kix[1:9]"  1 1 1 1 1 1 1 1 1;
-	setAttr -s 10 ".kiy[1:9]"  0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -17.704424408238715 23 -24.794775021685567
+		 26 -31.457522526196023 29 -40.270983019021095 32 -51.665032545016309 35 -74.006568861556659
+		 38 -48.983511616062039 41 -29.497161736651698 44 -18.593272956666858 47 -17.704424408238715
+		 186 -90;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.90728079904775982 0.71065121325619607 
+		0.73216392050271106 0.63064756194987714 0.53217146273590155 0.30526597760462354 0.27516608544631183 
+		0.34497539878331585 0.54899370143006154 0.90728079904775982 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.42052532822561173 -0.70354449262111107 
+		-0.68112847063832238 -0.77606936069315102 -0.84663660105710714 -0.95226712792004609 
+		0.96139670553843337 0.93861172709182161 0.8358264866526548 -0.42052532822561173 0;
 createNode animCurveTA -n "L_leg_04_02_jnt_rotateZ";
 	rename -uid "79AD1749-4687-2062-9E8C-8493DF93B356";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 31.620926663124845 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 38.135638508540318 23 41.291426054959231
+		 26 38.165019538864044 29 35.333980532511426 32 31.831757456827038 35 29.125889477915795
+		 38 30.114045450767236 41 33.887092766426775 44 37.899540470511532 47 38.135638508540318
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.7076766976117822 0.91510202312673783 
+		0.91648391640480775 0.92998018547460071 0.89834405354292135 0.93546199127324769 0.9906155548121659 
+		0.88473546946976389 0.8724154803776345 0.7076766976117822 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.7065364050473848 0.40322237942523881 
+		-0.40007153231804082 -0.36760964979802591 -0.43929256932490102 -0.35342730919255566 
+		0.13667780567518806 0.46609349819764312 0.48876500447296894 0.7065364050473848 0;
 createNode animCurveTA -n "L_leg_04_03_jnt_rotateZ";
 	rename -uid "6DC8841A-45AB-92FB-38B4-AAAFD64AB24A";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 -57.685540575866177 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -63.24091808315081 23 -71.109427946698844
+		 26 -68.744825717802541 29 -63.604203067606768 32 -56.375072893843793 35 -51.541018836405541
+		 38 -46.404504693119783 41 -44.763340104667904 44 -56.031494413479024 47 -63.24091808315081
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.5170078676468457 0.67312455801484894 
+		0.94958321155683634 0.81239392529085874 0.70379932272781953 0.82886355764240327 0.81261469418196541 
+		0.97473589695616625 0.53641315510731769 0.5170078676468457 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.85598064510318328 -0.73952912680794003 
+		0.31351511020906891 0.5831090036609885 0.71039884102373252 0.55945080464003105 0.58280130301806199 
+		0.22336054079684262 -0.84395552431855836 -0.85598064510318328 0;
 createNode animCurveTA -n "L_leg_04_04_jnt_rotateZ";
 	rename -uid "4568F4CF-42AE-C681-3D4C-9291ED688FA0";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 44.67123893043167 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 36.307970638500777 23 25.908611864744255
+		 26 25.570427516639437 29 26.974237139198433 32 25.245800799087089 35 27.044946765379077
+		 38 6.0696646239863821 41 -3.3086057560991295 44 -1.2078989650961862 47 36.307970638500777
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.7248038021508193 0.56719619022467493 
+		0.99888702294769161 0.98132664970453065 0.97209197911724732 0.96986616507603451 0.3231309626825129 
+		0.60693416628160846 0.95957399195236037 0.7248038021508193 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.68895533119913943 -0.82358271096145186 
+		-0.047166888668830481 0.19234865889753749 -0.23460005144055918 0.24363830125968775 
+		-0.94635425764132974 -0.79475211091260956 0.28145648681210311 0.68895533119913943 
+		0;
 createNode animCurveTA -n "R_wing_01_jnt_rotateZ";
 	rename -uid "35C87CDD-4E30-D6B6-2777-E38CDA0D8FBF";
 	setAttr ".tan" 5;
@@ -9164,134 +9688,247 @@ createNode animCurveTA -n "R_leg_01_01_jnt_rotateZ";
 	rename -uid "4425CB8A-42A6-7ED0-DB98-24AAEC0DBCFF";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 11 ".ktv[0:10]"  0 0 4 0 20 -17.75100746325781 23 -18.75270280390977
-		 26 -21.362775888111642 29 -25.333008989097856 33 -27.900637667023737 36 -13.951606950887619
-		 40 -14.477946545944839 44 -17.75100746325781 186 -69.044811047804814;
-	setAttr -s 11 ".kit[0:10]"  3 1 3 3 3 3 3 3 
-		3 1 1;
-	setAttr -s 11 ".kix[1:10]"  1 1 1 1 1 1 1 1 1 1;
-	setAttr -s 11 ".kiy[1:10]"  0 0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -7.5977372259803326 23 -8.9216066767819449
+		 26 -8.9609816931039887 29 -9.2150977765290261 32 -9.8175804256154571 35 -9.854955390097377
+		 38 -8.0953817821008087 41 -6.8421052266467139 44 -6.1924730710044633 47 -7.5977372259803326
+		 186 -69.044811047804814;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.98078604455703888 0.9833414860035482 
+		0.99998488749831982 0.99937113243055076 0.99648037614385421 0.99998638375301507 0.97112094631880685 
+		0.98503206967439816 0.99591144434435974 0.98078604455703888 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.19508648031618706 -0.18176776915705856 
+		-0.0054977063374173551 -0.035458985666238958 -0.08382636792920653 -0.0052184584474169122 
+		0.23858773568828953 0.17237117425187937 0.090334904792837692 -0.19508648031618706 
+		0;
 createNode animCurveTA -n "R_leg_01_02_jnt_rotateZ";
 	rename -uid "9A160882-4D1B-28BC-C125-93B35F38952E";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 18.086869053833571 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 9.1086975440066666 23 15.91121776294028
+		 26 19.91077418388122 29 26.373582735493756 32 34.126671045001096 35 39.008080563996046
+		 38 33.950767218072379 41 29.026115620757871 44 20.31269670125846 47 9.1216814554399175
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.97272508048560991 0.7250678581555543 
+		0.87308476624401743 0.74241553832343543 0.67854992927507163 0.82632149675765043 0.81687094532923188 
+		0.82399919209761163 0.63497874104301077 0.97265043065184575 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.23196102645544517 0.68867742889520989 
+		0.48756844745392358 0.6699396752364527 0.73455428218804586 0.56319870738150346 -0.57682047352441213 
+		-0.56659097365073097 -0.77252961006257415 0.23227384646743837 0;
 createNode animCurveTA -n "R_leg_01_03_jnt_rotateZ";
 	rename -uid "4F3E22B6-4F0D-A7AC-7FAE-CBAE381B950E";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 -39.409862471224059 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -13.242327665958761 23 -30.861388588483898
+		 26 -37.872808681937912 29 -50.727954231826061 32 -62.511896069955128 35 -71.685261860570947
+		 38 -55.867247669011469 41 -43.122447122174648 44 -30.457023057925653 47 -13.290386824391691
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.94483132671471692 0.37656789312238198 
+		0.71457748562802204 0.48669281952145205 0.51937210119010002 0.61539218346010915 0.41246444949946365 
+		0.48989861506868787 0.49222676530846721 0.94446296547960917 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.32755726836464477 -0.92638902296463455 
+		-0.69955630011710568 -0.87357317920495903 -0.85454819671296522 -0.7882210733900733 
+		0.91097369769884373 0.87177941416036075 0.87046700771135677 -0.3286178735818589 0;
 createNode animCurveTA -n "R_leg_01_04_jnt_rotateZ";
 	rename -uid "E9B12C01-4595-B3A0-3DD8-C9995A2D1E84";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 44.67123893043167 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 11.141907792614797 23 27.824971278924444
+		 26 20.940347269316611 29 31.967187545461972 32 33.885115762104704 35 35.730190798600795
+		 38 21.695707375275809 41 2.548119069431106 44 0.9710360753511118 47 11.141907792614797
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.95999282671757669 0.39448172145580518 
+		0.72092800618899877 0.54469566425513971 0.9659634632535119 0.96838113878479137 0.45454697058301136 
+		0.35033537809588694 0.97660298495083298 0.95999282671757669 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.28002459293925719 0.91890378791104388 
+		-0.69300996377566959 0.83863378976860459 0.2586785411650549 0.24947538965972346 -0.89072276917894433 
+		-0.93662432322378419 -0.21505024944213202 0.28002459293925719 0;
 createNode animCurveTA -n "R_leg_02_01_jnt_rotateZ";
 	rename -uid "A1A9B11F-472C-4D8D-DC2E-35B7593E5EDD";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 11 ".ktv[0:10]"  0 0 4 0 20 -16.061056411272755 23 -17.754821886865869
-		 26 -19.821958210995888 29 -20.318742320160535 33 -20.525682613534283 36 -13.017221636454705
-		 40 -9.9760109037624627 44 -16.061056411272755 186 -69.044811047804814;
-	setAttr -s 11 ".kit[0:10]"  3 1 3 3 3 3 3 3 
-		3 1 1;
-	setAttr -s 11 ".kix[1:10]"  1 1 1 1 1 1 1 1 1 1;
-	setAttr -s 11 ".kiy[1:10]"  0 0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -6.1089455556012524 23 -8.2021530965998988
+		 26 -8.2944767387648213 29 -8.2009004529220295 32 -8.8457070471757842 35 -8.7515442919194957
+		 38 -7.0914523417733584 41 -6.084980100460772 44 -6.4627553941422979 47 -6.1089455556012524
+		 186 -69.044811047804814;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.98745113266316964 0.95984498705997956 
+		0.99991692383318653 0.99991465448171057 0.99597159433671723 0.99991358149886966 0.97417231359164214 
+		0.99026954253205113 0.99861175306859218 0.98745113266316964 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.15792485745513096 -0.28053092666554241 
+		-0.012889741346417533 0.013064599217792383 -0.089669299508680925 0.013146464699811618 
+		0.2258058976898242 0.1391626139929909 -0.052674155268720838 -0.15792485745513096 
+		0;
 createNode animCurveTA -n "R_leg_02_02_jnt_rotateZ";
 	rename -uid "215D9F53-4666-1922-D8F8-0DAB5C025320";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 31.620926663124866 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 10.301038125492878 23 32.148444118331362
+		 26 41.980454850275741 29 48.443860306670963 32 54.895514457127057 35 59.489092483247575
+		 38 49.797754315618164 41 35.339972264592994 44 22.550174777210124 47 10.301038125492878
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.96550665840827332 0.31150701736479719 
+		0.58878553474658657 0.74238476352138205 0.74299081004357181 0.84174187729193395 0.59432716749591985 
+		0.44389247623216477 0.48858705379352957 0.96550665840827332 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.26037836424958533 0.9502438519309071 
+		0.80828930097656015 0.66997377776395217 0.6693016182490501 0.53988018301568608 -0.80422336323702814 
+		-0.89608005755316156 -0.87251515222680165 0.26037836424958533 0;
 createNode animCurveTA -n "R_leg_02_03_jnt_rotateZ";
 	rename -uid "5C3BC5E3-4A08-671C-801B-90951C86BD8A";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 -64.202497855065431 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -15.90667426234522 23 -58.269198250881644
+		 26 -75.069678302683641 29 -84.415554301096165 32 -92.339209501209396 35 -101.83270678115852
+		 38 -79.71258825713808 41 -47.97781748656805 44 -35.673755297896719 47 -15.90667426234522
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.92315258458554972 0.16669832358272163 
+		0.39214997031483495 0.60826040859637875 0.67055034417594539 0.60224985925002528 0.30803299504815895 
+		0.22014553369385401 0.50306387428759936 0.92315258458554972 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.38443374666256802 -0.98600794566509975 
+		-0.91990129947841359 -0.79373753554570314 -0.74186402792258443 -0.79830765186945618 
+		0.95137567446391069 0.97546703890733699 0.8642492339520762 -0.38443374666256802 0;
 createNode animCurveTA -n "R_leg_02_04_jnt_rotateZ";
 	rename -uid "356E5644-4A46-2670-8762-26A033373D13";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 44.67123893043167 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 27.120563346368161 23 28.803376464018442
+		 26 35.82220875864116 29 43.925628653504994 32 33.290795254480486 35 34.950113263501748
+		 38 20.987147600383121 41 1.8478769047795367 44 -0.39791156209211787 47 27.120563346368161
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.81537733123704748 0.97348854473577695 
+		0.7142078887131188 0.66223988483508756 0.55858630528742292 0.974195466009942 0.45639117988159289 
+		0.35046893098585269 0.9541885202135324 0.81537733123704748 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.57892988150962654 0.22873577172847093 
+		0.69993363378248186 0.74929188900828891 -0.82944640546894055 0.22570599018562162 
+		-0.88977923718543106 -0.93657435818712953 -0.29920606259350641 0.57892988150962654 
+		0;
 createNode animCurveTA -n "R_leg_03_01_jnt_rotateZ";
 	rename -uid "CBB8C505-441C-000B-8B44-E1AF65EACA1B";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 11 ".ktv[0:10]"  0 0 4 0 20 -17.75100746325781 23 -19.4517067492853
-		 26 -22.329803128288354 29 -22.435116007259122 33 -22.479004839124762 36 -15.403993014026602
-		 40 -13.387812207594251 44 -17.75100746325781 186 -69.044811047804814;
-	setAttr -s 11 ".kit[0:10]"  3 1 3 3 3 3 3 3 
-		3 1 1;
-	setAttr -s 11 ".kix[1:10]"  1 1 1 1 1 1 1 1 1 1;
-	setAttr -s 11 ".kiy[1:10]"  0 0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -6.4510856787404736 23 -8.5013836307889967
+		 26 -8.0308804618338545 29 -7.4948068522100479 32 -7.4888706431656145 35 -7.7595888556522299
+		 38 -5.716348201509633 41 -6.037302319690375 44 -6.9222019522086393 47 -6.4510856787404736
+		 186 -69.044811047804814;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.98603626889356688 0.96138127275422713 
+		0.99784906715672506 0.99721045494517624 0.9999996565030681 0.99928636757032807 0.96163159452563329 
+		0.99899737833061675 0.99245334017030695 0.98603626889356688 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.16653070715772983 -0.2752199999953896 
+		0.065553330765519821 0.074641198731225739 0.00082885085858851388 -0.037772418351213984 
+		0.27434408397136628 -0.044768717745259555 -0.12262286729970459 -0.16653070715772983 
+		0;
 createNode animCurveTA -n "R_leg_03_02_jnt_rotateZ";
 	rename -uid "FECE581D-41DC-A741-CF00-3090C9983C2B";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 31.620926663124866 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 32.879934943565793 23 43.170714126273296
+		 26 37.610124567894324 29 33.885992663883776 32 29.761698622283568 35 25.320775296993691
+		 38 34.315844286197347 41 35.602656276485511 44 34.500562034674658 47 32.879934943565793
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.75788736975064752 0.57123483402257436 
+		0.78987749769838889 0.88722155563434602 0.86658404258179778 0.84987609675187026 0.62288592247970398 
+		0.98423941475267596 0.98836646373412429 0.75788736975064752 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.65238541888399482 0.82078667411161232 
+		-0.61326465626981286 -0.46134359345044695 -0.49903115848871493 -0.52698256154241552 
+		0.782312678905697 0.17684109942914872 -0.15209120081616084 0.65238541888399482 0;
 createNode animCurveTA -n "R_leg_03_03_jnt_rotateZ";
 	rename -uid "B4AC6FBE-4687-E152-5FC0-17B70F8BF82E";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 -57.685540575866177 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -57.831550359080182 23 -75.074670167247234
+		 26 -69.141340241098689 29 -63.550717525572985 32 -53.595054273023372 35 -47.048194408224518
+		 38 -51.111847602474938 41 -47.671981971818425 44 -54.043065073310487 47 -57.831550359080182
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.55112723918464335 0.38358101178329757 
+		0.77006782270519147 0.78827357797489306 0.58397683226916952 0.73809189533396258 0.8697510769901009 
+		0.90141899360108324 0.74715619402696776 0.55112723918464335 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.83442121631027155 -0.92350723191499784 
+		0.63796202742333019 0.61532492738931033 0.81177032427458584 0.67470019567384065 -0.49349069299689885 
+		0.43294780052012061 -0.66464849486562172 -0.83442121631027155 0;
 createNode animCurveTA -n "R_leg_03_04_jnt_rotateZ";
 	rename -uid "9FF07FA1-4447-0503-7377-6E82863CFA74";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 44.67123893043167 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 24.497486517664647 23 25.692044774299017
+		 26 28.10868082211471 29 32.01837349629519 32 27.311456191712644 35 26.44925282229994
+		 38 0.98061482587090532 41 2.7168473301012268 44 23.098485704123448 47 24.497486517664647
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.84175786305742895 0.98637390153219262 
+		0.94751350774003196 0.87773260358319494 0.83567986643308212 0.99283139602922088 0.27070767735448265 
+		0.97185020631163055 0.33152127475962684 0.84175786305742895 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.53985525836189718 0.16451907602512322 
+		0.31971573725761498 0.47915078692105456 -0.54921686139300774 -0.11952329922934844 
+		-0.96266159860116018 0.23559961055154829 0.94344774332325998 0.53985525836189718 
+		0;
 createNode animCurveTA -n "R_leg_04_01_jnt_rotateZ";
 	rename -uid "ACB6F6DB-42EC-DD2A-8C15-07873768E44D";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 10 ".ktv[0:9]"  0 0 4 0 20 -89.999999999999929 26 -40.290161540042298
-		 29 -34.94617433336866 33 -33.080591410167266 36 -29.16922581472398 40 -46.576438384563914
-		 44 -89.999999999999929 186 -90.000000000001165;
-	setAttr -s 10 ".kit[0:9]"  3 1 3 3 3 3 3 3 
-		1 1;
-	setAttr -s 10 ".kix[1:9]"  1 1 1 1 1 1 1 1 1;
-	setAttr -s 10 ".kiy[1:9]"  0 0 0 0 0 0 0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 17.704424408238395 23 24.794775021685108
+		 26 31.457522526195522 29 40.27098301901993 32 51.665032545013865 35 74.006568861555408
+		 38 48.98351161605779 41 29.497161736646049 44 18.593272956660698 47 17.704424408238395
+		 186 -90.000000000001165;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.90728079904776271 0.71065121325620295 
+		0.73216392050271339 0.63064756194990568 0.53217146273594451 0.30526597760460866 0.27516608544628129 
+		0.34497539878329403 0.54899370143004356 0.90728079904776271 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.42052532822560551 0.70354449262110408 
+		0.68112847063831983 0.77606936069312782 0.84663660105707994 0.95226712792005097 -0.96139670553844203 
+		-0.93861172709182961 -0.83582648665266668 0.42052532822560551 0;
 createNode animCurveTA -n "R_leg_04_02_jnt_rotateZ";
 	rename -uid "FD997E94-4A54-C8F6-1F0B-5C959B58834F";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 31.620926663124845 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 38.135638508540318 23 41.291426054959231
+		 26 38.165019538864044 29 35.333980532511426 32 31.831757456827038 35 29.125889477915795
+		 38 30.114045450767236 41 33.887092766426775 44 37.899540470511532 47 38.135638508540318
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.7076766976117822 0.91510202312673783 
+		0.91648391640480775 0.92998018547460071 0.89834405354292135 0.93546199127324769 0.9906155548121659 
+		0.88473546946976389 0.8724154803776345 0.7076766976117822 1;
+	setAttr -s 13 ".kiy[1:12]"  0 0.7065364050473848 0.40322237942523881 
+		-0.40007153231804082 -0.36760964979802591 -0.43929256932490102 -0.35342730919255566 
+		0.13667780567518806 0.46609349819764312 0.48876500447296894 0.7065364050473848 0;
 createNode animCurveTA -n "R_leg_04_03_jnt_rotateZ";
 	rename -uid "F8FEA5FB-46DC-BDBB-AD98-3A8848DD522D";
 	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 4 ".ktv[0:3]"  0 0 4 0 20 -57.685540575866177 186 -7.2839720156391232;
-	setAttr -s 4 ".kit[0:3]"  3 1 3 1;
-	setAttr -s 4 ".kix[1:3]"  1 1 1;
-	setAttr -s 4 ".kiy[1:3]"  0 0 0;
+	setAttr -s 13 ".ktv[0:12]"  0 0 4 0 20 -63.24091808315081 23 -71.109427946698844
+		 26 -68.744825717802541 29 -63.604203067606768 32 -56.375072893843793 35 -51.541018836405541
+		 38 -46.404504693119783 41 -44.763340104667904 44 -56.031494413479024 47 -63.24091808315081
+		 186 -7.2839720156391232;
+	setAttr -s 13 ".kit[0:12]"  3 1 2 2 2 2 2 2 
+		2 2 2 1 1;
+	setAttr -s 13 ".kix[1:12]"  1 0.5170078676468457 0.67312455801484894 
+		0.94958321155683634 0.81239392529085874 0.70379932272781953 0.82886355764240327 0.81261469418196541 
+		0.97473589695616625 0.53641315510731769 0.5170078676468457 1;
+	setAttr -s 13 ".kiy[1:12]"  0 -0.85598064510318328 -0.73952912680794003 
+		0.31351511020906891 0.5831090036609885 0.71039884102373252 0.55945080464003105 0.58280130301806199 
+		0.22336054079684262 -0.84395552431855836 -0.85598064510318328 0;
 createNode animCurveTU -n "L_wing_01_jnt_visibility";
 	rename -uid "E11BCA55-462A-1DBD-0E99-7F83ADB9703D";
 	setAttr ".tan" 5;
@@ -9486,157 +10123,253 @@ createNode polyPlane -n "polyPlane1";
 	setAttr ".w" 1;
 	setAttr ".h" 1;
 	setAttr ".cuv" 2;
-createNode animCurveTU -n "L_leg_03_01_jnt_visibility";
-	rename -uid "3C144D37-4CE7-6856-01AE-259F35BA4AE2";
+createNode animCurveTU -n "L_leg_01_04_jnt_visibility";
+	rename -uid "72579D5C-41E3-1DFD-D5F0-378DB56B360F";
+	setAttr ".tan" 5;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  9 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "L_leg_01_04_jnt_scaleX";
+	rename -uid "1884C91E-452B-6188-A736-0D80777297F4";
+	setAttr ".tan" 5;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  2 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "L_leg_01_04_jnt_scaleY";
+	rename -uid "FA912CCD-443B-E670-5E3D-35A4DBD97CE6";
+	setAttr ".tan" 5;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  2 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "L_leg_01_04_jnt_scaleZ";
+	rename -uid "6A28163F-4219-94E9-F554-8ABA59E03985";
+	setAttr ".tan" 5;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  2 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "L_leg_02_04_jnt_visibility";
+	rename -uid "24605485-4604-646A-11D2-C18A59E42F0D";
 	setAttr ".tan" 9;
 	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
 	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "L_leg_03_01_jnt_scaleX";
-	rename -uid "5D17A0C5-45FC-212F-9BD8-B7B12C4FB209";
-	setAttr ".tan" 3;
+createNode animCurveTU -n "L_leg_02_04_jnt_scaleX";
+	rename -uid "D0722645-4C08-AF94-37A2-CFB6504ABCFA";
+	setAttr ".tan" 2;
 	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
 	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "L_leg_03_01_jnt_scaleY";
-	rename -uid "24731A9F-45A7-A8D5-5F4A-5794FFD9D515";
-	setAttr ".tan" 3;
+createNode animCurveTU -n "L_leg_02_04_jnt_scaleY";
+	rename -uid "492FAD5E-4920-6BC4-4E6A-21AF711E33F6";
+	setAttr ".tan" 2;
 	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
 	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "L_leg_03_01_jnt_scaleZ";
-	rename -uid "FD084D8F-4C73-27B5-0117-66A4271C27CE";
-	setAttr ".tan" 3;
+createNode animCurveTU -n "L_leg_02_04_jnt_scaleZ";
+	rename -uid "822209CC-4658-B80D-294B-39B4D721CE5D";
+	setAttr ".tan" 2;
 	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
 	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "L_leg_04_01_jnt_visibility";
-	rename -uid "2E8EADCD-4959-9DA6-3717-C99E8207F6B6";
+createNode animCurveTU -n "L_leg_03_04_jnt_visibility";
+	rename -uid "E9968015-4623-B647-C202-06A2AB0C709A";
+	setAttr ".tan" 5;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  9 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "L_leg_03_04_jnt_scaleX";
+	rename -uid "C73F6743-4739-ECBD-92E3-CF9DF96CD993";
+	setAttr ".tan" 5;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  2 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "L_leg_03_04_jnt_scaleY";
+	rename -uid "81995306-45D5-1C61-FB54-27BBEDB01145";
+	setAttr ".tan" 5;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  2 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "L_leg_03_04_jnt_scaleZ";
+	rename -uid "5544E2C2-4B4F-D2A8-444B-988506786E11";
+	setAttr ".tan" 5;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  2 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "L_leg_04_04_jnt_visibility";
+	rename -uid "F204E038-4562-A87F-273E-82BFA42E2955";
+	setAttr ".tan" 5;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  9 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "L_leg_04_04_jnt_scaleX";
+	rename -uid "EE18B836-493F-96FC-BBE5-BAB2B6CAFB4B";
+	setAttr ".tan" 5;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  2 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "L_leg_04_04_jnt_scaleY";
+	rename -uid "E7D4C9A7-4229-D027-F24F-8AB186BFF395";
+	setAttr ".tan" 5;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  2 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "L_leg_04_04_jnt_scaleZ";
+	rename -uid "60C8FE26-4659-0616-BD62-E7BDEF43F2C5";
+	setAttr ".tan" 5;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  2 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "R_leg_04_04_jnt_visibility";
+	rename -uid "62E6D1B8-4F68-9DE7-D212-659DF9ED3D4F";
+	setAttr ".tan" 5;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  9 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "R_leg_04_04_jnt_scaleX";
+	rename -uid "F02C24E5-4955-EDEE-5293-11A7F082E3CE";
+	setAttr ".tan" 5;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  2 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "R_leg_04_04_jnt_scaleY";
+	rename -uid "7A9ECC13-42D5-7F2A-F926-7D9A8D9419D2";
+	setAttr ".tan" 5;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  2 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "R_leg_04_04_jnt_scaleZ";
+	rename -uid "F1C2EC6A-4137-D9E2-D4DF-35833BE04238";
+	setAttr ".tan" 5;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  2 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "R_leg_03_04_jnt_visibility";
+	rename -uid "DF1BE71C-40DC-7033-449B-0484860F303A";
+	setAttr ".tan" 5;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  9 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "R_leg_03_04_jnt_scaleX";
+	rename -uid "63D0CC45-409D-37B2-A5FE-23902A180071";
+	setAttr ".tan" 5;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  2 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "R_leg_03_04_jnt_scaleY";
+	rename -uid "657926A6-4265-E674-8955-91A0A83457AC";
+	setAttr ".tan" 5;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  2 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "R_leg_03_04_jnt_scaleZ";
+	rename -uid "1889C7DB-4458-BFDF-A3F2-3BB7C83562E7";
+	setAttr ".tan" 5;
+	setAttr ".wgt" no;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  2 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "R_leg_02_04_jnt_visibility";
+	rename -uid "268217F0-4727-5A9C-5E1E-21BFA0F3B0AC";
 	setAttr ".tan" 9;
 	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
 	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "L_leg_04_01_jnt_scaleX";
-	rename -uid "A1929DDE-4935-1E2F-F6CA-95B01E31D0F4";
-	setAttr ".tan" 3;
+createNode animCurveTU -n "R_leg_02_04_jnt_scaleX";
+	rename -uid "0D6671BE-444E-0D80-480C-698ABB4A4E78";
+	setAttr ".tan" 2;
 	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
 	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "L_leg_04_01_jnt_scaleY";
-	rename -uid "DC435E00-40FB-3371-438C-1FBC1FEF8AA4";
-	setAttr ".tan" 3;
+createNode animCurveTU -n "R_leg_02_04_jnt_scaleY";
+	rename -uid "1A284A38-46C0-3A01-635F-8EAB3123B89B";
+	setAttr ".tan" 2;
 	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
 	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "L_leg_04_01_jnt_scaleZ";
-	rename -uid "2BB4B8D6-4CB6-534B-2C73-B89FE2C88BEB";
-	setAttr ".tan" 3;
+createNode animCurveTU -n "R_leg_02_04_jnt_scaleZ";
+	rename -uid "C45403D1-4B52-F161-699A-15ADF084A7F5";
+	setAttr ".tan" 2;
 	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
 	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "L_leg_02_01_jnt_visibility";
-	rename -uid "1F8DF06B-4ECA-AB2B-C4AC-CD8D8763DEA1";
-	setAttr ".tan" 9;
+createNode animCurveTU -n "R_leg_01_04_jnt_visibility";
+	rename -uid "079E04C3-4D45-1E6B-2313-14B0FB7DE8B5";
+	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
-	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "L_leg_02_01_jnt_scaleX";
-	rename -uid "6FD64CCE-4B24-3F7C-CA04-449CB3936275";
-	setAttr ".tan" 3;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  9 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "R_leg_01_04_jnt_scaleX";
+	rename -uid "766F602B-4FA4-6FDE-B19C-21A9D9B53EF9";
+	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
-	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "L_leg_02_01_jnt_scaleY";
-	rename -uid "87D85CF2-48CB-8B4E-ECFF-A0972EAE8CCA";
-	setAttr ".tan" 3;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  2 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "R_leg_01_04_jnt_scaleY";
+	rename -uid "7BEA2E40-434F-FFC0-5DEA-DA83F0BE039A";
+	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
-	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "L_leg_02_01_jnt_scaleZ";
-	rename -uid "E70564D0-4038-534C-7AFE-E5A05FEA06DD";
-	setAttr ".tan" 3;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  2 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
+createNode animCurveTU -n "R_leg_01_04_jnt_scaleZ";
+	rename -uid "6C36F5EC-4E99-EAC5-3FAC-5EAB9CE85DF2";
+	setAttr ".tan" 5;
 	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
-	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "R_leg_03_01_jnt_visibility";
-	rename -uid "BA8EF71E-4EE1-6A37-6B5E-3AA9218B4303";
-	setAttr ".tan" 9;
-	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
-	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "R_leg_03_01_jnt_scaleX";
-	rename -uid "417B350C-4157-566F-AEE0-9E8B6C9446D6";
-	setAttr ".tan" 3;
-	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
-	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "R_leg_03_01_jnt_scaleY";
-	rename -uid "789FA04B-465F-490B-2164-869958115E6D";
-	setAttr ".tan" 3;
-	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
-	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "R_leg_03_01_jnt_scaleZ";
-	rename -uid "35E63E47-4757-8541-0899-FA851D1B2998";
-	setAttr ".tan" 3;
-	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
-	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "R_leg_02_01_jnt_visibility";
-	rename -uid "AFCF8613-47AA-8AC9-81BF-099503293EC5";
-	setAttr ".tan" 9;
-	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
-	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "R_leg_02_01_jnt_scaleX";
-	rename -uid "F9AF2B32-4880-1446-0946-E1B09F528CF0";
-	setAttr ".tan" 3;
-	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
-	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "R_leg_02_01_jnt_scaleY";
-	rename -uid "A75B66B9-4DCE-D756-84EA-0EB12269815A";
-	setAttr ".tan" 3;
-	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
-	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "R_leg_02_01_jnt_scaleZ";
-	rename -uid "D03AD259-4134-71F6-C4D1-8CB9DAAAFB20";
-	setAttr ".tan" 3;
-	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
-	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "R_leg_04_01_jnt_visibility";
-	rename -uid "C803F716-47CE-6403-DA3F-898EB40798D2";
-	setAttr ".tan" 9;
-	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
-	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "R_leg_04_01_jnt_scaleX";
-	rename -uid "3FCCD7EE-4380-9766-E08C-2190EA1E9984";
-	setAttr ".tan" 3;
-	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
-	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "R_leg_04_01_jnt_scaleY";
-	rename -uid "05CCE90D-4936-9D30-AF73-839A48B923FA";
-	setAttr ".tan" 3;
-	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
-	setAttr -s 2 ".kot[0:1]"  5 5;
-createNode animCurveTU -n "R_leg_04_01_jnt_scaleZ";
-	rename -uid "8EEB6CD4-4C78-2EF9-1B21-ECA724865B2B";
-	setAttr ".tan" 3;
-	setAttr ".wgt" no;
-	setAttr -s 2 ".ktv[0:1]"  20 1 44 1;
-	setAttr -s 2 ".kot[0:1]"  5 5;
+	setAttr -s 2 ".ktv[0:1]"  20 1 47 1;
+	setAttr -s 2 ".kit[0:1]"  2 1;
+	setAttr -s 2 ".kix[1]"  1;
+	setAttr -s 2 ".kiy[1]"  0;
 select -ne :time1;
 	setAttr -av -k on ".cch";
 	setAttr -av -cb on ".ihi";
 	setAttr -av -k on ".nds";
 	setAttr -cb on ".bnm";
-	setAttr -k on ".o" -6;
-	setAttr -av ".unw" -6;
+	setAttr -k on ".o" 350;
+	setAttr -av ".unw" 350;
 	setAttr -av -k on ".etw";
 	setAttr -av -k on ".tps";
 	setAttr -av -k on ".tms";
@@ -9748,7 +10481,7 @@ select -ne :defaultRenderGlobals;
 	setAttr -av -k on ".clip";
 	setAttr -av -k on ".edm";
 	setAttr -av -k on ".edl";
-	setAttr -av ".ren" -type "string" "arnold";
+	setAttr -av ".ren";
 	setAttr -av -k on ".esr";
 	setAttr -av -k on ".ors";
 	setAttr -cb on ".sdf";
@@ -9988,6 +10721,10 @@ connectAttr "L_leg_01_04_jnt_translateZ.o" "L_leg_01_04_jnt.tz";
 connectAttr "L_leg_01_04_jnt_rotateX.o" "L_leg_01_04_jnt.rx";
 connectAttr "L_leg_01_04_jnt_rotateY.o" "L_leg_01_04_jnt.ry";
 connectAttr "L_leg_01_04_jnt_rotateZ.o" "L_leg_01_04_jnt.rz";
+connectAttr "L_leg_01_04_jnt_visibility.o" "L_leg_01_04_jnt.v";
+connectAttr "L_leg_01_04_jnt_scaleX.o" "L_leg_01_04_jnt.sx";
+connectAttr "L_leg_01_04_jnt_scaleY.o" "L_leg_01_04_jnt.sy";
+connectAttr "L_leg_01_04_jnt_scaleZ.o" "L_leg_01_04_jnt.sz";
 connectAttr "body_jnt.s" "L_leg_02_01_jnt.is";
 connectAttr "L_leg_02_01_jnt_translateX.o" "L_leg_02_01_jnt.tx";
 connectAttr "L_leg_02_01_jnt_translateY.o" "L_leg_02_01_jnt.ty";
@@ -9995,10 +10732,6 @@ connectAttr "L_leg_02_01_jnt_translateZ.o" "L_leg_02_01_jnt.tz";
 connectAttr "L_leg_02_01_jnt_rotateX.o" "L_leg_02_01_jnt.rx";
 connectAttr "L_leg_02_01_jnt_rotateY.o" "L_leg_02_01_jnt.ry";
 connectAttr "L_leg_02_01_jnt_rotateZ.o" "L_leg_02_01_jnt.rz";
-connectAttr "L_leg_02_01_jnt_scaleX.o" "L_leg_02_01_jnt.sx";
-connectAttr "L_leg_02_01_jnt_scaleY.o" "L_leg_02_01_jnt.sy";
-connectAttr "L_leg_02_01_jnt_scaleZ.o" "L_leg_02_01_jnt.sz";
-connectAttr "L_leg_02_01_jnt_visibility.o" "L_leg_02_01_jnt.v";
 connectAttr "L_leg_02_02_jnt_rotateZ.o" "L_leg_02_02_jnt.rz";
 connectAttr "L_leg_02_02_jnt_rotateX.o" "L_leg_02_02_jnt.rx";
 connectAttr "L_leg_02_02_jnt_rotateY.o" "L_leg_02_02_jnt.ry";
@@ -10020,6 +10753,10 @@ connectAttr "L_leg_02_04_jnt_translateZ.o" "L_leg_02_04_jnt.tz";
 connectAttr "L_leg_02_04_jnt_rotateX.o" "L_leg_02_04_jnt.rx";
 connectAttr "L_leg_02_04_jnt_rotateY.o" "L_leg_02_04_jnt.ry";
 connectAttr "L_leg_02_04_jnt_rotateZ.o" "L_leg_02_04_jnt.rz";
+connectAttr "L_leg_02_04_jnt_visibility.o" "L_leg_02_04_jnt.v";
+connectAttr "L_leg_02_04_jnt_scaleX.o" "L_leg_02_04_jnt.sx";
+connectAttr "L_leg_02_04_jnt_scaleY.o" "L_leg_02_04_jnt.sy";
+connectAttr "L_leg_02_04_jnt_scaleZ.o" "L_leg_02_04_jnt.sz";
 connectAttr "body_jnt.s" "L_leg_03_01_jnt.is";
 connectAttr "L_leg_03_01_jnt_translateX.o" "L_leg_03_01_jnt.tx";
 connectAttr "L_leg_03_01_jnt_translateY.o" "L_leg_03_01_jnt.ty";
@@ -10027,10 +10764,6 @@ connectAttr "L_leg_03_01_jnt_translateZ.o" "L_leg_03_01_jnt.tz";
 connectAttr "L_leg_03_01_jnt_rotateX.o" "L_leg_03_01_jnt.rx";
 connectAttr "L_leg_03_01_jnt_rotateY.o" "L_leg_03_01_jnt.ry";
 connectAttr "L_leg_03_01_jnt_rotateZ.o" "L_leg_03_01_jnt.rz";
-connectAttr "L_leg_03_01_jnt_scaleX.o" "L_leg_03_01_jnt.sx";
-connectAttr "L_leg_03_01_jnt_scaleY.o" "L_leg_03_01_jnt.sy";
-connectAttr "L_leg_03_01_jnt_scaleZ.o" "L_leg_03_01_jnt.sz";
-connectAttr "L_leg_03_01_jnt_visibility.o" "L_leg_03_01_jnt.v";
 connectAttr "L_leg_03_02_jnt_rotateX.o" "L_leg_03_02_jnt.rx";
 connectAttr "L_leg_03_02_jnt_rotateY.o" "L_leg_03_02_jnt.ry";
 connectAttr "L_leg_03_02_jnt_rotateZ.o" "L_leg_03_02_jnt.rz";
@@ -10052,6 +10785,10 @@ connectAttr "L_leg_03_04_jnt_translateZ.o" "L_leg_03_04_jnt.tz";
 connectAttr "L_leg_03_04_jnt_rotateX.o" "L_leg_03_04_jnt.rx";
 connectAttr "L_leg_03_04_jnt_rotateY.o" "L_leg_03_04_jnt.ry";
 connectAttr "L_leg_03_04_jnt_rotateZ.o" "L_leg_03_04_jnt.rz";
+connectAttr "L_leg_03_04_jnt_visibility.o" "L_leg_03_04_jnt.v";
+connectAttr "L_leg_03_04_jnt_scaleX.o" "L_leg_03_04_jnt.sx";
+connectAttr "L_leg_03_04_jnt_scaleY.o" "L_leg_03_04_jnt.sy";
+connectAttr "L_leg_03_04_jnt_scaleZ.o" "L_leg_03_04_jnt.sz";
 connectAttr "body_jnt.s" "L_leg_04_01_jnt.is";
 connectAttr "L_leg_04_01_jnt_translateX.o" "L_leg_04_01_jnt.tx";
 connectAttr "L_leg_04_01_jnt_translateY.o" "L_leg_04_01_jnt.ty";
@@ -10059,10 +10796,6 @@ connectAttr "L_leg_04_01_jnt_translateZ.o" "L_leg_04_01_jnt.tz";
 connectAttr "L_leg_04_01_jnt_rotateX.o" "L_leg_04_01_jnt.rx";
 connectAttr "L_leg_04_01_jnt_rotateY.o" "L_leg_04_01_jnt.ry";
 connectAttr "L_leg_04_01_jnt_rotateZ.o" "L_leg_04_01_jnt.rz";
-connectAttr "L_leg_04_01_jnt_scaleX.o" "L_leg_04_01_jnt.sx";
-connectAttr "L_leg_04_01_jnt_scaleY.o" "L_leg_04_01_jnt.sy";
-connectAttr "L_leg_04_01_jnt_scaleZ.o" "L_leg_04_01_jnt.sz";
-connectAttr "L_leg_04_01_jnt_visibility.o" "L_leg_04_01_jnt.v";
 connectAttr "L_leg_04_02_jnt_rotateX.o" "L_leg_04_02_jnt.rx";
 connectAttr "L_leg_04_02_jnt_rotateY.o" "L_leg_04_02_jnt.ry";
 connectAttr "L_leg_04_02_jnt_rotateZ.o" "L_leg_04_02_jnt.rz";
@@ -10084,6 +10817,10 @@ connectAttr "L_leg_04_04_jnt_translateZ.o" "L_leg_04_04_jnt.tz";
 connectAttr "L_leg_04_04_jnt_rotateX.o" "L_leg_04_04_jnt.rx";
 connectAttr "L_leg_04_04_jnt_rotateY.o" "L_leg_04_04_jnt.ry";
 connectAttr "L_leg_04_04_jnt_rotateZ.o" "L_leg_04_04_jnt.rz";
+connectAttr "L_leg_04_04_jnt_visibility.o" "L_leg_04_04_jnt.v";
+connectAttr "L_leg_04_04_jnt_scaleX.o" "L_leg_04_04_jnt.sx";
+connectAttr "L_leg_04_04_jnt_scaleY.o" "L_leg_04_04_jnt.sy";
+connectAttr "L_leg_04_04_jnt_scaleZ.o" "L_leg_04_04_jnt.sz";
 connectAttr "body_jnt.s" "R_wing_01_jnt.is";
 connectAttr "R_wing_01_jnt_translateX.o" "R_wing_01_jnt.tx";
 connectAttr "R_wing_01_jnt_translateY.o" "R_wing_01_jnt.ty";
@@ -10134,6 +10871,10 @@ connectAttr "R_leg_01_04_jnt_translateZ.o" "R_leg_01_04_jnt.tz";
 connectAttr "R_leg_01_04_jnt_rotateX.o" "R_leg_01_04_jnt.rx";
 connectAttr "R_leg_01_04_jnt_rotateY.o" "R_leg_01_04_jnt.ry";
 connectAttr "R_leg_01_04_jnt_rotateZ.o" "R_leg_01_04_jnt.rz";
+connectAttr "R_leg_01_04_jnt_visibility.o" "R_leg_01_04_jnt.v";
+connectAttr "R_leg_01_04_jnt_scaleX.o" "R_leg_01_04_jnt.sx";
+connectAttr "R_leg_01_04_jnt_scaleY.o" "R_leg_01_04_jnt.sy";
+connectAttr "R_leg_01_04_jnt_scaleZ.o" "R_leg_01_04_jnt.sz";
 connectAttr "body_jnt.s" "R_leg_02_01_jnt.is";
 connectAttr "R_leg_02_01_jnt_translateX.o" "R_leg_02_01_jnt.tx";
 connectAttr "R_leg_02_01_jnt_translateY.o" "R_leg_02_01_jnt.ty";
@@ -10141,10 +10882,6 @@ connectAttr "R_leg_02_01_jnt_translateZ.o" "R_leg_02_01_jnt.tz";
 connectAttr "R_leg_02_01_jnt_rotateX.o" "R_leg_02_01_jnt.rx";
 connectAttr "R_leg_02_01_jnt_rotateY.o" "R_leg_02_01_jnt.ry";
 connectAttr "R_leg_02_01_jnt_rotateZ.o" "R_leg_02_01_jnt.rz";
-connectAttr "R_leg_02_01_jnt_scaleX.o" "R_leg_02_01_jnt.sx";
-connectAttr "R_leg_02_01_jnt_scaleY.o" "R_leg_02_01_jnt.sy";
-connectAttr "R_leg_02_01_jnt_scaleZ.o" "R_leg_02_01_jnt.sz";
-connectAttr "R_leg_02_01_jnt_visibility.o" "R_leg_02_01_jnt.v";
 connectAttr "R_leg_02_02_jnt_rotateZ.o" "R_leg_02_02_jnt.rz";
 connectAttr "R_leg_02_02_jnt_rotateX.o" "R_leg_02_02_jnt.rx";
 connectAttr "R_leg_02_02_jnt_rotateY.o" "R_leg_02_02_jnt.ry";
@@ -10166,6 +10903,10 @@ connectAttr "R_leg_02_04_jnt_translateZ.o" "R_leg_02_04_jnt.tz";
 connectAttr "R_leg_02_04_jnt_rotateX.o" "R_leg_02_04_jnt.rx";
 connectAttr "R_leg_02_04_jnt_rotateY.o" "R_leg_02_04_jnt.ry";
 connectAttr "R_leg_02_04_jnt_rotateZ.o" "R_leg_02_04_jnt.rz";
+connectAttr "R_leg_02_04_jnt_visibility.o" "R_leg_02_04_jnt.v";
+connectAttr "R_leg_02_04_jnt_scaleX.o" "R_leg_02_04_jnt.sx";
+connectAttr "R_leg_02_04_jnt_scaleY.o" "R_leg_02_04_jnt.sy";
+connectAttr "R_leg_02_04_jnt_scaleZ.o" "R_leg_02_04_jnt.sz";
 connectAttr "body_jnt.s" "R_leg_03_01_jnt.is";
 connectAttr "R_leg_03_01_jnt_translateX.o" "R_leg_03_01_jnt.tx";
 connectAttr "R_leg_03_01_jnt_translateY.o" "R_leg_03_01_jnt.ty";
@@ -10173,10 +10914,6 @@ connectAttr "R_leg_03_01_jnt_translateZ.o" "R_leg_03_01_jnt.tz";
 connectAttr "R_leg_03_01_jnt_rotateX.o" "R_leg_03_01_jnt.rx";
 connectAttr "R_leg_03_01_jnt_rotateY.o" "R_leg_03_01_jnt.ry";
 connectAttr "R_leg_03_01_jnt_rotateZ.o" "R_leg_03_01_jnt.rz";
-connectAttr "R_leg_03_01_jnt_scaleX.o" "R_leg_03_01_jnt.sx";
-connectAttr "R_leg_03_01_jnt_scaleY.o" "R_leg_03_01_jnt.sy";
-connectAttr "R_leg_03_01_jnt_scaleZ.o" "R_leg_03_01_jnt.sz";
-connectAttr "R_leg_03_01_jnt_visibility.o" "R_leg_03_01_jnt.v";
 connectAttr "R_leg_03_02_jnt_rotateX.o" "R_leg_03_02_jnt.rx";
 connectAttr "R_leg_03_02_jnt_rotateY.o" "R_leg_03_02_jnt.ry";
 connectAttr "R_leg_03_02_jnt_rotateZ.o" "R_leg_03_02_jnt.rz";
@@ -10198,6 +10935,10 @@ connectAttr "R_leg_03_04_jnt_translateZ.o" "R_leg_03_04_jnt.tz";
 connectAttr "R_leg_03_04_jnt_rotateX.o" "R_leg_03_04_jnt.rx";
 connectAttr "R_leg_03_04_jnt_rotateY.o" "R_leg_03_04_jnt.ry";
 connectAttr "R_leg_03_04_jnt_rotateZ.o" "R_leg_03_04_jnt.rz";
+connectAttr "R_leg_03_04_jnt_visibility.o" "R_leg_03_04_jnt.v";
+connectAttr "R_leg_03_04_jnt_scaleX.o" "R_leg_03_04_jnt.sx";
+connectAttr "R_leg_03_04_jnt_scaleY.o" "R_leg_03_04_jnt.sy";
+connectAttr "R_leg_03_04_jnt_scaleZ.o" "R_leg_03_04_jnt.sz";
 connectAttr "body_jnt.s" "R_leg_04_01_jnt.is";
 connectAttr "R_leg_04_01_jnt_translateX.o" "R_leg_04_01_jnt.tx";
 connectAttr "R_leg_04_01_jnt_translateY.o" "R_leg_04_01_jnt.ty";
@@ -10205,10 +10946,6 @@ connectAttr "R_leg_04_01_jnt_translateZ.o" "R_leg_04_01_jnt.tz";
 connectAttr "R_leg_04_01_jnt_rotateX.o" "R_leg_04_01_jnt.rx";
 connectAttr "R_leg_04_01_jnt_rotateY.o" "R_leg_04_01_jnt.ry";
 connectAttr "R_leg_04_01_jnt_rotateZ.o" "R_leg_04_01_jnt.rz";
-connectAttr "R_leg_04_01_jnt_scaleX.o" "R_leg_04_01_jnt.sx";
-connectAttr "R_leg_04_01_jnt_scaleY.o" "R_leg_04_01_jnt.sy";
-connectAttr "R_leg_04_01_jnt_scaleZ.o" "R_leg_04_01_jnt.sz";
-connectAttr "R_leg_04_01_jnt_visibility.o" "R_leg_04_01_jnt.v";
 connectAttr "R_leg_04_02_jnt_rotateX.o" "R_leg_04_02_jnt.rx";
 connectAttr "R_leg_04_02_jnt_rotateY.o" "R_leg_04_02_jnt.ry";
 connectAttr "R_leg_04_02_jnt_rotateZ.o" "R_leg_04_02_jnt.rz";
@@ -10230,6 +10967,10 @@ connectAttr "R_leg_04_04_jnt_translateZ.o" "R_leg_04_04_jnt.tz";
 connectAttr "R_leg_04_04_jnt_rotateX.o" "R_leg_04_04_jnt.rx";
 connectAttr "R_leg_04_04_jnt_rotateY.o" "R_leg_04_04_jnt.ry";
 connectAttr "R_leg_04_04_jnt_rotateZ.o" "R_leg_04_04_jnt.rz";
+connectAttr "R_leg_04_04_jnt_visibility.o" "R_leg_04_04_jnt.v";
+connectAttr "R_leg_04_04_jnt_scaleX.o" "R_leg_04_04_jnt.sx";
+connectAttr "R_leg_04_04_jnt_scaleY.o" "R_leg_04_04_jnt.sy";
+connectAttr "R_leg_04_04_jnt_scaleZ.o" "R_leg_04_04_jnt.sz";
 connectAttr "geometry.di" "geo.do";
 connectAttr "groupParts1.og" "geoShape.i";
 connectAttr "groupId505.id" "geoShape.iog.og[0].gid";
