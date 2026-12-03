@@ -59,9 +59,11 @@ transform = Transform3D(500, 0, 0, 0, 500, 0, 0, 0, 500, 62.726326, -0.15421677,
 
 [node name="30s_walk" parent="template" unique_id=351726518 instance=ExtResource("4_b30qq")]
 transform = Transform3D(9.263251, 0, 0, 0, 1, 0, 0, 0, 1, 232.04735, 0, 145.74356)
+visible = false
 
 [node name="30s_sprint" parent="template" unique_id=1287815160 instance=ExtResource("5_a3xju")]
 transform = Transform3D(18, 0, 0, 0, 1, 0, 0, 0, 1, 142.59859, 1.5258789e-05, 178.6427)
+visible = false
 
 [node name="buildings" type="Node3D" parent="." unique_id=1480541773]
 
@@ -665,35 +667,73 @@ transform = Transform3D(0.5657242, 0, 0.8245947, 0, 1, 0, -0.8245947, 0, 0.56572
 operation = 2
 size = Vector3(2.0210419, 3.3886719, 3.1447754)
 
-[node name="items" type="Node3D" parent="." unique_id=401428888]
+[node name="testnodes" type="Node3D" parent="." unique_id=1361595608]
 
-[node name="NetBigItem" parent="items" unique_id=1798103514 instance=ExtResource("3_00wfw")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -145.64285, 0.82969576, 54.019604)
-
-[node name="NetItem" parent="items" unique_id=639996393 instance=ExtResource("4_laoim")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -143.1612, 0.5531305, 52.87357)
-
-[node name="baitBase" parent="items" unique_id=1227472848 instance=ExtResource("12_laoim")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -121.849686, -0.15412736, 34.879524)
-
-[node name="baitBase2" parent="items" unique_id=422980072 instance=ExtResource("12_laoim")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140.24742, -0.15219718, 35.25211)
-
-[node name="baitBase3" parent="items" unique_id=772996662 instance=ExtResource("12_laoim")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -143.65892, -0.116509676, -71.8651)
-
-[node name="BugNest" parent="." unique_id=85989814 instance=ExtResource("6_6ifve")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -129.50388, 0.8364992, 39.57877)
-items = Array[PackedScene]([ExtResource("7_m8l3m"), ExtResource("8_00wfw"), ExtResource("9_laoim")])
-
-[node name="BugNest2" parent="." unique_id=1043058722 instance=ExtResource("6_6ifve")]
+[node name="BugNest2" parent="testnodes" unique_id=1043058722 instance=ExtResource("6_6ifve")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140.80557, 0.8364992, 98.76523)
 items = Array[PackedScene]([ExtResource("7_m8l3m"), ExtResource("8_00wfw"), ExtResource("9_laoim")])
 
-[node name="BugNest3" parent="." unique_id=1527371358 instance=ExtResource("6_6ifve")]
+[node name="BugNest3" parent="testnodes" unique_id=1527371358 instance=ExtResource("6_6ifve")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -151.78568, 0.8364992, -79.541)
 items = Array[PackedScene]([ExtResource("7_m8l3m"), ExtResource("8_00wfw"), ExtResource("9_laoim")])
 
-[node name="BugNest4" parent="." unique_id=1994088733 instance=ExtResource("6_6ifve")]
+[node name="BugNest4" parent="testnodes" unique_id=1994088733 instance=ExtResource("6_6ifve")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 59.724304, 0.8364992, -72.959854)
 items = Array[PackedScene]([ExtResource("7_m8l3m"), ExtResource("8_00wfw"), ExtResource("9_laoim")])
+
+[node name="items#NetBigItem" parent="testnodes" unique_id=1798103514 instance=ExtResource("3_00wfw")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -145.64285, 0.82969576, 54.019604)
+
+[node name="items#NetItem" parent="testnodes" unique_id=639996393 instance=ExtResource("4_laoim")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -143.1612, 0.5531305, 52.87357)
+
+[node name="items#baitBase" parent="testnodes" unique_id=1227472848 instance=ExtResource("12_laoim")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -121.849686, -0.15412736, 34.879524)
+
+[node name="items#baitBase2" parent="testnodes" unique_id=422980072 instance=ExtResource("12_laoim")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -140.24742, -0.15219718, 35.25211)
+
+[node name="items#baitBase3" parent="testnodes" unique_id=772996662 instance=ExtResource("12_laoim")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -143.65892, -0.116509676, -71.8651)
+
+[node name="BugNest" parent="testnodes" unique_id=85989814 instance=ExtResource("6_6ifve")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -129.50388, 0.8364992, 39.57877)
+items = Array[PackedScene]([ExtResource("7_m8l3m"), ExtResource("8_00wfw"), ExtResource("9_laoim")])
+
+[node name="Label3D" type="Label3D" parent="." unique_id=1910321746]
+transform = Transform3D(45.875896, 0, -10.849997, 0, 47.14149, 0, 10.849997, 0, 45.875896, 82.23293, 69.933624, -255.37988)
+text = "CLOCKTOWER"
+
+[node name="Label3D6" type="Label3D" parent="." unique_id=1761524841]
+transform = Transform3D(-25.901947, 0, -65.71682, 0, 70.637184, 0, 65.71682, 0, -25.901947, 475.89142, 163.35297, 131.4321)
+text = "LIGHTHOUSE"
+
+[node name="Label3D2" type="Label3D" parent="." unique_id=977074301]
+transform = Transform3D(0.14391989, 0, 4.1392937, 0, 4.141795, 0, -4.1392937, 0, 0.14391989, -156.18321, 5.7613597, 59.621815)
+text = "Player's
+Insect
+Museum"
+
+[node name="Label3D3" type="Label3D" parent="." unique_id=1000799122]
+transform = Transform3D(0.071102954, 0, 2.0449991, 0, 2.0462346, 0, -2.0449991, 0, 0.071102954, -156.18321, 2.2285032, 59.621815)
+text = "not developed yet
+-
+place for displaying
+caught bugs and
+knowing what bugs 
+are not caught yet
+"
+
+[node name="Label3D4" type="Label3D" parent="." unique_id=975893557]
+transform = Transform3D(3.371597, 0, -2.4055772, 0, 4.141796, 0, 2.4055772, 0, 3.371597, -31.17928, 3.7921422, 13.3438425)
+text = "Bakery"
+
+[node name="Label3D5" type="Label3D" parent="." unique_id=1078770180]
+transform = Transform3D(1.6657215, 0, -1.1884639, 0, 2.0462344, 0, 1.1884639, 0, 1.6657215, -31.14158, 1.5122957, 13.362619)
+text = "not developed yet
+-
+will be able to
+buy baked goods
+that increase
+catching ability,
+speed, stealth, etc"
