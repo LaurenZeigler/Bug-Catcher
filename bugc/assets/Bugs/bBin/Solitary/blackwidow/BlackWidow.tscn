@@ -1,0 +1,84 @@
+[gd_scene format=3 uid="uid://cuid7q4oxcrnv"]
+
+[ext_resource type="Script" uid="uid://drd760anhxn3f" path="res://assets/Bugs/bFunction/bugBehavior.gd" id="1_57ha1"]
+[ext_resource type="Resource" uid="uid://cpxg0trtold6a" path="res://assets/Bugs/bBin/Solitary/blackwidow/BlackWidow.tres" id="2_24yti"]
+[ext_resource type="ArrayMesh" uid="uid://yrrq3e8i5nx8" path="res://assets/Bugs/bBin/Solitary/blackwidow/BlackWidowMesh.tres" id="3_24yti"]
+[ext_resource type="Script" uid="uid://hvmp2ndyttiv" path="res://assets/MainCharacter/Inventory/iFunction/Item.gd" id="3_ut3qc"]
+[ext_resource type="Texture2D" uid="uid://m043wwxr1tku" path="res://assets/Bugs/bBin/Solitary/bumblebee/Icon_bee.png" id="4_xhxhd"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_7jggg"]
+albedo_color = Color(0, 0, 0, 1)
+billboard_keep_scale = true
+grow_amount = -3.799
+stencil_flags = 2
+stencil_outline_thickness = 2.35
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uha4m"]
+radius = 0.38183594
+height = 1.5083008
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_m74y1"]
+height = 1.9315643
+radius = 5.819336
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_735tp"]
+height = 0.7281494
+radius = 1.3798828
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_b7nsp"]
+size = Vector3(1.3642578, 0.54589844, 1.3091431)
+
+[node name="mainBug" type="CharacterBody3D" unique_id=538178057 node_paths=PackedStringArray("bug_item")]
+collision_layer = 512
+collision_mask = 1793
+script = ExtResource("1_57ha1")
+bugInfo = ExtResource("2_24yti")
+bug_item = NodePath("BaseItem")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=259309487]
+transform = Transform3D(0.02, 0, 0, 0, 0.02, 0, 0, 0, 0.02, -0.00014781952, 0.011044204, 0.73785734)
+material_override = SubResource("StandardMaterial3D_7jggg")
+mesh = ExtResource("3_24yti")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1580186757]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, -1, 0, 1, -4.371139e-08, 0, 0.378, 0)
+shape = SubResource("CapsuleShape3D_uha4m")
+
+[node name="Detection" type="Area3D" parent="." unique_id=1542686731]
+collision_layer = 512
+collision_mask = 6400
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Detection" unique_id=1826275937]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.039344788, 0)
+shape = SubResource("CylinderShape3D_m74y1")
+
+[node name="DetectionBait" type="Area3D" parent="." unique_id=1269379334]
+collision_layer = 512
+collision_mask = 4096
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="DetectionBait" unique_id=1459490433]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.37476265, 0)
+shape = SubResource("CylinderShape3D_735tp")
+
+[node name="BaseItem" type="Area3D" parent="." unique_id=1471182063]
+unique_name_in_owner = true
+collision_layer = 512
+collision_mask = 2048
+script = ExtResource("3_ut3qc")
+item_name = "Block"
+icon = ExtResource("4_xhxhd")
+is_stackable = true
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BaseItem" unique_id=1203222107]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.22705078, 0.0340271)
+shape = SubResource("BoxShape3D_b7nsp")
+
+[node name="Timer" type="Timer" parent="." unique_id=958815534]
+
+[node name="NavigationAgent3D" type="NavigationAgent3D" parent="." unique_id=1288847061]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1309543927]
+
+[connection signal="body_entered" from="Detection" to="." method="detected_body_distanced"]
+[connection signal="body_exited" from="Detection" to="." method="escaped_player"]
+[connection signal="body_entered" from="DetectionBait" to="." method="eat_bait"]

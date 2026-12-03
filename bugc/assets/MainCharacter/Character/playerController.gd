@@ -15,6 +15,9 @@ signal use_net
 @onready var _timer_poison : Timer = $PoisonTimer
 @onready var _net_skeleton : Skeleton3D = %Skeleton3D
 @onready var _net : Node3D = %Nets
+@onready var _r_hand : Node = $player_skin/Cat_Skeleton/R_Hand_Tools
+@onready var _reach : Area3D = $Reach
+@onready var inventory := get_node("/root/Node3D/GAME_nodes/Play_Menu/Inventory")
 
 @onready var _p_grass : GPUParticles3D = $player_skin/P_Grass
 
@@ -43,8 +46,27 @@ var _camera_input_direction := Vector2.ZERO
 
 var _gravity := -30.0
 
+var can_swing : bool = false
+
 func _ready():
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
+
+func _input(event : InputEvent):
+	if (stunned == false):
+			# Tool/Net Use
+		if Input.is_action_just_pressed("use_tool"):
+			#use_net.emit()
+			pass
+		if Input.is_action_just_pressed("grab"):
+			grab_item()
+		
+		## SPEED CHANGES ##
+		if Input.is_action_pressed("sprint"):
+			speed_cur = speed_sprint
+		elif Input.is_action_pressed("sneak"):
+			speed_cur = speed_sneak
+		else: 
+			speed_cur = speed_walk
 
 func _unhandled_input(event: InputEvent) -> void:
 	var player_is_using_mouse := (
@@ -56,50 +78,37 @@ func _unhandled_input(event: InputEvent) -> void:
 
 
 func _physics_process(delta: float) -> void:
-	if (stunned == false):
-			# Tool/Net Use
-		if Input.is_action_just_pressed("use_tool"):
-			use_net.emit()
-		
-		## SPEED CHANGES ##
-		if Input.is_action_pressed("sprint"):
-			speed_cur = speed_sprint
-		elif Input.is_action_pressed("sneak"):
-			speed_cur = speed_sneak
-		else: 
-			speed_cur = speed_walk
-		
-			# Calculate movement input and align it to the camera's direction.
-		var raw_input := Input.get_vector("move_left", "move_right", "move_up", "move_down", 0.4)
-		# Should be projected onto the ground plane.
-		var forward := _camera.global_basis.z
-		var right := _camera.global_basis.x
-		var move_direction := forward * raw_input.y + right * raw_input.x
-		move_direction.y = 0.0
-		move_direction = move_direction.normalized()
+		# Calculate movement input and align it to the camera's direction.
+	var raw_input := Input.get_vector("move_left", "move_right", "move_up", "move_down", 0.4)
+	# Should be projected onto the ground plane.
+	var forward := _camera.global_basis.z
+	var right := _camera.global_basis.x
+	var move_direction := forward * raw_input.y + right * raw_input.x
+	move_direction.y = 0.0
+	move_direction = move_direction.normalized()
 
-		# To not orient the character too abruptly, we filter movement inputs we
-		# consider when turning the skin. This also ensures we have a normalized
-		# direction for the rotation basis.
-		if move_direction.length() > 0.2:
-			_last_input_direction = move_direction.normalized()
-		var target_angle := Vector3.BACK.signed_angle_to(_last_input_direction, Vector3.UP)
-		_skin.global_rotation.y = lerp_angle(_skin.rotation.y, target_angle, rotation_speed * delta)
+	# To not orient the character too abruptly, we filter movement inputs we
+	# consider when turning the skin. This also ensures we have a normalized
+	# direction for the rotation basis.
+	if move_direction.length() > 0.2:
+		_last_input_direction = move_direction.normalized()
+	var target_angle := Vector3.BACK.signed_angle_to(_last_input_direction, Vector3.UP)
+	_skin.global_rotation.y = lerp_angle(_skin.rotation.y, target_angle, rotation_speed * delta)
 
-		# We separate out the y velocity to only interpolate the velocity in the
-		# ground plane, and not affect the gravity.
-		var y_velocity := velocity.y
-		velocity.y = 0.0
-		velocity = velocity.move_toward(move_direction * speed_cur, acceleration * delta)
-		velocity.y = y_velocity + _gravity * delta
+	# We separate out the y velocity to only interpolate the velocity in the
+	# ground plane, and not affect the gravity.
+	var y_velocity := velocity.y
+	velocity.y = 0.0
+	velocity = velocity.move_toward(move_direction * speed_cur, acceleration * delta)
+	velocity.y = y_velocity + _gravity * delta
 
-		# Character animations and visual effects.
-		var ground_speed := Vector2(velocity.x, velocity.z).length()
-		var is_just_jumping := Input.is_action_just_pressed("jump") and is_on_floor()
-		if is_just_jumping:
-			velocity.y += jump_velocity
-			pass
-	elif (stunned == true):
+	# Character animations and visual effects.
+	var ground_speed := Vector2(velocity.x, velocity.z).length()
+	var is_just_jumping := Input.is_action_just_pressed("jump") and is_on_floor()
+	if is_just_jumping:
+		velocity.y += jump_velocity
+		pass
+	if (stunned == true):
 		velocity = Vector3.ZERO
 		
 	## CAMERA MOVE and LIMIT ##
@@ -113,25 +122,41 @@ func _physics_process(delta: float) -> void:
 	_animate_state()
 	move_and_slide()
 
-
+func grab_item():
+	print("attempting grab")
+	var bodies = _reach.get_overlapping_areas()
+	print("grab size check" + str(bodies.size()))
+	if bodies.size() > 0:
+		print("grab item check")
+		if bodies.get(0) in get_tree().get_nodes_in_group("items"):
+			print(str(bodies.get(0)) + " grabbed")
+			inventory.add_item(bodies.get(0) as Item, 1)
+			bodies.get(0).queue_free()
+			
 
 ## HANDLE ANIMATIONS + STATES ##
 func _animate_state():
 	## CHANGE STATE ##
 	var cur_state: move_state
-	if Input.is_action_pressed("use_tool"):
+	if Input.is_action_pressed("use_tool") and can_swing == true:
 		cur_state = move_state.net_swing
+		$player_skin/Cat_Skeleton/R_Hand_Tools.show()
 		$Net_Swing_Audio.play()
 	elif not is_on_floor():
 		cur_state = move_state.jump
+		$player_skin/Cat_Skeleton/R_Hand_Tools.show()
 	elif _is_moving() and is_on_floor and Input.is_action_pressed("sprint"):
-		cur_state = move_state.sprint#sprint
+		cur_state = move_state.sprint
+		$player_skin/Cat_Skeleton/R_Hand_Tools.hide()
 	elif _is_moving() and is_on_floor and Input.is_action_pressed("sneak"):
-		cur_state = move_state.sneak#sprint
+		cur_state = move_state.sneak
+		$player_skin/Cat_Skeleton/R_Hand_Tools.show()
 	elif _is_moving() and is_on_floor:
 		cur_state = move_state.walk
+		$player_skin/Cat_Skeleton/R_Hand_Tools.show()
 	else:
 		cur_state = move_state.idle
+		$player_skin/Cat_Skeleton/R_Hand_Tools.show()
 	
 	## START ANIMATING UNLESS ALREADY RUNNING ##
 	#TODO change anim states once added
@@ -178,6 +203,7 @@ func _reset_particles():
 	
 func is_poisoned(time):
 	$Bug_Bite_Audio.play()
+	$Vision_Impaired_Audio.play()
 	$Poisoned_Audio.play()
 	_timer_poison.start(time)
 	var poison = $P_Screen_Poison
@@ -189,6 +215,7 @@ func is_poisoned(time):
 			i.emitting = true
 
 func _end_poison():
+	$Vision_Impaired_Audio.stop()
 	$Poisoned_Audio.stop()
 	var poison = $P_Screen_Poison
 	var poison_effects = poison.get_children()
@@ -198,130 +225,6 @@ func _end_poison():
 		for i in poison_effects:
 			i.emitting = false
 
-'''
-## TODO: 
-## - Cannot climb stairs yet
-
-# SIGNAL
-signal use_net
-
-
-## CAMERA
-@export_group("Camera")
-## Sensitivity for moving camera
-@export var sens_horizontal : float = 0.5
-@export var sens_vertical : float = 0.35
-## Clamps vertical camera rotation
-@export var max_pitch : float = -40.0
-@export var min_pitch : float = 50.0 
-## Get parent of camera located at center of character
-@onready var camera_mount = $camera_pivot
-@onready var camera_object = $camera_pivot/Camera3D
-@onready var camera_input_direction := Vector2.ZERO
-
-@onready var _skin = $Cat_Offset/player_skin
-
-# Get the gravity setting from the project settings
-var gravity = ProjectSettings.get_setting("physics/3d/default_gravity")
-
-# Variables for camera rotation
-var rotation_degrees_y = 0.0
-var pitch : float = 0.0
-
-# The last direction via input by the player
-# orient the character model.
-@onready var _last_input_direction := global_basis.z
-# initial position of the player to reset to it when the player falls off the map.
-@onready var _start_position := global_position
-
-
-
-func _ready():
-	# Set mouse mode to captured (locked and invisible)
-	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	_skin.walk()
-
-func _input(event):
-	# Handle camera movement based on mouse motion only if the mouse is captured
-	if Input.mouse_mode == Input.MOUSE_MODE_CAPTURED:
-		if event is InputEventMouseMotion:
-			# Rotate horizontally
-			rotate_y(deg_to_rad(-event.relative.x * sens_horizontal))  
-			
-			# Adjust pitch and clamp it
-			pitch -= event.relative.y * sens_vertical
-			pitch = clamp(pitch, max_pitch, min_pitch)
-			camera_mount.rotation_degrees.x = pitch
-
-func _physics_process(delta):
-	## CHUNK A
-	camera_mount.rotation.x += camera_input_direction.y * delta
-	camera_mount.rotation.x = clamp(camera_mount.rotation.x, min_pitch, max_pitch)
-	camera_mount.rotation.y += camera_input_direction.x * delta
-
-	camera_input_direction = Vector2.ZERO
-
-	# Calculate movement input and align it to the camera's direction.
-	var raw_input := Input.get_vector("move_left", "move_right", "move_up", "move_down", 0.4)
-	# Should be projected onto the ground plane.
-	var forward := camera_object.global_basis.z
-	var right := camera_object.global_basis.x
-	var move_direction := forward * raw_input.y + right * raw_input.x
-	move_direction.y = 0.0
-	move_direction = move_direction.normalized()
-
-	# To not orient the character too abruptly, we filter movement inputs we
-	# consider when turning the skin. This also ensures we have a normalized
-	# direction for the rotation basis.
-	if move_direction.length() > 0.2:
-		_last_input_direction = move_direction.normalized()
-	var target_angle := Vector3.BACK.signed_angle_to(_last_input_direction, Vector3.UP)
-	_skin.global_rotation.y = lerp_angle(_skin.rotation.y, target_angle, rotation_speed * delta)
-	## CHUNK A end
-	
-	
-	
-	
-	# Apply gravity when the character is not on the floor
-	if not is_on_floor():
-		velocity.y -= gravity * delta
-
-	# Handle jumping
-	if Input.is_action_just_pressed("jump") and is_on_floor():
-		velocity.y = velocity_jump
-		
-	if Input.is_action_pressed("sprint"):
-		speed_cur = speed_sprint
-	elif (Input.is_action_pressed("sneak")):
-		speed_cur = speed_sneak
-	else: 
-		speed_cur = speed_walk
-
-	# Tool/Net Use
-	if Input.is_action_just_pressed("use_tool"):
-		use_net.emit()
-	
-
-	# Toggle mouse mode between visible and captured when the cancel action (usually ESC) is pressed
-	if Input.is_action_just_pressed("ui_cancel"):
-		if Input.mouse_mode == Input.MOUSE_MODE_VISIBLE:
-			Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-		else:
-			Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-
-	# Get the input direction vector based on movement actions (left, right, forward, back)
-	var input_dir = Input.get_vector("move_left", "move_right", "move_up", "move_down")
-	var strafe_direction = transform.basis.x * input_dir.x
-	var forward_direction = camera_mount.global_transform.basis.z * input_dir.y  # Change direction to match correct forward movement
-
-	# Calculate the velocity based on input
-	velocity.x = (strafe_direction.x + forward_direction.x) * speed_cur
-	velocity.z = (strafe_direction.z + forward_direction.z) * speed_cur
-	
-	
-	
-	## Needed for movement, makes sure player moves out of the way of extreme slopes
-	move_and_slide()'''
 
 func start_stun(stun_time):
 	print("starting stun")
@@ -337,3 +240,15 @@ func update_net_type():
 	#add something that changes material, material override
 	_net_skeleton.net_handle_04_jnt.size(net_size, net_size, net_size)
 	
+func update_tool_type(new_tool : InventoryItem):
+	#var new_tool_info = new_tool.info
+	if new_tool.item_type == "Net":
+		print(new_tool.info)
+		_net.equip_new_net(new_tool.info)
+		_r_hand._empty_hand()
+		_r_hand.equip_tool(new_tool.info)
+	print("updating tool type to " + str(new_tool))
+
+func empty_tool_hand():
+	_net.unequip_net()
+	_r_hand._empty_hand()
