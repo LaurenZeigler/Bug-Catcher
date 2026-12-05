@@ -40,7 +40,8 @@ stencil_outline_thickness = 2.35
 [sub_resource type="BoxMesh" id="BoxMesh_j2yac"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_735tp"]
-radius = 8.114746
+height = 7.4543457
+radius = 18.144531
 
 [node name="BugNest" type="Node3D" unique_id=85989814 node_paths=PackedStringArray("timer")]
 script = ExtResource("1_uha4m")
@@ -94,6 +95,7 @@ collision_layer = 1024
 collision_mask = 256
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1920011923]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.15222168, 0)
 shape = SubResource("CylinderShape3D_735tp")
 
 [node name="Timer" type="Timer" parent="." unique_id=2088175351]

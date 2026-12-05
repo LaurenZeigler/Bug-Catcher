@@ -7,7 +7,6 @@ signal bugcaught
 @onready var bug_name : String = bugInfo.name
 @onready var bug_icon = bugInfo.icon
 
-
 @onready var disposition = bugInfo.bug_disposition
 @onready var attack_type = bugInfo.bug_attack
 @onready var bug_size = bugInfo.bug_size
@@ -29,6 +28,15 @@ signal bugcaught
 enum State {IDLE,WALKING,RUNNING,BAITED}
 var state = State.IDLE
 var prev_state
+
+enum anim_state {IDLE, WALK, FLYING}
+var cur_anim_state : anim_state = anim_state.WALK
+@export var flies : bool
+
+
+#@onready var _anim_tree : AnimationTree = $buganims/AnimationTree
+#@onready var _anim_state_machine : AnimationNodeStateMachinePlayback = _anim_tree.get("parameters/StateMachine/playback")
+@export var _anim_player : AnimationPlayer
 
 @export var walking_duration = 2
 @export var idle_duration = 2
@@ -224,3 +232,34 @@ func defend_effect(body):
 			i.restart()
 	print("get sprayed with " + str(attack_type))
 	body.is_poisoned(effect_time)
+	
+
+func _animate_state():
+	## CHANGE STATE ##
+	var cur_state: anim_state
+	if _is_moving() and is_on_floor and flies == false:
+		cur_state = anim_state.WALK
+	if _is_moving() and is_on_floor and flies == true: ## temporary anim fix
+		cur_state = anim_state.FLYING
+	elif not is_on_floor():
+		return
+		# fall
+	else:
+		cur_state = anim_state.IDLE
+	
+	## START ANIMATING UNLESS ALREADY RUNNING ##
+	#TODO change anim states once added
+	if cur_state == cur_anim_state:
+		return
+	if cur_state == anim_state.IDLE:
+		#_anim_state_machine.travel("fly_large-winged")
+		_anim_player.play("fly_large-winged")
+		cur_anim_state = anim_state.IDLE
+	elif cur_state == anim_state.WALK:
+		#_anim_state_machine.travel("walk_insect")
+		_anim_player.play("walk_insect")
+		cur_anim_state = anim_state.WALK
+
+
+func _is_moving():
+	return abs(velocity.z) > 0 or abs(velocity.x) > 0

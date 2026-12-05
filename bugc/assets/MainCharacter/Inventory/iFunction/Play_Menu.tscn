@@ -18,10 +18,8 @@ volume_db = 6.0
 [node name="BG_Music" type="AudioStreamPlayer3D" parent="." unique_id=554229352]
 stream = ExtResource("9_75dvy")
 volume_db = -20.0
-autoplay = true
 
 [node name="Inventory" parent="." unique_id=401001398 instance=ExtResource("4_73j72")]
-visible = false
 
 [node name="MainMenu" parent="." unique_id=187841228 instance=ExtResource("5_yoh8b")]
 visible = false
@@ -30,12 +28,13 @@ visible = false
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 33.0
-offset_top = 36.0
-offset_right = -1036.0
-offset_bottom = -557.0
+offset_left = 20.0
+offset_top = 575.0
+offset_right = -1049.0
+offset_bottom = -18.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(149, 20)
 text = "W, A, S, D
 walk
 "
@@ -44,12 +43,13 @@ walk
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 152.0
-offset_top = 37.0
-offset_right = -917.0
-offset_bottom = -556.0
+offset_left = 120.0
+offset_top = 576.0
+offset_right = -949.0
+offset_bottom = -17.0
 grow_horizontal = 2
 grow_vertical = 2
+pivot_offset = Vector2(30, 19)
 text = "SPACE
 jump
 "
@@ -58,13 +58,13 @@ jump
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 263.0
-offset_top = 36.0
-offset_right = -806.0
-offset_bottom = -557.0
+offset_left = 211.0
+offset_top = 575.0
+offset_right = -858.0
+offset_bottom = -18.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(-48, 81)
+pivot_offset = Vector2(-81, 20)
 text = "SHIFT
 run
 "
@@ -73,13 +73,13 @@ run
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_left = 371.0
-offset_top = 37.0
-offset_right = -676.0
-offset_bottom = -556.0
+offset_left = 293.0
+offset_top = 576.0
+offset_right = -754.0
+offset_bottom = -17.0
 grow_horizontal = 2
 grow_vertical = 2
-pivot_offset = Vector2(30, -41)
+pivot_offset = Vector2(-189, 19)
 text = "LEFT CLICK
 interact
 "

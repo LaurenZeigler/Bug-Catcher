@@ -26,6 +26,7 @@ inventory_slot_scene = ExtResource("2_lyych")
 tooltip = NodePath("Tooltip")
 
 [node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=2031045426]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -42,10 +43,10 @@ text = "right click to equip"
 
 [node name="Tooltip" parent="." unique_id=1809859411 instance=ExtResource("1_luret")]
 layout_mode = 0
-offset_left = -39.0
-offset_top = -166.0
-offset_right = 1.0
-offset_bottom = -126.0
+offset_left = 33.0
+offset_top = -246.25
+offset_right = 73.0
+offset_bottom = -206.25
 
 [node name="PanelContainer" type="PanelContainer" parent="." unique_id=1999069298]
 visible = false

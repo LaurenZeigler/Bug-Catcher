@@ -2,9 +2,8 @@
 
 [ext_resource type="Script" uid="uid://drd760anhxn3f" path="res://assets/Bugs/bFunction/bugBehavior.gd" id="1_1peqp"]
 [ext_resource type="Resource" uid="uid://v7fn33ks85jm" path="res://assets/Bugs/bBin/bugInfoTemplate.tres" id="2_cmqra"]
-[ext_resource type="Texture2D" uid="uid://cnwy0oi78hjm2" path="res://assets/Bugs/bBin/Solitary/swallowtailButterfly/Texture/Swallowtail_openPBR_shader1_BaseColor.png" id="3_l4n76"]
+[ext_resource type="ArrayMesh" uid="uid://bgkbi5ihjok2r" path="res://assets/Bugs/bBin/geo.res" id="3_g3qyh"]
 [ext_resource type="Script" uid="uid://hvmp2ndyttiv" path="res://assets/MainCharacter/Inventory/iFunction/Item.gd" id="3_rwhwg"]
-[ext_resource type="ArrayMesh" uid="uid://bb0calpb6viii" path="res://assets/Bugs/bBin/Solitary/wolfspider/wolfspider_geo.res" id="4_8twn0"]
 [ext_resource type="Animation" uid="uid://qxycw7hbugp7" path="res://assets/Bugs/bFunction/buganims/RESET.res" id="4_l4n76"]
 [ext_resource type="Texture2D" uid="uid://m043wwxr1tku" path="res://assets/Bugs/bBin/Solitary/bumblebee/Icon_bee.png" id="4_se7bf"]
 [ext_resource type="Animation" uid="uid://bmiq1unceegsu" path="res://assets/Bugs/bFunction/buganims/fly_bee.res" id="5_8twn0"]
@@ -16,9 +15,6 @@
 [ext_resource type="Animation" uid="uid://d4akqjoov2jys" path="res://assets/Bugs/bFunction/buganims/idle.res" id="11_kxk6j"]
 [ext_resource type="Animation" uid="uid://bhhb332wy83ww" path="res://assets/Bugs/bFunction/buganims/walk_insect.res" id="12_t210i"]
 [ext_resource type="Animation" uid="uid://ctvqusaaq20qf" path="res://assets/Bugs/bFunction/buganims/walk_spider.res" id="13_uja1x"]
-
-[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_mv365"]
-albedo_texture = ExtResource("3_l4n76")
 
 [sub_resource type="Skin" id="Skin_rl2pb"]
 resource_name = "Skin"
@@ -182,23 +178,48 @@ _data = {
 &"walk_spider": ExtResource("13_uja1x")
 }
 
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_mv365"]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_g3qyh"]
+animation = &"fly_large-winged"
+
 [sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_l4n76"]
-animation = &"walk_spider"
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_8twn0"]
+animation = &"walk_insect"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_50try"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f05rn"]
 
 [sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_8twn0"]
-advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_mv365"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_b01uw"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_f08hn"]
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_kxk6j"]
 
 [sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_mv365"]
 states/Start/position = Vector2(204.57143, 100.97959)
-states/walk_spider/node = SubResource("AnimationNodeAnimation_l4n76")
-states/walk_spider/position = Vector2(380.28574, 106.71428)
-transitions = ["Start", "walk_spider", SubResource("AnimationNodeStateMachineTransition_8twn0")]
-graph_offset = Vector2(136, 49)
+states/fly_large-winged/node = SubResource("AnimationNodeAnimation_g3qyh")
+states/fly_large-winged/position = Vector2(619.8572, 178.28572)
+states/idle/node = SubResource("AnimationNodeAnimation_l4n76")
+states/idle/position = Vector2(356, 99.32652)
+states/walk_insect/node = SubResource("AnimationNodeAnimation_8twn0")
+states/walk_insect/position = Vector2(439.85715, 239.42857)
+transitions = ["fly_large-winged", "walk_insect", SubResource("AnimationNodeStateMachineTransition_50try"), "walk_insect", "fly_large-winged", SubResource("AnimationNodeStateMachineTransition_f05rn"), "Start", "idle", SubResource("AnimationNodeStateMachineTransition_8twn0"), "idle", "fly_large-winged", SubResource("AnimationNodeStateMachineTransition_mv365"), "fly_large-winged", "idle", SubResource("AnimationNodeStateMachineTransition_b01uw"), "idle", "walk_insect", SubResource("AnimationNodeStateMachineTransition_f08hn"), "walk_insect", "idle", SubResource("AnimationNodeStateMachineTransition_kxk6j")]
+graph_offset = Vector2(-77, -28)
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_jkkx7"]
-graph_offset = Vector2(-372.43793, 53.76861)
+graph_offset = Vector2(-317.95337, 62.616524)
 nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_mv365")
-nodes/StateMachine/position = Vector2(-22.857143, 137.14285)
+nodes/StateMachine/position = Vector2(0, 148.57143)
+nodes/Animation/node = SubResource("AnimationNodeAnimation_mv365")
+nodes/Animation/position = Vector2(44, 163.14285)
 node_connections = [&"output", 0, &"StateMachine"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_uha4m"]
@@ -216,12 +237,13 @@ radius = 1.3798828
 [sub_resource type="BoxShape3D" id="BoxShape3D_b7nsp"]
 size = Vector3(1.3642578, 0.54589844, 1.3091431)
 
-[node name="mainBug" type="CharacterBody3D" unique_id=538178057 node_paths=PackedStringArray("bug_item")]
+[node name="mainBug" type="CharacterBody3D" unique_id=538178057 node_paths=PackedStringArray("bug_item", "_anim_player")]
 collision_layer = 512
 collision_mask = 1793
 script = ExtResource("1_1peqp")
 bugInfo = ExtResource("2_cmqra")
 bug_item = NodePath("BaseItem")
+_anim_player = NodePath("buganims/AnimationPlayer")
 
 [node name="buganims" type="Node3D" parent="." unique_id=1201908185]
 
@@ -568,8 +590,8 @@ bones/47/rotation = Quaternion(0, 0, 0, 1)
 bones/47/scale = Vector3(1, 1, 1)
 
 [node name="geo" type="MeshInstance3D" parent="buganims/anim_bug/UNIVERSAL_SKELETON/Skeleton3D" unique_id=356470220]
-material_override = SubResource("StandardMaterial3D_mv365")
-mesh = ExtResource("4_8twn0")
+lod_bias = 3.044
+mesh = ExtResource("3_g3qyh")
 skin = SubResource("Skin_rl2pb")
 skeleton = NodePath("..")
 

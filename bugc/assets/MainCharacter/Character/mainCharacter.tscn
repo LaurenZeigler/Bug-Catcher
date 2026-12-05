@@ -181,6 +181,7 @@ bind/6/bone = -1
 bind/6/pose = Transform3D(6.123234e-17, -1, 0, 6.123234e-17, 3.7493994e-33, -1, 1, 6.123234e-17, 6.123234e-17, -0.53583795, -1.2840825, 3.9565507e-16)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_38uue"]
+size = Vector3(0.92092896, 1.0736694, 1)
 
 [sub_resource type="Animation" id="Animation_047s3"]
 length = 0.001
@@ -2035,6 +2036,7 @@ transitions = ["idle", "walk", SubResource("AnimationNodeStateMachineTransition_
 graph_offset = Vector2(-139, -12)
 
 [sub_resource type="AnimationNodeBlendTree" id="AnimationNodeBlendTree_oc36i"]
+graph_offset = Vector2(-251.42857, 56.57143)
 nodes/output/position = Vector2(310, 140)
 nodes/StateMachine/node = SubResource("AnimationNodeStateMachine_2y40a")
 nodes/StateMachine/position = Vector2(-10, 140)
@@ -2514,7 +2516,7 @@ collision_layer = 2048
 collision_mask = 512
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="player_skin/Cat_Skeleton/R_Hand_Tools/Net_Objects/Nets/Area3D" unique_id=325311380]
-transform = Transform3D(2, 0, 0, 0, 2, 0, 0, 0, 2, 0, 0, 0)
+transform = Transform3D(2.0000038, -4.7683716e-07, 6.854534e-07, -1.5497208e-06, 2.0000033, 1.1920929e-06, 4.351139e-06, -1.1920929e-07, 2.0000052, 0.12619108, -0.5670798, -4.7683716e-07)
 shape = SubResource("BoxShape3D_38uue")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="player_skin" unique_id=636138999]

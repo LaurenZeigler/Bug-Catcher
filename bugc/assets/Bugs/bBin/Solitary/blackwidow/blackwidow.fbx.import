@@ -3,7 +3,7 @@
 importer="scene"
 importer_version=1
 type="PackedScene"
-uid="uid://cnpoye3ll01cp"
+uid="uid://bq0itpy4qkmbc"
 path="res://.godot/imported/blackwidow.fbx-8be823401df9d72ad80a7217827e14f2.scn"
 
 [deps]
@@ -13,7 +13,7 @@ dest_files=["res://.godot/imported/blackwidow.fbx-8be823401df9d72ad80a7217827e14
 
 [params]
 
-nodes/root_type="MeshInstance3D"
+nodes/root_type=""
 nodes/root_name=""
 nodes/root_script=null
 mesh_library/use_node_names_as_mesh_names=false
@@ -47,8 +47,8 @@ _subresources={
 "generate/shadow_meshes": 0,
 "lods/normal_merge_angle": 20.0,
 "save_to_file/enabled": true,
-"save_to_file/fallback_path": "res://assets/Bugs/bBin/Solitary/blackwidow/BlackWidowMesh.tres",
-"save_to_file/path": "uid://c3l0gcq6m3g07"
+"save_to_file/fallback_path": "res://assets/Bugs/bBin/Solitary/blackwidow/blackwidow_geo.res",
+"save_to_file/path": "uid://dg6gg0ql4tr0c"
 }
 }
 }
